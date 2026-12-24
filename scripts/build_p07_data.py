@@ -287,11 +287,19 @@ def scaled():
     W = World(); w = it.forecast_windows().iloc[19]; d = []; r = []; W.run(w.t1, [1.], 10, 1, thr=(5.,))
     for i in range(20): cell, hit = W.run(w.t1, [w.t2-w.t1], 10000, 4100+i, thr=(5.,))[2:4]; d.append(hit[0, 87, 0, 2]/1e4); r.append(cell[0, 87, 1]/1e4*MASS5)
     ms = lambda v: [float(np.mean(v)), float(np.std(v, ddof=1))]; out = json.loads((OUT/'gain.json').read_text()); out['rb'] = dict(count=ms(d), scaled=ms(r), n=10000, reps=20); print(out['rb']); save('gain', out)
+def same_future(W):
+    """固定同一段未來（主震後第 1–7 天、測試區 M≥2.5），比較不同更新時刻的平面完整期望。"""
+    g = np.unique(np.r_[0, np.geomspace(1e-4, 8, 200), 1, 6, 7]); R = resolvent(CACHE, g); out = {}
+    for nm, day in (('Amatrice', '2016-08-24'), ('Norcia', '2016-10-30')):
+        t0 = W.main(day).t_days; v = []
+        for lag in (0, 1/24, .25, 1): s = t0+max(lag, 1e-7); k = W.t < s; A = R@first_from(W.t[k], W.m[k], s, CACHE, W.bg)(g); v.append(float(np.interp(7-lag, g, A)-np.interp(1-lag, g, A)))
+        out[nm] = dict(lag=[0, 1/24, .25, 1], full=v, obs=int(((W.t > t0+1) & (W.t <= t0+7) & W.inR).sum()))
+    return out
 def build():
     D = {k: json.loads((OUT/f'{k}.json').read_text()) for k in ('cases', 'windows', 'rj', 'stai', 'uncertainty', 'gain')}
     W = World(); m = W.main('2016-08-24'); tau = W.cat.t_days-m.t_days; k = (tau > 1e-6) & (tau <= 100) & (np.hypot(W.cat.x_km-m.x_km, W.cat.y_km-m.y_km) <= 30) & (W.cat.mb >= 2.95)
     D['amatrice'] = dict(tau=tau[k].round(4).tolist(), m=W.cat.mb[k].tolist(), t0=float(m.t_days)); D['meta'] = dict(cache=CACHE, mass5=MASS5, bg=W.bg)
-    q6 = json.loads((ROOT/'book/_data/p06.json').read_text()); D['p06'] = {k: q6[k] for k in ('parent', 'stai_ratio')}
+    q6 = json.loads((ROOT/'book/_data/p06.json').read_text()); D['p06'] = {k: q6[k] for k in ('parent', 'stai_ratio')}; D['limits'] = json.loads((ROOT/'book/_data/limits.json').read_text()); D['same_future'] = same_future(W); print(D['same_future'])
     def r5(v): return [r5(x) for x in v] if isinstance(v, list) else {a: r5(b) for a, b in v.items()} if isinstance(v, dict) else float(f'{v:.6g}') if isinstance(v, float) else v
     f = ROOT/'book/_data/p07.json'; f.write_text(json.dumps(r5(D), ensure_ascii=False)); print(f, f.stat().st_size//1024, 'KB')
 
