@@ -104,7 +104,7 @@ def weights(t, m, x, y, bigt, bigm, bigx, bigy, a, d, s, B, nu, k, c, p, delta, 
             if bigt[j] < t[i] - 50: h += a * (bigm[j] - 5) / (np.pi * (d * d + (bigx[j] - x[i]) ** 2 + (bigy[j] - y[i]) ** 2))
         base = nu * h / t[i] * B * np.exp(-B * (m[i] - 5)); trig = 0.
         for j in range(i):
-            if t[j] < t[i] and m[j] - delta >= m[i]:
+            if t[j] < t[i] and round(10 * (m[j] - m[i])) > round(10 * delta):   # 式 A18 的 H(0)=0：嚴格不等式，用十分位整數比較
                 v = su * su * 10 ** m[j]
                 trig += (p - 1) / (t[i] - t[j] + c) ** p * B * np.exp(-B * (m[i] - m[j])) * np.exp(-((x[i] - x[j]) ** 2 + (y[i] - y[j]) ** 2) / (2 * v)) / (2 * np.pi * v)
         w[i] = base / (base + k * trig)

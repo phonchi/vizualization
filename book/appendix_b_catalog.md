@@ -1,11 +1,7 @@
 # 附錄 B：目錄、完整度與叢集律
 
 **對應主文章**：
-第 2 章 {doc}`02_reading_horus`；
-第 3 章 {doc}`03_experiment_spec`；
-第 7 章 {doc}`07_gr_bvalue`；
-第 8 章 {doc}`08_completeness`；
-第 10 章 {doc}`10_clustering_laws`。
+{doc}`第 1 頁 <p01_forecast_experiment>`、{doc}`第 3 頁 <p03_catalog_statistics>`、{doc}`第 5 頁 <p05_clustering_intensity>`。
 
 本附錄補上資料處理與估計推導。
 門檻、格距與觀察窗都是模型條件。
@@ -102,7 +98,7 @@ EPSG 原生長度單位為公尺。
 公開 README 的 CELLE 經緯度說明有誤。
 本文依專案已核定座標與資料層說明。
 經緯度外接框也不等於原投影方格。
-重新分格見 {doc}`appendix_e_testing`。
+重新分格見 {doc}`p10_testing`。
 
 177 格的選區曾使用截至 2021 年的資訊。
 因此本實驗是既有研究區的重演。
@@ -122,7 +118,7 @@ s(m)&=\beta e^{-\beta(m-m_0)},\qquad \beta=b\ln10.
 
 密度由存活機率取負導數得到。
 規模上限有限時，還須重新正規化。
-詳見 {doc}`appendix_c_etas`。
+詳見 {doc}`p06_etas`。
 
 若兩尺度滿足 $M_2=a_sM_1+d_s$，且 $a_s>0$，
 

@@ -1,4 +1,4 @@
-# 矩形演算法（Christophersen 等 2024，步驟 1–9 的精簡版），用在義大利目錄。
+# 矩形演算法（Christophersen 等 2024，精簡重寫；R=100 km、mc=3.0 為本站設定），用在義大利目錄。
 import numpy as np
 from gdms_toolkit import italy as it
 
@@ -48,7 +48,11 @@ def detect(main, R_max=100.0, mc=3.0):
             if hit:
                 TP, MP, r = hit; key = round(TP), round(MP, 2)
                 if key not in found or r > found[key][3]: found[key] = TP, (2*side)**2, MP, r
-    return np.array(list(found.values()))                   # 欄位：T_P, A_P, M_P, r
+    final = {}
+    for TP, AP, MP, r in found.values():                    # T_P 與 r 相同時留面積最小者
+        key = round(TP), round(r, 3)
+        if key not in final or AP < final[key][1]: final[key] = TP, AP, MP, r
+    return np.array(list(final.values()))                   # 欄位：T_P, A_P, M_P, r
 
 if __name__ == "__main__":
     for day in ["1997-09-26", "2009-04-06", "2012-05-20", "2016-08-24", "2016-10-30"]:

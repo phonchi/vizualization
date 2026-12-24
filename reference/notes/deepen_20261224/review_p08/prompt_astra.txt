@@ -1,0 +1,12 @@
+你是獨立審查者，唯讀，請勿修改任何檔案。
+
+審查對象：book/_src/p08_psi_eepas.md（繁體中文教學長頁，主題 Ψ 前兆尺度增加與 EEPAS 地震預報模型；讀者是專題生與碩士生）。程式在 book/_code/p08_*.py，輸出是同名 .out，資料在 book/_data/p08.json。以 %! 開頭的行是建置時執行的數字斷言，不會出現在頁面。
+
+任務：
+1. 獨立重新推導並用程式重算全部公式與手寫數字：C(t) 恆等式、Z 值、共變異分解、衰減、RMA、Deming 極限、部分匯聚、不可辨識例子、三個核與 Jacobian、η、Δ、手算貢獻、AIC 差、P_c、EAS 變異相加。只回報錯誤或不成立的條件。
+2. 檢查科學主張有沒有超過證據，或與原始論文不符。原始論文文字版在 reference/document_cache/text/，請只讀：2004-rhoades2004、2007-application-of-the-eepas、2009-long-range、2011-japan、2022-a-20-year-journey、entropy-22-01264、2023-application-of-the-eepas、psi-regression-2021、psi-regression-2024。
+3. 檢查程式與正文敘述是否一致。
+
+禁止讀取：檔名含 pyeepas、eepas-software、taiwan 的檔案，以及 reference 底下任何 2025、2026 年的 EEPAS 稿件，和 reference/notes/eepas.md 第 235 行之後。
+
+輸出：依嚴重度排序的清單，每項寫：位置（節號與原句）、問題、證據（算式、程式輸出或論文檔名與行號）、建議改法。沒有問題的部分用一句話說明已檢查。不要評論文風，不要提議加測驗或習題。繁體中文。

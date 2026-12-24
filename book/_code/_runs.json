@@ -1,6 +1,14 @@
 {
+ "p08_circular": {
+  "sha": "dc01ccbe507e8f90",
+  "seconds": 1.8
+ },
  "p08_ct": {
   "sha": "b07c84d3c06058f2",
+  "seconds": 0.1
+ },
+ "p08_deming": {
+  "sha": "d385e3bb5b98fa09",
   "seconds": 0.1
  },
  "p08_detections": {
@@ -24,7 +32,11 @@
   "seconds": 0.6
  },
  "p08_rectangle": {
-  "sha": "8573ac1812630a82",
-  "seconds": 4.8
+  "sha": "6ad17b70f173c1e2",
+  "seconds": 3.2
+ },
+ "p08_within": {
+  "sha": "8fc75a7c72f290b9",
+  "seconds": 0.1
  }
 }

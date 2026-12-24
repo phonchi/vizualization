@@ -130,3 +130,4 @@ html:has(.museum-shell) .bd-main .bd-content .bd-article-container .bd-article{w
 .bd-article .admonition.pitfall > .admonition-title::before,
 .bd-article .admonition.keypoint > .admonition-title::before { background: transparent; }
 .bd-article :not(pre) > code, .bd-article :not(pre) > code .pre { overflow-wrap: anywhere; white-space: normal; }
+.museum-shell section > div.math { border-left: 3px solid var(--tc-accent); padding: 16px 22px; background: var(--tc-accent-tint); margin: 24px 0; max-width: 100%; overflow-x: auto; }

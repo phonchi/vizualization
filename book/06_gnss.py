@@ -16,7 +16,7 @@
 # ---
 
 # %% [markdown]
-# # 26. GNSS：從衛星訊號到地表位移
+# # 17. GNSS：從衛星訊號到地表位移
 #
 # 地震儀擅長記錄震波造成的振盪；若要知道一場地震之後測站停在什麼新位置，
 # 還需要地表位移資料。GNSS 利用衛星訊號估計接收站座標，經過精密解算與
@@ -62,7 +62,7 @@ print("\n".join(names))
 # 儀器資料的身分說明。標頭中也可能有近似座標，供解算初始化或位置查核，
 # 但那不是每個時刻重新估計的精密位置。
 #
-# 檔名與欄位解析、ECEF 座標換算移到{doc}`附錄 G <appendix_g_observations>`。
+# 檔名與欄位解析、ECEF 座標換算移到{doc}`附錄 D <appendix_g_observations>`。
 # 主文留下與科學解讀直接相關的一件事：檔案裡有很多數字，不表示地表位移
 # 已經被測成很多個時間點。
 #
@@ -186,6 +186,6 @@ print(f"測站清單 HUAL：緯度 {hual.lat}, 經度 {hual.lon}")
 # - **資料實作・免費網站**：Nevada Geodetic Laboratory，〈[Plug and Play GPS Data Products](https://geodesy.unr.edu/PlugNPlayPortal.php)〉。
 #   從測站清單進入位置時間序列與資料格式說明，延伸本章「原始衛星觀測」和「已解算座標」的區別；比較位移前先確認參考框架及單位。
 # - **格式查詢・免費檔案**：IGS／RTCM RINEX Working Group，〈[RINEX](https://igs.org/wg/rinex/)〉。
-#   依手上檔案的版本選擇規格，查閱標頭與觀測量代碼；詳細解析移到附錄 G，檔頭的近似座標不等於逐時刻解算的位置序列。
+#   依手上檔案的版本選擇規格，查閱標頭與觀測量代碼；詳細解析移到附錄 D，檔頭的近似座標不等於逐時刻解算的位置序列。
 # - **資料方法導讀・免費文章**：Blewitt, G., Hammond, W. C., & Kreemer, C.（2018），〈[Harnessing the GPS Data Explosion for Interdisciplinary Science](https://doi.org/10.1029/2018EO104623)〉，*Eos*；[免費全文](https://eos.org/science-updates/harnessing-the-gps-data-explosion-for-interdisciplinary-science)。
 #   瞭解大量 GNSS 資料如何整理成可研究的速度與位移產品，特別看季節變化、地震階變及裝置更動如何影響時間序列的解讀。

@@ -139,12 +139,19 @@ polygon 頂點順序：ETAS R 要求反時針、EEPAS 框架要求順時針，�
 
 1. 粗體前後的標點放粗體外面：寫 `**內文**。`，不要 `**內文。**`。
 2. 未啟用 amsmath：多行推導用 `$$\begin{aligned}…\end{aligned}$$`。
-3. 數學式內不放中文；中文與行內 `$…$` 間留半形空格。
+3. 數學式內不放中文（含 `\text{}`）；中文與行內 `$…$` 間留半形空格。
 4. 表格 ≤ 5 欄。
 5. 只有跨章引用的式子才編號。
 6. 每行約 70–75 個全形字寬折行。
 
 ## 8. 程式與圖
+
+- **來源檔是 `book/_src/<頁名>.md`**，由 `python3 scripts/draft_to_page.py <頁名>` 產生 `book/<頁名>.py`；不要手改產生的 `.py`。語法：
+  - 繪圖 cell：```` ```{pycell} ```` 區塊（產生時加 `remove-input`）。
+  - 程式分頁：單獨一行 `@tabs 標題=程式名; 標題=程式名`，對應 `book/_code/<程式名>.py` 與 `.out`。
+  - **數字斷言**：單獨一行 `%! 運算式`，產生頁面時執行，為假就中止，不會顯示。可用 `np`、`norm`、`quad`、`D`（`book/_data/pNN.json`）、`out('程式名')`、`eq(a, b, 小數位)`。每個手寫的計算結果旁都要有斷言；文獻數字註明出處（作者、年份、表號）。
+- 預先計算的資料由 `scripts/build_pNN_data.py` 產生 `book/_data/pNN.json`，保留參數與來源；一次執行約一分鐘內。
+- 預覽：`scripts/preview_pages.sh <頁名>`；只執行不建置加 `NO_BUILD=1`。
 
 - 章首固定 cell：`# %% tags=["remove-input"]` → `from gdms_toolkit.viz import setup_plotly; setup_plotly()`。
 - 畫圖用的 cell 仍用 `tags=["remove-input"]`；每 cell < 30 秒；亂數 `np.random.default_rng(seed)`。

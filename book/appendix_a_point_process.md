@@ -1,11 +1,7 @@
 # 附錄 A：記號、統計工具與點過程
 
 **對應主文章**：
-第 3 章 {doc}`03_experiment_spec`；
-第 4 章 {doc}`04_poisson_and_sup`；
-第 5 章 {doc}`05_likelihood_estimation`；
-第 6 章 {doc}`06_simulation_tests_scores`；
-第 11 章 {doc}`11_conditional_intensity`。
+{doc}`第 1 頁 <p01_forecast_experiment>`、{doc}`第 2 頁 <p02_counts_likelihood>`、{doc}`第 5 頁 <p05_clustering_intensity>`。
 
 本附錄提供記號回查與工具推導。
 主文先說用途，附錄再列適用條件。
@@ -60,7 +56,7 @@ Every Earthquake a Precursor According to Scale。
 模型讓每個事件依規模貢獻前兆訊息。
 Ψ 指前兆尺度增加現象。
 英文為 precursory scale increase。
-其量測定義見 {doc}`14_psi_precursory_scale`。
+其量測定義見 {doc}`p08_psi_eepas`。
 
 | 概念 | 記號 | 定義或提醒 |
 |---|---|---|
@@ -79,7 +75,7 @@ BPT 指 Brownian passage time。
 它以隨機載入的首達時間描述複發。
 Janus 指結合不同時間尺度的組合模型。
 相關推導見 {doc}`appendix_f_hazard`。
-組合方法見 {doc}`19_ensembles`。
+組合方法見 {doc}`p11_ensembles_research`。
 
 $\beta$ 只表示 $b\ln10$。
 $p$ 用於 Omori 指數；檢定時寫「p 值」。
@@ -87,7 +83,7 @@ ETAS 空間尾指數也沿用文獻的 $q$。
 它與分位數分數須依上下文區分。
 表中的 $g$ 要求 $p>1,c>0$。
 不同核正規化下的 $K$ 不可直接互換。
-具體換算見 {doc}`appendix_c_etas`。
+具體換算見 {doc}`p06_etas`。
 
 ## A.2 兩套術語對照
 
@@ -441,7 +437,7 @@ $$M^{[2]}(B\times C)=\mathbb E\left[
 
 ## A.11 依條件強度辨認模型家族
 
-第11章以Hawkes作為事件回饋的主例。下表比較的是生成機制，而不是單看圖形是否成群。非齊次Poisson的高率時段、Cox的共同環境與Hawkes的觸發，都可能產生視覺上密集的活動。
+第 5 頁以Hawkes作為事件回饋的主例。下表比較的是生成機制，而不是單看圖形是否成群。非齊次Poisson的高率時段、Cox的共同環境與Hawkes的觸發，都可能產生視覺上密集的活動。
 
 | 模型 | 率使用哪些資訊？ | 事件出現後的作用 |
 |---|---|---|
@@ -462,7 +458,7 @@ $$\lambda^*(t)=\mu+\int_{[0,t)}\phi(t-u)\,N(du)
 
 若有更早歷史，另加入那些事件的核貢獻；平穩版本則考慮無限過去。$\phi$ 取非負、因果且可積的函數，$n=\int_0^\infty\phi(u)\,du$ 是未標記模型的平均直接後代數。對標準固定正背景模型，$n<1$ 給出有限均值的平穩版本。
 
-「線性」是對事件計數測度的可加作用，並不要求 $\phi(u)$ 對時間線性。非線性連結、負核抑制或多類型互激發需要另立條件，不能照搬這個單一非負核的分支論證。第12章及附錄C已給出規模依賴產能後的對應平均。
+「線性」是對事件計數測度的可加作用，並不要求 $\phi(u)$ 對時間線性。非線性連結、負核抑制或多類型互激發需要另立條件，不能照搬這個單一非負核的分支論證。{doc}`第 6 頁 <p06_etas>`已給出規模依賴產能後的對應平均。
 
 ### 從標記強度到 ground process
 

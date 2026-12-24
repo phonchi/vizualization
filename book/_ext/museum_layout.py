@@ -35,7 +35,7 @@ def decorate(app,pagename,templatename,context,doctree):
     home=pagename==toc['root']
     kind,kicker=KINDS.get(pagename,('appendix','深入推導，回查方法'))
     chapter_match=re.match(r'(\d+)\.\s*',heading.get_text())
-    chapter=chapter_match.group(1) if chapter_match else (pagename.split('_')[1].upper() if pagename.startswith('appendix_') else '')
+    chapter=chapter_match.group(1) if chapter_match else (re.sub(r'^附錄\s*(\w).*',r'\1',heading.get_text().strip()) if pagename.startswith('appendix_') else '')
     section_items=[]
     for section in soup.find_all('section'):
         h=section.find(['h2','h3'],recursive=False)
