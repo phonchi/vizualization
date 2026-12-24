@@ -1,0 +1,4 @@
+Poisson  ln mu = 0.2048（SE 0.1925） lnL -42.526
+NB2      ln mu = 0.2048（SE 0.3482） lnL -33.100
+         alpha = 1.8519（SE 0.9890） → tau = 0.5400
+Poisson＋穩健標準誤  SE(ln mu) = 0.3588

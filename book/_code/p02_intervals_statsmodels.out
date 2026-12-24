@@ -1,0 +1,5 @@
+截距 0.2048（SE 0.1925） → 年率 1.2273，lnL = -42.526
+fit.conf_int 換回率    0.842 – 1.790
+confint_poisson wald     0.764 – 1.690
+confint_poisson score    0.843 – 1.786
+confint_poisson exact-c  0.809 – 1.786
