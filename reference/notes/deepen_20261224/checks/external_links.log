@@ -1,0 +1,18 @@
+150 Counter({'200': 81, '403': 53, '503': 15, '405': 1})
+405 https://www.earth-prints.org/handle/2122/17084 ['appendix_a_point_process.md', 'appendix_b_catalog.md', 'p01_forecast_experiment.py', 'p02_counts_likelihood.py', 'p03_catalog_statistics.py', 'p04_spatial_baselines.py', 'p06_etas.py', 'p08_psi_eepas.py', 'p09_model_comparison.py', 'p10_testing.py']
+503 https://doi.org/10.1007/BF00878996 ['03_groundwater.py', '08_explore_ideas.md', 'appendix_g_observations.md']
+503 https://doi.org/10.1007/s44195-025-00097-7 ['23_taiwan_outlook.py', 'appendix_g_observations.md']
+503 https://doi.org/10.1023/A:1006500408086 ['04_geomagnetic.py', '08_explore_ideas.md']
+503 https://doi.org/10.1007/s000240050275 ['appendix_a_point_process.md', 'appendix_f_hazard.md', 'p05_clustering_intensity.py', 'p06_etas.py']
+503 https://doi.org/10.1007/s11600-019-00284-4 ['appendix_f_hazard.md', 'p05_clustering_intensity.py']
+503 https://doi.org/10.1007/b97277 ['appendix_a_point_process.md', 'appendix_f_hazard.md', 'p02_counts_likelihood.py', 'p05_clustering_intensity.py', 'p06_etas.py']
+503 https://doi.org/10.1007/s10518-020-00818-y ['p01_forecast_experiment.py']
+503 https://doi.org/10.5047/eps.2010.08.002 ['p04_spatial_baselines.py', 'p09_model_comparison.py']
+503 https://doi.org/10.1038/nature03622 ['p07_short_term.py', 'p09_model_comparison.py']
+503 https://doi.org/10.2478/s11600-011-0013-5 ['p10_testing.py', 'p11_ensembles_research.py']
+503 https://doi.org/10.1186/s40623-016-0414-4 ['23_taiwan_outlook.py']
+503 https://doi.org/10.1038/s41598-024-82971-x ['07_case_hualien2024.py']
+503 https://doi.org/10.1007/s00190-002-0283-4 ['06_gnss.py']
+503 https://doi.org/10.1007/s00024-003-2434-9 ['p04_spatial_baselines.py', 'p08_psi_eepas.py']
+503 https://doi.org/10.1007/s00024-004-2667-2 ['p02_counts_likelihood.py']
+15 個 503 DOI（其中 s00190-002-0283-4 由 Crossref 核對） 經 doi.org/api/handles 查詢，全部已註冊（2026-12-25）；earth-prints 對自動檢查回 405，未能確認。

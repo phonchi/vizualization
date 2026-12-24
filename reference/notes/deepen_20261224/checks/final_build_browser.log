@@ -1,0 +1,19 @@
+    "cells_without_cached_output": []
+  }
+]
+sync rc=0
+START 04_geomagnetic
+{"page": "04_geomagnetic", "status": "passed", "seconds": 8.51, "outputs": 9, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0556}, {"cell": 2, "seconds": 0.0194}, {"cell": 3, "seconds": 2.4388}, {"cell": 5, "seconds": 0.7872}, {"cell": 7, "seconds": 0.0292}, {"cell": 9, "seconds": 2.3686}, {"cell": 11, "seconds": 1.9366}, {"cell": 13, "seconds": 0.0238}, {"cell": 15, "seconds": 0.0215}], "source_sha256": "43d9c33d656b85c273806bd17d037bdc8c64a906d942a4a8706a7614cec8ca1c", "toolkit_sha256": {"__init__.py": "4630ec6bd7170bd16542b5ebc6d1375f841ba3c25bf6137de06a98d853a5cb86", "
+START 05_seismic
+{"page": "05_seismic", "status": "passed", "seconds": 7.69, "outputs": 12, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0001}, {"cell": 2, "seconds": 0.3425}, {"cell": 4, "seconds": 0.8381}, {"cell": 6, "seconds": 0.3129}, {"cell": 8, "seconds": 5.8239}, {"cell": 10, "seconds": 0.0136}, {"cell": 12, "seconds": 0.0378}, {"cell": 14, "seconds": 0.1497}, {"cell": 16, "seconds": 0.0201}, {"cell": 18, "seconds": 0.0195}, {"cell": 20, "seconds": 0.0016}], "source_sha256": "aefd37cac60aed20a364b7779b1c63e24164bbb2377e3b99c47ac185d195770f", "toolkit_sha256": {"__init__.py": "4630
+START 07_case_hualien2024
+{"page": "07_case_hualien2024", "status": "passed", "seconds": 12.22, "outputs": 7, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0001}, {"cell": 2, "seconds": 0.0002}, {"cell": 4, "seconds": 0.0309}, {"cell": 6, "seconds": 0.9917}, {"cell": 8, "seconds": 7.2566}, {"cell": 10, "seconds": 1.5892}, {"cell": 12, "seconds": 2.177}], "source_sha256": "467f0b2d300881db76160ba8a0c9cdfd0c972fe1e2cccfef20044c4b75045eeb", "toolkit_sha256": {"__init__.py": "4630ec6bd7170bd16542b5ebc6d1375f841ba3c25bf6137de06a98d853a5cb86", "auth.py": "48e919b9f70d6e0c9711f5662ca6bcf9033c20ff0c9c160b0
+START 23_taiwan_outlook
+{"page": "23_taiwan_outlook", "status": "passed", "seconds": 0.66, "outputs": 11, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0001}, {"cell": 2, "seconds": 0.3301}, {"cell": 5, "seconds": 0.0436}, {"cell": 8, "seconds": 0.0342}, {"cell": 10, "seconds": 0.0155}, {"cell": 12, "seconds": 0.0261}, {"cell": 14, "seconds": 0.0192}, {"cell": 16, "seconds": 0.001}, {"cell": 18, "seconds": 0.0184}, {"cell": 21, "seconds": 0.0355}, {"cell": 24, "seconds": 0.0155}], "source_sha256": "8824e379895100ecf011fc96d4320a034146542b569011155e7759099c727a4e", "toolkit_sha256": {"__init__.py"
+START p06_etas
+{"page": "p06_etas", "status": "passed", "seconds": 0.32, "outputs": 10, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0001}, {"cell": 2, "seconds": 0.0328}, {"cell": 4, "seconds": 0.003}, {"cell": 6, "seconds": 0.0224}, {"cell": 8, "seconds": 0.0206}, {"cell": 10, "seconds": 0.0249}, {"cell": 12, "seconds": 0.0334}, {"cell": 14, "seconds": 0.0147}, {"cell": 16, "seconds": 0.0309}, {"cell": 18, "seconds": 0.0169}, {"cell": 20, "seconds": 0.0004}], "source_sha256": "e7222b4b6d6b0546527bb5bb73f7d8abec2ed368f23cf2b608c625782650813d", "toolkit_sha256": {"__init__.py": "4630ec6
+START p09_model_comparison
+{"page": "p09_model_comparison", "status": "passed", "seconds": 0.22, "outputs": 7, "method": "in-process IPython", "cells": [{"cell": 1, "seconds": 0.0001}, {"cell": 2, "seconds": 0.004}, {"cell": 4, "seconds": 0.0015}, {"cell": 6, "seconds": 0.0244}, {"cell": 8, "seconds": 0.0202}, {"cell": 10, "seconds": 0.0206}, {"cell": 12, "seconds": 0.0384}, {"cell": 14, "seconds": 0.0149}], "source_sha256": "36bfa6ba6054dbf7d6f76ba054492e049e109ee68aeaea06e1a28da884c9a241", "toolkit_sha256": {"__init__.py": "4630ec6bd7170bd16542b5ebc6d1375f841ba3c25bf6137de06a98d853a5cb86", "auth.py": "48e919b9f70d6e0c
+RENDERED CONTENT {"passed": true, "pages": 25, "failed": []}
+build done
+FAILURES []
