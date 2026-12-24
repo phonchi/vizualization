@@ -54,7 +54,7 @@ from gdms_toolkit.viz import PALETTE, ACCENT, QUAKE_COLOR, SEQUENTIAL, apply_lay
 EQ_UTC = pd.Timestamp("2024-04-02 23:58:11", tz="UTC")
 
 # %% [markdown]
-# ## 27.1 從事件分布建立背景
+# ## 18.1 從事件分布建立背景
 #
 # 先看主震後三十天的目錄點，顏色表示距主震的天數。這是一個時間切片，
 # 不是以親代機率判定出的 ETAS 家族；圖中也可能包含區域背景活動。
@@ -91,7 +91,7 @@ fig
 # 的研究進一步結合波形與大地測量資料建立震源模型，示範的是更完整的
 # 推論，不是單憑震央圖描線。
 #
-# ## 27.2 波形讓事件時間具體可見
+# ## 18.2 波形讓事件時間具體可見
 #
 # 三分量波形在同一時間軸上顯示強烈震動。主震紅線與到站訊號之間的差異
 # 包含傳播時間；繪圖為了瀏覽而減少顯示點數，不適合從這張圖讀取精確峰值
@@ -114,74 +114,84 @@ apply_layout(fig, height=600, showlegend=False, hovermode=False,
 fig
 
 # %% [markdown]
-# ## 27.3 地下水：先分清振盪與偏移
+# ## 18.3 地下水：四口井，四種反應
 #
-# 地下水可能在震波經過時振盪，也可能震後停在不同水位，或逐漸恢復。
-# 這些形狀涉及不同機制與頻率，應分別檢查。只比較震前震後平均值，可能
-# 漏掉短暫振盪；只看短窗差分，則可能漏掉持續偏移。
-#
-# 先用一分鐘平均的壯圍資料看多日背景。若日常潮汐與氣壓造成的變化已經
-# 很大，就必須把候選同震反應與這些背景一起比較，不能只因它接近紅線
-# 就認定有關。
+# 地下水可能在震波經過時振盪，也可能震後停在不同水位。這些形狀涉及不同機制與
+# 時間尺度，要分別檢查。先看一秒資料，主震前一分鐘到後五分鐘。
 #
 # %% tags=["remove-input"]
-gw = gt.read_groundwater(CACHE_DIR / "edu-gw-hualien2024.tgz", "TUN",
-                         start="2024-03-30", end="2024-04-06", resample="1min")
-fig = go.Figure(go.Scattergl(x=gw.index, y=gw.water_level_cm, mode="lines",
-                             line=dict(color=PALETTE[0], width=1.5)))
-fig.add_vline(x=str(EQ_UTC), line_dash="dash", line_color=QUAKE_COLOR)
-apply_layout(fig, title="壯圍（TUN）水位，2024/03/30–04/06（UTC）",
-             yaxis_title="水位（cm）", showlegend=False)
+import json
+from pathlib import Path
+P2 = json.loads((Path(gt.__file__).resolve().parents[1] / "book/_data/part2.json").read_text())["step"]
+NAMES = dict(TUN="壯圍，宜蘭", DON="東和，雲林", NAB="那菝，臺南", CHI="赤山，屏東")
+gw_s = {s: gt.read_groundwater(CACHE_DIR / "edu-gw-hualien2024.tgz", s, start="2024-04-02",
+                               end="2024-04-03", resample=None).water_level_cm for s in NAMES}
+fig = make_subplots(rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.06,
+                    subplot_titles=[f"{s}（{n}），距震央 {P2[s]['dist']:.0f} km" for s, n in NAMES.items()])
+for i, s in enumerate(NAMES, 1):
+    w = gw_s[s].loc[EQ_UTC - pd.Timedelta("1min"): EQ_UTC + pd.Timedelta("5min")]
+    fig.add_trace(go.Scattergl(x=w.index, y=w - w.iloc[:60].median(), mode="lines",
+                               line=dict(color=PALETTE[0], width=1.2)), i, 1)
+    fig.add_vline(x=str(EQ_UTC), line_dash="dash", line_color=QUAKE_COLOR, row=i, col=1)
+fig.update_yaxes(title_text="cm")
+apply_layout(fig, height=760, showlegend=False, hovermode=False,
+             title="主震前後的水位變化，1 秒取樣（UTC；各圖縱軸不同）")
 fig
 
 # %% [markdown]
-# 在這個多日縱軸下，主震附近未呈現明顯的大幅水位階變。但一分鐘平均
-# 會減弱短暫振盪，這個判讀只適用於目前顯示尺度。接著回到一秒資料，
-# 檢查主震前五分鐘到後十五分鐘的短窗。
+# 四口井都有強烈的振盪，而且離震央越遠，開始得越晚。以水位首次超出平常雜訊的時刻計算：
 #
-# %% tags=["remove-input"]
-gw_s = gt.read_groundwater(CACHE_DIR / "edu-gw-hualien2024.tgz", "TUN",
-                           start="2024-04-02", end="2024-04-03", resample=None)
-win = gw_s.loc[EQ_UTC - pd.Timedelta("5min"): EQ_UTC + pd.Timedelta("15min")]
-fig = go.Figure(go.Scattergl(x=win.index, y=win.water_level_cm, mode="lines",
-                             line=dict(color=PALETTE[0], width=1.5)))
-fig.add_vline(x=str(EQ_UTC), line_dash="dash", line_color=QUAKE_COLOR)
-apply_layout(fig, title="壯圍（TUN）水位，主震前後 20 分鐘（1 秒取樣）",
-             yaxis_title="水位（cm）", showlegend=False)
-fig
-
-# %% [markdown]
-# 這段短窗沒有呈現像地震波形那樣明顯的瞬間擾動。這是對本井、本資料窗
-# 及本圖解析度的描述，還不是「水位完全沒有反應」的統計證明。
+# | 井 | 震央距離 | 首次異動 | 視速度 | 振盪峰谷差 | 震後 30 分鐘的偏移 |
+# |---|---|---|---|---|---|
+# | 壯圍 TUN | 99 km | 19 秒 | 5.3 km/s | 129 cm | **+85.0 cm** |
+# | 東和 DON | 104 km | 20 秒 | 5.3 km/s | 58 cm | **+7.1 cm** |
+# | 那菝 NAB | 153 km | 27 秒 | 5.7 km/s | 15 cm | +0.2 cm |
+# | 赤山 CHI | 173 km | 30 秒 | 5.8 km/s | 6 cm | −0.2 cm |
 #
-# 下面另外比較四口井的一秒差分標準差：震前使用十分鐘、震後使用五分鐘。
-# 比值可描述短時間波動是否增加，但兩窗長度不同，且觀測有時間相關；
-# 不能把比值接近一直接當成接受「無反應」假設的檢定。
+# 視速度是震源到井的直線距離（深度取 19.7 公里）除以走時，落在地殼 P 波速度的範圍附近。
+# 水位計每秒記一次，判定門檻也會延後一點，所以這只是合理性檢查，不能拿來定位。
+# 但它有很大的價值：**到時依距離遞增，證明這是震波造成的，也再次證明時間軸是對的**
+# （{doc}`第 14 章 <03_groundwater>`的時區檢查）。
 #
-# %% tags=["remove-input"]
-def wobble(station):
-    s = gt.read_groundwater(CACHE_DIR / "edu-gw-hualien2024.tgz", station,
-                            start="2024-04-02", end="2024-04-03",
-                            resample=None).water_level_cm.diff()
-    before = s.loc[EQ_UTC - pd.Timedelta("10min"): EQ_UTC].std()
-    after = s.loc[EQ_UTC: EQ_UTC + pd.Timedelta("5min")].std()
-    return before, after
-
-for st_code in ["TUN", "DON", "NAB", "CHI"]:
-    b, a = wobble(st_code)
-    print(f"{st_code}：震前 std={b:.4f}  震後 std={a:.4f}  比值={a / b:.1f}×")
-
-# %% [markdown]
-# 若比值沒有明顯放大，只表示這項摘要未顯示突出的高頻波動增加。
-# 持續水位偏移主要影響階變附近的一次差分，較慢的反應也可能被這個指標
-# 忽略。因此應將它與原始曲線一起看；完整的同震反應分析仍不可省略。
+# ### 偏移要和平常的變動比
 #
-# 要給出可檢測上限，可以在具有相似背景的非事件時窗注入不同幅度與持續
-# 時間的模擬訊號，再用固定流程檢查檢出率。這一步目前尚未執行，所以本章
-# 不聲稱已量出最小可偵測水位或排除了某種物理機制。井的敏感度和實際
-# 地殼應變也未在這裡校準，不能只用震央距離替它們指定數值。
+# 85 公分顯然不尋常，那 7.1 公分和 0.2 公分呢？做法是建立**對照分布**：對主震前一個月
+# 的每一分鐘，計算完全相同的統計量（後段 30 分鐘平均減去前段 30 分鐘平均，中間空
+# 20 分鐘讓振盪平息），看主震的值排在哪裡。
 #
-# ## 27.4 地磁：把紅線與日常背景放在一起
+# | 井 | 主震偏移的大小 | 平常的 95% 分位 | 平常的最大值 | 判讀 |
+# |---|---|---|---|---|
+# | 壯圍 | 85.0 | 0.37 | 0.98 | 遠超過平常 |
+# | 東和 | 7.1 | 0.64 | 1.6 | 遠超過平常 |
+# | 那菝 | 0.21 | 0.43 | 1.4 | 在平常範圍內 |
+# | 赤山 | 0.21 | 0.54 | 4.8 | 在平常範圍內 |
+#
+# 這個比較不需要假設常態或獨立，相鄰分鐘的相關也自然包含在內。它的限制是每一分鐘的
+# 值高度重疊：四萬多個數字，以 80 分鐘為一段，只有不到 600 個互不重疊的時段。所以
+# 「平常從未出現」最多支持 $p$ 值小於約 $1/600$，不是 $1/40000$。
+#
+# 後兩口井得到的結論也有內容。平常變動的 95% 分位約是 0.4–0.5 公分，所以可以說
+# 「若有持久偏移，不太可能超過一公分」，但不能排除 0.2 公分的偏移。沒有偏移，不等於沒有反應：
+# 同樣兩口井的秒對秒變動，在震後五分鐘放大為原來的 319 倍與 75 倍。
+#
+# ### 機制說到哪裡為止
+#
+# 觀測支持的說法是：四口井都回應了震波，近的兩口另有持久偏移。至於原因，常見的候選包括
+# 震波改變含水層的滲透率或孔隙結構、斷層錯動造成的靜態應變，以及井或感測器本身受影響。
+# 壯圍的紀錄在主震後平了約 13 天，像是碰到量測或井口的上限（第 14 章）；若是如此，
+# 85 公分是下限。只有兩口井出現
+# 偏移，也不足以說偏移隨距離怎麼衰減。
+#
+# 這些都是**同震**反應，發生在震波到達之後。它們說明含水層的敏感度，不提供震前資訊。
+#
+# ```{admonition} 本頁以前的版本說這裡沒有反應
+# :class: pitfall
+# 本站先前把地下水檔案當成 UTC，看的是主震前八小時的資料，因此寫下「沒有明顯反應」。
+# 修正時區後，結論完全相反。留下這段紀錄，是因為它正好示範：分析流程、統計方法與措辭
+# 都很謹慎，仍可能因為一個沒有檢查的欄位而全錯。
+# ```
+#
+# ## 18.4 地磁：把紅線與日常背景放在一起
 #
 # 下圖仍使用一分鐘平均。總磁力與垂直分量的日常起伏提供背景輪廓；它們
 # 來自同一組分量紀錄，不能算成兩次獨立的異常證據。
@@ -207,7 +217,12 @@ fig
 # 地磁章的方法：查太空天氣、比較參考站、指定頻帶，並考慮儀器與局部干擾的
 # 可能。本圖沒有完成這些識別步驟，因此也不宣稱排除所有震磁效應。
 #
-# ## 27.5 共同時間軸能比較什麼
+# 一秒資料則另有一件事。主震後兩分鐘內，垂直分量每秒的變動由 0.05 nT 升到約 2 nT，
+# 水平分量由 0.12 升到約 0.6 nT。最簡單的解釋是**感測器被搖動**：磁力計在四萬多 nT
+# 的背景場裡只要稍微傾斜，各分量就會改變。這種訊號隨震波到達而出現，不能當作地殼發出的
+# 磁場變化，但它有一個用途：確認地磁檔案的時間確實是 UTC。
+#
+# ## 18.5 共同時間軸能比較什麼
 #
 # 四列圖把發震前後的紀錄對齊，但波形涵蓋的視窗比其他序列短。空白區域
 # 表示這裡沒有展示該產品，不能視作零訊號。每列的單位和縱軸也不同，
@@ -219,6 +234,8 @@ tr.detrend("demean")
 wave_t = pd.to_datetime(tr.times("timestamp"), unit="s", utc=True)
 
 t0, t1 = EQ_UTC - pd.Timedelta("12h"), EQ_UTC + pd.Timedelta("12h")
+gw = gt.read_groundwater(CACHE_DIR / "edu-gw-hualien2024.tgz", "TUN",
+                         start="2024-04-02", end="2024-04-03", resample="1min")
 gw_w = gw.loc[t0:t1]
 mag_w = mag.loc[t0:t1]
 cat["time_utc"] = cat.time.dt.tz_localize("UTC")   # 目錄時間本就是 UTC
@@ -244,8 +261,8 @@ apply_layout(fig, height=800, showlegend=False, hovermode=False,
 fig
 
 # %% [markdown]
-# 目錄中的群集與波形中的強震動，在這組展示資料中最容易辨認；它們分別
-# 描述事件的發生與到站震動。地下水和地磁則需更細緻的背景模型與敏感度
+# 目錄中的群集、波形中的強震動與壯圍的水位階變，在這張圖上一眼可辨。地磁的
+# 日變化則持續進行，看不出主震造成的長時間改變，需要更細緻的背景模型與敏感度
 # 分析，才能判定有多小的效應仍可能存在。辨認各類觀測對哪些問題有資訊，
 # 並不需要替它們排價值高低。
 #

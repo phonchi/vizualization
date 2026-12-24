@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 
-def _to_taipei(df: pd.DataFrame, to_taipei: bool) -> pd.DataFrame:
-    df.index = df.index.tz_localize("UTC")
+def _to_taipei(df: pd.DataFrame, to_taipei: bool, source: str = "UTC") -> pd.DataFrame:
+    df.index = df.index.tz_localize(source).tz_convert("UTC")
     if to_taipei:
         df.index = df.index.tz_convert("Asia/Taipei")
     return df
@@ -43,20 +43,27 @@ def read_groundwater(tgz_path, station: str, start: str | None = None,
           Bottom Temperature, Upper Temperature
 
     station: 站碼（如 'TUN'）
-    start/end: 'YYYY-MM-DD'，限制讀取的日期範圍（預設全部）
+    start/end: 'YYYY-MM-DD'，限制讀取的 UTC 日期範圍（含頭尾；預設全部）
     resample: 重取樣間隔（預設 '1min' 平均，原始 1 秒資料量大）；None 表示不重取樣
+
+    檔內時間是臺灣時間（UTC+8），這裡轉成 UTC 再輸出。依據：2024 年花蓮主震
+    （23:58:11 UTC）的震波在檔內 07:58:30 起抵達各井，氣壓日變化的高峰在檔內 9 時、
+    低谷在 15 時，是大氣潮在當地時間的相位。
     """
     tgz_path = Path(tgz_path)
+    # 一個 UTC 日橫跨兩個臺灣日，所以結束日要多讀一個檔
+    first = start.replace("-", "") if start else None
+    last = (pd.Timestamp(end) + pd.Timedelta(days=1)).strftime("%Y%m%d") if end else None
     frames = []
     with tarfile.open(tgz_path, "r:gz") as tar:
-        for m in sorted(tar.getmembers(), key=lambda m: m.name):
+        for m in tar:                 # 依封存順序讀，避免 gzip 反覆倒帶
             name = Path(m.name).name  # YYYYMMDD.STA
             if not name.endswith(f".{station.upper()}"):
                 continue
             day = name.split(".")[0]
-            if start and day < start.replace("-", ""):
+            if first and day < first:
                 continue
-            if end and day > end.replace("-", ""):
+            if last and day > last:
                 continue
             df = pd.read_csv(tar.extractfile(m), index_col="Time",
                              parse_dates=True)
@@ -66,9 +73,17 @@ def read_groundwater(tgz_path, station: str, start: str | None = None,
     df = pd.concat(frames).sort_index()
     df.columns = ["water_level_cm", "pressure_hPa", "temp_bottom_C", "temp_upper_C"]
     df = df.replace({9999.00: np.nan, 88.0: np.nan})
+    if start or end:
+        utc = df.index - pd.Timedelta(hours=8)
+        keep = np.ones(len(df), bool)
+        if start:
+            keep &= utc >= pd.Timestamp(start)
+        if end:
+            keep &= utc < pd.Timestamp(end) + pd.Timedelta(days=1)
+        df = df[keep]
     if resample:
         df = df.resample(resample).mean()
-    return _to_taipei(df, to_taipei)
+    return _to_taipei(df, to_taipei, source="Asia/Taipei")
 
 
 def read_geomagnetic(tgz_path, station: str, start: str | None = None,
