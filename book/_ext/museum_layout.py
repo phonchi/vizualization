@@ -7,16 +7,12 @@ import yaml
 from bs4 import BeautifulSoup
 
 KINDS = {
- '01_forecast_question':('question','從一個問題出發'), '02_reading_horus':('catalog','讓資料說話'),
- '03_experiment_spec':('protocol','先把實驗說清楚'), '04_poisson_and_sup':('statistics','把直覺寫成機率'),
- '05_likelihood_estimation':('statistics','從資料找參數'), '06_simulation_tests_scores':('evaluation','讓模型接受檢驗'),
- '07_gr_bvalue':('catalog','讀出大小地震的比例'), '08_completeness':('catalog','看見目錄的邊界'),
- '09_ppe_forecast':('model','從歷史位置到預報'), '10_clustering_laws':('pattern','找出叢集的規律'),
- '11_conditional_intensity':('model','每顆事件，都能改變下一刻'), '12_etas_structure':('model','一顆事件，展開一個家族'),
- '13_etas_italy_forecast':('case','讓模型走進義大利'), '14_psi_precursory_scale':('pattern','從現象走向可檢驗的假說'),
- '15_eepas_italy_forecast':('model','把一顆事件放進三種尺度'), '16_test_number':('evaluation','數量對不對？'),
- '17_test_space_magnitude':('evaluation','位置與規模對不對？'), '18_test_comparison':('evaluation','哪一張預報增加了資訊？'),
- '19_ensembles':('synthesis','讓不同觀點相遇'), '20_beyond_forecast':('outlook','把模型帶回論文與現實'),
+ 'p01_forecast_experiment':('protocol','先把問題與實驗說清楚'), 'p02_counts_likelihood':('statistics','把直覺寫成機率，再從資料找參數'),
+ 'p03_catalog_statistics':('catalog','讀出大小地震的比例與目錄的邊界'), 'p04_spatial_baselines':('model','先問歷史位置能說多少'),
+ 'p05_clustering_intensity':('pattern','每顆事件，都能改變下一刻'), 'p06_etas':('model','一顆事件，展開一個家族'),
+ 'p07_short_term':('case','大震之後，明天會怎樣？'), 'p08_psi_eepas':('model','把一顆小震放進三種尺度'),
+ 'p09_model_comparison':('synthesis','每個模型，補上前一個解釋不了的事'), 'p10_testing':('evaluation','讓預報接受檢驗'),
+ 'p11_ensembles_research':('outlook','讓模型相遇，接上你的研究'),
  '01_overview':('observation','回到地表，回到觀測'), '02_download':('practice','資料從哪裡來'),
  '03_groundwater':('observation','地下水留下的線索'), '04_geomagnetic':('observation','讀懂看不見的磁場'),
  '05_seismic':('observation','把搖晃變成可以分析的資料'), '06_gnss':('observation','量出地表的微小位移'),
@@ -51,7 +47,7 @@ def decorate(app,pagename,templatename,context,doctree):
         elif section.select('.math'):classes+=['section-theory']
         section['class']=classes
         if h.name=='h2':section_items.append((section.get('id',''),h.get_text().replace('¶','').strip().rstrip('#').strip()))
-    nav=''.join(f'<a href="{escape(link(n))}">{label}</a>' for n,label in [('01_forecast_question','義大利實驗'),('01_overview','臺灣觀測'),('appendix_a_point_process','技術附錄')])
+    nav=''.join(f'<a href="{escape(link(n))}">{label}</a>' for n,label in [('p01_forecast_experiment','義大利實驗'),('01_overview','臺灣觀測'),('appendix_a_point_process','技術附錄')])
     groups=[]
     for part in toc['parts']:
         links=''.join(f'<a {"aria-current=page" if c["file"]==pagename else ""} href="{escape(link(c["file"]))}">{escape(titles[c["file"]])}</a>' for c in part['chapters'])
@@ -61,7 +57,7 @@ def decorate(app,pagename,templatename,context,doctree):
         data_path=src/'_static/diagrams/data/italy_exhibit_data.json'
         data=json.loads(data_path.read_text()) if data_path.exists() else {}
         payload=json.dumps({k:data.get(k,[]) for k in ['cells','polygon','targets']},ensure_ascii=False).replace('</','<\\/')
-        hero=f'''<section class="museum-home-hero"><div class="museum-home-copy"><p class="museum-eyebrow">一份真實資料，兩條探索路線</p><h1>地震會來。<br><em>預報能說多少？</em></h1><p class="museum-home-lead">從義大利的一份預報實驗出發，學會讀資料、看模型、辨認證據。再回到臺灣，聽見儀器記下的地球。</p><div class="museum-home-links"><a class="museum-enter" href="{escape(link('01_forecast_question'))}">走進義大利實驗 <span aria-hidden="true">↗</span></a><a href="{escape(link('01_overview'))}">從臺灣觀測開始 →</a></div><div class="museum-facts"><span><b>177</b>測試方格</span><span><b>40</b>預報窗口</span><span><b>{len(data.get('targets',[]))}</b>目標地震</span></div></div><div class="museum-atlas"><div class="museum-atlas-label"><span>義大利實驗格網</span><b data-atlas-year>2021</b></div><svg data-museum-atlas viewBox="0 0 520 600" role="img" aria-label="義大利177格測試區與2012至2021年目標地震的事後回放"></svg><div class="museum-atlas-controls"><button type="button" data-atlas-play aria-label="播放目標地震回放">播放回放</button><input type="range" min="2012" max="2021" step="1" value="2021" aria-label="目標地震回放年份" data-atlas-range><output data-atlas-count></output></div><p class="museum-atlas-caption">紅點是事後觀測；格網沿用既有研究區。這是資料回放，不是即時預警。</p></div><script type="application/json" id="museum-atlas-data">{payload}</script></section>'''
+        hero=f'''<section class="museum-home-hero"><div class="museum-home-copy"><p class="museum-eyebrow">一份真實資料，兩條探索路線</p><h1>地震會來。<br><em>預報能說多少？</em></h1><p class="museum-home-lead">從義大利的一份預報實驗出發，學會讀資料、看模型、辨認證據。再回到臺灣，聽見儀器記下的地球。</p><div class="museum-home-links"><a class="museum-enter" href="{escape(link('p01_forecast_experiment'))}">走進義大利實驗 <span aria-hidden="true">↗</span></a><a href="{escape(link('01_overview'))}">從臺灣觀測開始 →</a></div><div class="museum-facts"><span><b>177</b>測試方格</span><span><b>40</b>預報窗口</span><span><b>{len(data.get('targets',[]))}</b>目標地震</span></div></div><div class="museum-atlas"><div class="museum-atlas-label"><span>義大利實驗格網</span><b data-atlas-year>2021</b></div><svg data-museum-atlas viewBox="0 0 520 600" role="img" aria-label="義大利177格測試區與2012至2021年目標地震的事後回放"></svg><div class="museum-atlas-controls"><button type="button" data-atlas-play aria-label="播放目標地震回放">播放回放</button><input type="range" min="2012" max="2021" step="1" value="2021" aria-label="目標地震回放年份" data-atlas-range><output data-atlas-count></output></div><p class="museum-atlas-caption">紅點是事後觀測；格網沿用既有研究區。這是資料回放，不是即時預警。</p></div><script type="application/json" id="museum-atlas-data">{payload}</script></section>'''
         anchor=heading.parent.get('id','')
         heading.replace_with(BeautifulSoup(hero,'html.parser'))
     else:
@@ -69,8 +65,9 @@ def decorate(app,pagename,templatename,context,doctree):
         headid=heading.get('id')
         first=heading.find_next_sibling('p')
         lead=str(first.extract()) if first is not None else ''
-        waypoints=''.join(f'<a href="#{escape(sid)}"><span>{i+1:02d}</span>{escape(title)}</a>' for i,(sid,title) in enumerate(section_items[:3]))
-        hero=f'''<header class="museum-chapter-header" data-chapter-kind="{kind}"><div class="museum-chapter-label"><span>{'技術附錄' if kind=='appendix' else ('第一部 · 義大利實驗' if pagename in list(KINDS)[:20] else '第二部 · 臺灣觀測')}</span><b>{escape(chapter)}</b></div><div class="museum-chapter-heading"><p class="museum-kicker">{escape(kicker)}</p><h1{f' id="{escape(headid)}"' if headid else ''}>{escape(clean_title)}</h1><div class="museum-chapter-lead">{lead}</div></div><nav class="museum-waypoints" aria-label="本章起點">{waypoints}</nav></header>'''
+        longpage=bool(re.match(r'p\d\d_',pagename))
+        waypoints=''.join(f'<a href="#{escape(sid)}"><span>{i+1:02d}</span>{escape(title)}</a>' for i,(sid,title) in enumerate(section_items if longpage else section_items[:3]))
+        hero=f'''<header class="museum-chapter-header" data-chapter-kind="{kind}"><div class="museum-chapter-label"><span>{'技術附錄' if kind=='appendix' else ('第一部 · 義大利實驗' if pagename.startswith('p') else '第二部 · 臺灣觀測')}</span><b>{escape(chapter)}</b></div><div class="museum-chapter-heading"><p class="museum-kicker">{escape(kicker)}</p><h1{f' id="{escape(headid)}"' if headid else ''}>{escape(clean_title)}</h1><div class="museum-chapter-lead">{lead}</div></div><nav class="museum-waypoints{" waypoints-all" if longpage else ""}" aria-label="本頁目錄">{waypoints}</nav></header>'''
         heading.replace_with(BeautifulSoup(hero,'html.parser'))
     context['body']=f'<div class="museum-shell museum-{kind}{" museum-home" if home else ""}" data-page="{escape(pagename)}">{chrome}{str(soup)}</div>'
 

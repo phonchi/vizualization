@@ -1,0 +1,30 @@
+{
+ "p08_ct": {
+  "sha": "b07c84d3c06058f2",
+  "seconds": 0.1
+ },
+ "p08_detections": {
+  "sha": "da23619787a743df",
+  "seconds": 0.1
+ },
+ "p08_detections_statsmodels": {
+  "sha": "737636e97dfad896",
+  "seconds": 1.0
+ },
+ "p08_fit": {
+  "sha": "ee2bf707d4379253",
+  "seconds": 51.1
+ },
+ "p08_norm": {
+  "sha": "a510e9fed10273b4",
+  "seconds": 0.7
+ },
+ "p08_one_event": {
+  "sha": "3991a43c6e410913",
+  "seconds": 0.6
+ },
+ "p08_rectangle": {
+  "sha": "8573ac1812630a82",
+  "seconds": 4.8
+ }
+}

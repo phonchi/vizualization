@@ -104,3 +104,29 @@ html:has(.museum-shell) .bd-main .bd-content .bd-article-container .bd-article{w
 }
 @media(min-width:1280px){.museum-home-hero{padding:40px 30px;column-gap:24px}.museum-home-hero h1{font-size:clamp(42px,3.6vw,64px)!important}}
 @media print{html:has(.museum-shell) .bd-sidebar-primary{display:none!important}}
+
+/* ---- 長頁（pNN_*）：完整頁內目錄、程式分頁、核心結論框 ---- */
+.museum-waypoints.waypoints-all{gap:4px 22px}
+.museum-waypoints.waypoints-all a{font-size:14px;line-height:1.65;border-top-width:1px;padding:9px 0}
+@media(min-width:1600px){.museum-chapter-header:has(.waypoints-all){grid-template-columns:100px minmax(0,1fr)}.museum-waypoints.waypoints-all{grid-column:2;grid-row:auto;display:grid}}
+.museum-shell .museum-section>h4{font-size:19px;margin-top:1.5em}
+.museum-shell .sd-tab-set{margin:28px 0;border:1px solid var(--tc-rule);border-radius:3px;background:var(--tc-paper)}
+.museum-shell .sd-tab-set>label{font-size:15px;font-weight:650;padding:11px 18px 9px;color:var(--tc-muted)}
+.museum-shell .sd-tab-set>input:checked+label{color:var(--tc-accent);border-color:var(--tc-accent)}
+.museum-shell .sd-tab-set>input:focus-visible+label{outline:3px solid var(--tc-accent);outline-offset:-3px}
+.museum-shell .sd-tab-content{padding:14px 18px 18px;box-shadow:none;border-top:1px solid var(--tc-rule);min-width:0}
+.museum-shell .sd-tab-content pre{font-size:14px;line-height:1.65;max-height:620px}
+.museum-shell .sd-tab-content .highlight-text pre{border-left:3px solid var(--tc-accent);background:var(--tc-accent-tint)}
+.museum-shell .sd-tab-content p{font-size:16px}
+.museum-shell .admonition.keypoint{border:0;border-left:4px solid var(--tc-accent);background:var(--tc-accent-tint)}
+.museum-shell .admonition.pitfall{border:0;border-left:4px solid var(--tc-quake);background:color-mix(in srgb,var(--tc-quake) 7%,transparent)}
+.museum-shell .admonition.pitfall>.admonition-title{color:var(--tc-quake)}
+.museum-shell .admonition :is(p,li){font-size:17px}
+@media(max-width:767px){.museum-shell .sd-tab-set>label{padding:10px 12px;font-size:14px}.museum-shell .sd-tab-content{padding:10px}.museum-shell .sd-tab-content pre{font-size:12.5px}}
+
+/* 警示框標題沿用框色；窄螢幕的長路徑可斷行 */
+.bd-article .admonition.pitfall > .admonition-title,
+.bd-article .admonition.keypoint > .admonition-title { background: transparent; }
+.bd-article .admonition.pitfall > .admonition-title::before,
+.bd-article .admonition.keypoint > .admonition-title::before { background: transparent; }
+.bd-article :not(pre) > code, .bd-article :not(pre) > code .pre { overflow-wrap: anywhere; white-space: normal; }
