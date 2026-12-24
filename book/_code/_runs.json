@@ -1,4 +1,244 @@
 {
+ "p02_aic": {
+  "sha": "32ea92ba8afb2584",
+  "seconds": 1.3
+ },
+ "p02_bootstrap": {
+  "sha": "c4966365394233b2",
+  "seconds": 0.8
+ },
+ "p02_bootstrap_scipy": {
+  "sha": "c169ce9e0d40fa1b",
+  "seconds": 0.7
+ },
+ "p02_intervals": {
+  "sha": "18eb8ff6746d2ed5",
+  "seconds": 0.7
+ },
+ "p02_intervals_statsmodels": {
+  "sha": "a4f973fbed88aaca",
+  "seconds": 1.3
+ },
+ "p02_limit": {
+  "sha": "93adaa9cfdee79f3",
+  "seconds": 0.8
+ },
+ "p02_nb": {
+  "sha": "7c0fe8849d1302ab",
+  "seconds": 0.7
+ },
+ "p02_nb_statsmodels": {
+  "sha": "5af43223012aa6cb",
+  "seconds": 1.2
+ },
+ "p02_optim": {
+  "sha": "6d45177348f30ba2",
+  "seconds": 0.8
+ },
+ "p02_pvalue": {
+  "sha": "d732e559f5902f17",
+  "seconds": 0.7
+ },
+ "p02_pvalue_statsmodels": {
+  "sha": "cd8ee3e78137c376",
+  "seconds": 0.9
+ },
+ "p02_template": {
+  "sha": "14f52d02bb62f392",
+  "seconds": 0.8
+ },
+ "p02_trend": {
+  "sha": "905a9f73408573e2",
+  "seconds": 0.7
+ },
+ "p02_trend_statsmodels": {
+  "sha": "9d341f7d13a78109",
+  "seconds": 1.2
+ },
+ "p02_weibull": {
+  "sha": "6dc2e777726933d2",
+  "seconds": 1.5
+ },
+ "p02_weibull_scipy": {
+  "sha": "3d36c611ebff9173",
+  "seconds": 1.8
+ },
+ "p03_binning": {
+  "sha": "0173bf75291c3ab5",
+  "seconds": 0.8
+ },
+ "p03_bpositive": {
+  "sha": "528ed0d7c998c389",
+  "seconds": 2.2
+ },
+ "p03_bpositive_seismostats": {
+  "sha": "edbfe47f69177c2a",
+  "seconds": 13.8
+ },
+ "p03_btest": {
+  "sha": "a9dfaaf9754fc781",
+  "seconds": 2.4
+ },
+ "p03_bvalue": {
+  "sha": "07e21188bbc67af9",
+  "seconds": 5.8
+ },
+ "p03_bvalue_seismostats": {
+  "sha": "5bb834e1a5ef44e0",
+  "seconds": 7.4
+ },
+ "p03_exponential_seismostats": {
+  "sha": "914ceca29d4676bc",
+  "seconds": 18.8
+ },
+ "p03_extrapolate": {
+  "sha": "3524616b76634734",
+  "seconds": 4.4
+ },
+ "p03_hand": {
+  "sha": "16a88cc383f7c927",
+  "seconds": 0.3
+ },
+ "p03_lsq": {
+  "sha": "bd13ed3f624d7e2d",
+  "seconds": 1.0
+ },
+ "p03_mc": {
+  "sha": "e1ac1c3849e69db0",
+  "seconds": 42.4
+ },
+ "p03_mc_seismostats": {
+  "sha": "6787ebfeba5d3945",
+  "seconds": 71.4
+ },
+ "p03_stai": {
+  "sha": "87e6db5e52d3b5a6",
+  "seconds": 4.0
+ },
+ "p03_unequal": {
+  "sha": "87de8dd36a8d6ec9",
+  "seconds": 3.8
+ },
+ "p03_unequal_seismostats": {
+  "sha": "9c5b433132839f7e",
+  "seconds": 8.6
+ },
+ "p03_wholerange": {
+  "sha": "68daa39aec284e34",
+  "seconds": 7.4
+ },
+ "p03_windows": {
+  "sha": "cc313cadb9b07efb",
+  "seconds": 2.8
+ },
+ "p03_windows_seismostats": {
+  "sha": "4e144813d8daa92b",
+  "seconds": 15.1
+ },
+ "p04_adaptive": {
+  "sha": "2242d6de6f1df871",
+  "seconds": 75.7
+ },
+ "p04_ppe_cell": {
+  "sha": "65fe2292702022ce",
+  "seconds": 3.7
+ },
+ "p04_ppe_fit": {
+  "sha": "ded59e24222d4713",
+  "seconds": 73.1
+ },
+ "p04_sup": {
+  "sha": "443e4bcff57c790a",
+  "seconds": 0.1
+ },
+ "p04_sup_statsmodels": {
+  "sha": "fa31f53e2b17e803",
+  "seconds": 74.9
+ },
+ "p04_svp_cv": {
+  "sha": "471d8157048b054e",
+  "seconds": 93.2
+ },
+ "p04_svp_scipy": {
+  "sha": "0e22f00daac7fb91",
+  "seconds": 7.1
+ },
+ "p04_svp_statsmodels": {
+  "sha": "f0edb09f4f4ceb58",
+  "seconds": 46.8
+ },
+ "p05_branching": {
+  "sha": "1de229461590f217",
+  "seconds": 0.3
+ },
+ "p05_hawkes_hand": {
+  "sha": "dc0c75054f051940",
+  "seconds": 1.1
+ },
+ "p05_not_triggering": {
+  "sha": "d7a94531a9299f39",
+  "seconds": 2.2
+ },
+ "p05_omori_etas": {
+  "sha": "6062f5e234e7d80e",
+  "seconds": 21.9
+ },
+ "p05_omori_glm": {
+  "sha": "35da3723b1d87dcc",
+  "seconds": 3.3
+ },
+ "p05_omori_integral": {
+  "sha": "320ada8fa11b6685",
+  "seconds": 0.5
+ },
+ "p05_omori_scipy": {
+  "sha": "fbc2895bcd7cb0bd",
+  "seconds": 2.2
+ },
+ "p05_productivity": {
+  "sha": "966acbad5d376f93",
+  "seconds": 1.8
+ },
+ "p05_recursion": {
+  "sha": "6a53a1358111dadf",
+  "seconds": 1.5
+ },
+ "p05_residual": {
+  "sha": "a71cc2344fcee3c2",
+  "seconds": 1.4
+ },
+ "p05_thinning": {
+  "sha": "d886add553a6d0e1",
+  "seconds": 1.3
+ },
+ "p06_boundary": {
+  "sha": "2ad35302dc942817",
+  "seconds": 5.9
+ },
+ "p06_branching": {
+  "sha": "7064ed4b07c252da",
+  "seconds": 1.1
+ },
+ "p06_decluster": {
+  "sha": "9abd42d51199f9e5",
+  "seconds": 20.7
+ },
+ "p06_em3": {
+  "sha": "9d24275ece136daf",
+  "seconds": 0.2
+ },
+ "p06_one_event": {
+  "sha": "3ddab37c52110d38",
+  "seconds": 9.4
+ },
+ "p06_pkg_mizrahi": {
+  "sha": "ca8150845a9550d0",
+  "seconds": 3.8
+ },
+ "p06_pkg_r": {
+  "sha": "e66448b4ad67b4ce",
+  "seconds": 43.2
+ },
  "p08_circular": {
   "sha": "dc01ccbe507e8f90",
   "seconds": 1.8

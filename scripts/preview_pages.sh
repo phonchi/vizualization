@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 草稿預覽：執行指定頁、同步 notebook、建置（不加 -W），輸出警告。用法：preview_pages.sh p08_psi_eepas ...
-set -uo pipefail; cd "$(dirname "$0")/.."; export TEACHING_REPORT_DIR=${TEACHING_REPORT_DIR:-reference/notes/deepen_20261224/build}
+set -uo pipefail; cd "$(dirname "$0")/.."; [ -n "${IN_HEAVY:-}" ] || exec scripts/heavy.sh "scripts/$(basename "$0")" "$@"
+export TEACHING_REPORT_DIR=${TEACHING_REPORT_DIR:-reference/notes/deepen_20261224/build}
 mkdir -p "$TEACHING_REPORT_DIR"
 .venv/bin/python scripts/execute_teaching_pages.py --in-process "$@" | grep -v "^  cell" | cut -c1-600
 [ "${NO_BUILD:-}" ] && exit 0

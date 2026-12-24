@@ -16,6 +16,1013 @@
 # ---
 
 # %% [markdown]
-# # 5. 叢集律與條件強度
+# # 5. 叢集律與條件強度：讓率跟著地震走
 #
-# 撰寫中。
+# 2016 年 8 月 24 日凌晨，義大利中部 Amatrice 發生規模 6.2 的地震。在這之前的一整年，震央 30 公里內只有 3 顆規模 3 以上的地震；主震之後的第一個小時就有 34 顆。換成每天的率，是 0.008 顆對 816 顆，相差約 10 萬倍，而且這個率在一天之內又掉了一大截。
+#
+# {doc}`第 4 頁 <p04_spatial_baselines>`的三個模型都沒有辦法描述這件事。這一頁要回答三個問題：這種暴增與衰減有什麼規律？怎麼從事件的時間直接估出規律的參數與不確定性？以及，怎麼把「剛才發生了什麼」寫進率裡，讓模型自己隨歷史更新？第三個問題的答案叫做**條件強度**（conditional intensity），它是{doc}`第 6 頁 <p06_etas>`的 ETAS、{doc}`第 8 頁 <p08_psi_eepas>`的 EEPAS 共用的語言。
+#
+# 全頁分成四段。5.1 到 5.6 節談經驗律：餘震怎麼衰減、大地震多生多少餘震、最大餘震有多大、前震有沒有規律。5.7 到 5.10 節建立條件強度、推導概似、比較模型。5.11 到 5.13 節談怎麼檢查與模擬。5.14 節以後處理一個容易被跳過的問題：看到叢集，能不能說是觸發？
+
+# %% tags=["remove-input"]
+from gdms_toolkit.viz import setup_plotly
+setup_plotly()
+
+# %% tags=["remove-input"]
+import json
+from pathlib import Path
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+from IPython.display import HTML, display
+from gdms_toolkit import italy
+from gdms_toolkit.viz import ACCENT, PALETTE, QUAKE_COLOR, SEQUENTIAL, apply_layout, show_diagram
+import gdms_toolkit
+D = json.loads((Path(gdms_toolkit.__file__).resolve().parents[1]/'book/_data/p05.json').read_text())
+F = D['omori']; GRAY = '#64748b'
+def integ(a, b, c, p): return np.log((b+c)/(a+c)) if abs(p-1) < 1e-9 else ((b+c)**(1-p)-(a+c)**(1-p))/(1-p)
+
+# %% [markdown]
+# ## 5.1 動機：率在幾小時內差幾個數量級
+#
+# ### 前一個模型解釋不了什麼
+#
+# 第 4 頁的 SUP 與 SVP 假設率不隨時間改變。PPE 的率會變，但變得非常慢：它的時間項是目錄開始至今天數的倒數。Amatrice 主震當天距 1960 年初 20,690 天，一天之內這個倒數只減少 $1/20690$，也就是 0.005%。新發生的大地震要等 50 天的輸入延遲過了才會進入 PPE，之後的貢獻同樣以 $1/t$ 緩慢下降。這三個模型回答的是「哪裡長期比較容易有地震」，對「昨天剛有大地震，今天會怎樣」沒有意見。
+
+# %% tags=["remove-input"]
+q = D['motive']; tau, mag = np.array(q['long_tau']), np.array(q['long_mag']); k = (tau > -60) & (tau <= 200) & (tau != 0)
+fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=.08, row_heights=[.45, .55])
+fig.add_scatter(x=tau[k], y=mag[k], mode='markers', marker=dict(size=4+3*(mag[k]-3), color=ACCENT, opacity=.55), name='M≥3 地震', row=1, col=1, hovertemplate='第 %{x:.2f} 天<br>M %{y}<extra></extra>')
+big = [(0, 6.2, 'Amatrice')] + [(63.737, 6.1, 'Visso'), (67.211, 6.6, 'Norcia'), (147.36, 5.7, 'Campotosto')]
+fig.add_scatter(x=[b[0] for b in big], y=[b[1] for b in big], text=[b[2] for b in big], mode='markers+text', textposition=['top right', 'top left', 'top right', 'top right'], marker=dict(symbol='star', size=13, color=QUAKE_COLOR), name='主要大事件', row=1, col=1)
+h = np.histogram(tau[k], np.arange(-60, 201))[0]
+fig.add_bar(x=np.arange(-59.5, 200), y=np.where(h > 0, h, np.nan), marker_color=ACCENT, name='每日顆數', showlegend=False, row=2, col=1)
+fig.update_yaxes(title_text='規模', range=[2.8, 7.4], row=1, col=1); fig.update_yaxes(title_text='顆／天', type='log', row=2, col=1); fig.update_xaxes(title_text='距 Amatrice 主震（天）', row=2, col=1)
+apply_layout(fig, title='主震前 60 天到後 200 天：HORUS，30 公里內，M≥3', height=520, legend=dict(orientation='h', y=-.16)); fig
+
+# %% [markdown]
+# 圖上沒有長條的日子，表示當天沒有 M≥3 的地震（對數軸畫不出零）。10 月 26 日的 Visso 與 10 月 30 日的 Norcia 又各自把率拉高一次，後面會用到這一段。
+#
+# ### 手算：分散指數
+#
+# {doc}`第 2 頁 <p02_counts_likelihood>`說過，Poisson 計數的變異數等於平均數，所以**分散指數**（dispersion index，樣本變異數除以樣本平均數）應該在 1 附近。取主震後的前 10 天，每天的顆數是
+#
+# 134、13、13、11、11、6、3、9、7、7。
+#
+# 總和 214，平均 21.4。每個數減去平均、平方、相加，得 14,180.4；除以 $10-1$，樣本變異數是 1575.6。分散指數
+#
+# $$
+# D=\frac{1575.6}{21.4}=73.6 .
+# $$
+#
+# 若率固定，$(10-1)D$ 近似服從自由度 9 的卡方分布，平均是 9，觀測值是 663。Poisson 配固定率的假設完全失敗。
+#
+# 有意思的是，去掉第一天再算一次。剩下 9 天平均 8.89，變異數 11.6，分散指數只有 1.31。所以上面的 73.6 幾乎全部來自「率在下降」。這給了我們第一個模型的方向：先保留 Poisson，但讓率隨時間下降。等到這樣還不夠時（5.7 節），再讓事件影響彼此。
+#
+# ### 幾個名詞，以及它們的限制
+#
+# **主震**（mainshock）是一段序列裡作為參考的最大事件，**餘震**（aftershock）是其後鄰近地區的相關活動，**前震**（foreshock）是主震之前的相關活動。**群震**（swarm）是一段密集活動，沒有一顆明顯最大的事件。這些名稱都是**事後**給的：8 月 24 日到 10 月 29 日之間，Amatrice 是主震；10 月 30 日規模 6.6 的 Norcia 發生後，同一顆地震也可以叫做前震。資料裡沒有任何欄位寫著誰是誰的餘震，這一頁的「餘震」一律指「參考事件之後、固定半徑與門檻以內的地震」。
+#
+# ## 5.2 Omori–Utsu 律：餘震率怎麼下降
+#
+# ### 定義
+#
+# 1891 年濃尾地震後，大森房吉統計有感餘震，發現單位時間的次數與 $K/(t+c)$ 很接近，指數衰減反而不合。宇津德治在 1957 年指出許多序列下降得更快，於是加入一個指數。這就是**Omori–Utsu 律**（文獻也稱修正大森公式）：
+#
+# $$
+# r(\tau)=\frac{K_O}{(\tau+c)^p},\qquad K_O>0,\ c>0 .
+# $$
+#
+# $\tau$ 是主震後的天數，$r$ 的單位是顆／天。$K_O$ 控制活動量，下標 $O$ 用來和 5.4 節的產能 $K$ 區分；它的單位是「顆・天$^{p-1}$」，$p$ 不同的兩條序列不能直接比 $K_O$。$p$ 控制衰減的快慢：$\tau\gg c$ 時，時間加倍，率變成 $2^{-p}$ 倍。$c$ 是早期轉折的時間，$\tau\ll c$ 時率幾乎是常數 $K_Oc^{-p}$。
+#
+# Utsu、Ogata 與 Matsu’ura（1995）整理了三十多年來兩百多個 $p$ 的估計值，範圍從 0.6 到 2.5，中位數約 1.1。其中 Utsu（1961、1969）以日本為主的 51 條序列裡，$p$ 和主震規模看不出相關。
+#
+# 冪次衰減和指數衰減的差別在尾巴。指數衰減有固定的半衰期，過了幾個半衰期就結束。冪次衰減沒有特徵時間：每過十倍的時間，率才降為約十分之一。濃尾地震的餘震以百年資料畫圖，仍大致沿著同一條曲線。
+#
+# ### 累積數：積分的兩種情形
+#
+# 從 $a$ 到 $b$ 的期望顆數，是把率積分。令 $s=\tau+c$：
+#
+# $$
+# N(a,b)=K_O\int_{a+c}^{b+c}s^{-p}\,ds=K_O\,I(a,b;c,p),\qquad
+# I=\begin{cases}
+# \dfrac{(b+c)^{1-p}-(a+c)^{1-p}}{1-p}, & p\ne1,\\[2mm]
+# \ln\dfrac{b+c}{a+c}, & p=1 .
+# \end{cases}
+# $$
+#
+# 兩式在 $p\to1$ 時相接。令 $L=\ln\frac{b+c}{a+c}$、$z=(1-p)L$，提出 $(a+c)^{1-p}$：
+#
+# $$
+# I=(a+c)^{1-p}\,L\,\frac{e^{z}-1}{z}.
+# $$
+#
+# $z\to0$ 時 $(e^z-1)/z\to1$、$(a+c)^{1-p}\to1$，得到 $I\to L$。這個寫法同時解決數值問題。直接套第一個公式，$p$ 接近 1 時分子是兩個幾乎相等的數相減，再除以很小的數；恰好等於 1 時則是 0 除以 0。用 `expm1(z)/z` 就沒有這個問題。
+#
+# ::::{tab-set}
+# :::{tab-item} 兩種寫法的誤差
+# ```{literalinclude} _code/p05_omori_integral.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_omori_integral.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 輸出要老實讀：$1-p=10^{-8}$ 時，直接套公式的相對誤差只有 $3\times10^{-10}$，對估計值沒有影響。真正會出事的是兩種情況，一是 $p$ 恰好設成 1（除以零），二是最佳化程式用極小的步長做數值微分，誤差被步長放大。
+#
+# ### $p=1$ 是一條分界線
+#
+# 讓 $b\to\infty$。$p>1$ 時累積數收斂到 $K_Oc^{1-p}/(p-1)$；$p\le1$ 時發散，也就是「永遠有餘震，總數無限」。因此只有 $p>1$ 才能把 Omori–Utsu 律寫成機率密度：
+#
+# $$
+# g(\tau)=\frac{p-1}{c}\left(1+\frac{\tau}{c}\right)^{-p},\qquad
+# K_O=\kappa\,(p-1)\,c^{p-1},
+# $$ (eq:omori-density)
+#
+# 其中 $\kappa$ 是無限時間內的餘震總數。第 6 頁的 ETAS 用的是 $\kappa\,g(\tau)$ 這種「總數乘以密度」的寫法。有限時間窗則不受限制，$p\le1$ 照樣可以積分與估計。
+#
+# 密度 $g$ 的累積分布是 $G(\tau)=1-(1+\tau/c)^{1-p}$。令它等於 $1/2$，一半的餘震出現在 $\tau_{1/2}=c\,(2^{1/(p-1)}-1)$ 以前。取 $c=0.02$ 天：$p=1.2$ 時 $\tau_{1/2}=31c=0.62$ 天；$p=1.1$ 時是 $1023c=20.5$ 天；$p=1.05$ 時是約 $10^6c$，也就是 57 年。$p$ 只差 0.05，「餘震多久結束一半」就從三週變成半個世紀。引用 $p$ 時一定要連同標準誤一起看，而由有限時間窗外推到無限時間時要特別小心。
+#
+# ### 手算：Amatrice 的期望顆數
+#
+# 5.3 節會估出 Amatrice 序列（30 公里內、M≥3）的 $K_O=36.8$、$c=0.0205$ 天、$p=0.943$。先用它算第一天的期望數。$1-p=0.0573$，
+#
+# $$
+# I(0,1)=\frac{1.0205^{0.0573}-0.0205^{0.0573}}{0.0573}=\frac{1.00116-0.80026}{0.0573}=3.505,
+# $$
+#
+# 期望數是 $36.79\times3.505=129$ 顆，實際 134 顆。同樣的方法得到第 2 天 25.7 顆（實際 13 顆），第 10 天 4.4 顆（實際 7 顆）。瞬時率在主震後 1 小時是每天 505 顆，1 天後 36 顆，10 天後 4.2 顆。
+#
+# 餘震什麼時候算結束？一種定義是率降到主震前的背景水準（Utsu 等 1995 第 10 節）。解 $36.8\,\tau^{-0.943}=0.0082$，得 $\tau\approx7500$ 天，約 20 年。這是把 60 天的擬合外推一百多倍的結果，只能當成數量級：它說明「餘震期」用週計算會嚴重低估。
+#
+# ### 它是平均後的規律
+#
+# Omori–Utsu 律描述的是率，實際的顆數會在它附近跳動：第 2 天的期望是 25.7，實際只有 13，差了 2.5 個 Poisson 標準差。另一層平均更有趣。假設每一小塊斷層各自以**指數**衰減，衰減率 $u$ 因地而異，服從形狀 $p-1$、率 $c$ 的 Gamma 分布，全部加起來會是
+#
+# $$
+# \int_0^\infty u\,e^{-u\tau}\,\frac{c^{\,p-1}u^{p-2}e^{-cu}}{\Gamma(p-1)}\,du
+# =\frac{c^{\,p-1}}{\Gamma(p-1)}\cdot\frac{\Gamma(p)}{(\tau+c)^{p}}
+# =\frac{p-1}{c}\left(1+\frac{\tau}{c}\right)^{-p}.
+# $$
+#
+# 中間用的是 $\int_0^\infty u^{p-1}e^{-(\tau+c)u}du=\Gamma(p)/(\tau+c)^p$。結果恰好是 $g(\tau)$。也就是說，整體看到漂亮的冪次律，不代表任何一個組成部分是冪次律；很多條不同快慢的指數曲線疊起來就夠了。反過來，把許多序列疊加後得到的 $p$，也不是任何一條序列的 $p$。這個恆等式在 5.9 節還會變成加速計算的工具。
+#
+# ## 5.3 用事件時間估 $K_O$、$c$、$p$
+#
+# ### 概似：非齊次 Poisson
+#
+# 假設餘震是**非齊次 Poisson 過程**（inhomogeneous Poisson process）：率 $r(\tau)$ 是事先給定的時間函數，不重疊的時段互相獨立。觀測窗 $(S,T]$ 內有 $N$ 顆，時間 $\tau_1,\dots,\tau_N$。對數概似是
+#
+# $$
+# \ell(K_O,c,p)=\sum_{i=1}^N\ln r(\tau_i)-\int_S^Tr(\tau)\,d\tau
+# =N\ln K_O-p\sum_i\ln(\tau_i+c)-K_O\,I(S,T;c,p).
+# $$
+#
+# 第一個等號的推導留到 5.8 節，那裡會得到對任何點過程都成立的形式。
+#
+# ### 把 $K_O$ 解析消去
+#
+# 固定 $c,p$，對 $K_O$ 微分並令為零：$N/K_O-I=0$，所以 $\hat K_O=N/I(S,T;c,p)$。代回去得到**剖面概似**（profile likelihood）：
+#
+# $$
+# \ell_{\rm prof}(c,p)=N\ln\frac{N}{I(S,T;c,p)}-p\sum_i\ln(\tau_i+c)-N .
+# $$
+#
+# 三維搜尋變成二維。代價是 $\hat K_OI=N$ 永遠成立：期望總數一定等於觀測總數。拿這個相等來說模型很準，是在誇獎一個必然成立的恆等式。
+#
+# ### 另外兩條方程式在說什麼
+#
+# 對 $p$ 與 $c$ 微分，令為零：
+#
+# $$
+# \sum_i\ln(\tau_i+c)=\int_S^T\ln(\tau+c)\,r(\tau)\,d\tau,\qquad
+# \sum_i\frac{1}{\tau_i+c}=\int_S^T\frac{r(\tau)}{\tau+c}\,d\tau .
+# $$
+#
+# 左邊是觀測值的總和，右邊是模型的期望。MLE 就是讓三個統計量（個數、對數時間的總和、倒數時間的總和）的觀測值等於期望值。第二個統計量說明 $p$ 由所有事件在**對數時間**上的平均位置決定。第三個統計量被最早的幾顆主導：0.01 天的一顆事件貢獻是 33，10 天的只有 0.1。所以 $c$ 幾乎只看最前面的幾十分鐘，而那正是目錄最不可靠的時段。
+#
+# ### 標準誤
+#
+# {doc}`第 2 頁 <p02_counts_likelihood>`推導過 Fisher 資訊。對非齊次 Poisson 過程，它是
+#
+# $$
+# J_{jk}=\int_S^T\frac{1}{r(\tau)}\frac{\partial r}{\partial\theta_j}\frac{\partial r}{\partial\theta_k}\,d\tau,\qquad
+# \frac{1}{r}\nabla r=\Bigl(\frac1{K_O},\ -\frac{p}{\tau+c},\ -\ln(\tau+c)\Bigr),
+# $$
+#
+# 反矩陣 $J^{-1}$ 就是參數的近似共變異矩陣（Ogata 1999 式 11）。實作時令 $u=\ln(\tau+c)$ 再做梯形積分，讓格點集中在早期；在線性時間上等距取點，會漏掉前幾小時的大部分資訊。
+#
+# ::::{tab-set}
+# :::{tab-item} SciPy：事件時間的 MLE
+# ```{literalinclude} _code/p05_omori_scipy.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_omori_scipy.out
+# :language: text
+# ```
+# :::
+# :::{tab-item} statsmodels：細箱 Poisson 迴歸
+# ```{literalinclude} _code/p05_omori_glm.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_omori_glm.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 第二種作法利用一個事實：令 $e_j$ 是第 $j$ 箱的期望數，$w_j$ 是箱寬，$\tau_j$ 是箱中點。固定 $c$ 時，$\ln e_j=\ln K_O-p\ln(\tau_j+c)+\ln w_j$ 對參數是線性的，所以可以交給任何套件的 Poisson 迴歸，再對 $c$ 掃描。箱子切細時兩者一致，1000 箱得到 $p=0.9426$。只切 10 箱時，$K_O$ 偏成 40.6，因為寬箱裡率變化很大，用箱中點的率代表整箱並不準。
+#
+# 兩者的標準誤卻不同：迴歸給 $p$ 的誤差是 0.025，Fisher 矩陣給 0.038。迴歸把 $c$ 當成已知數，漏掉了 $c$ 與 $p$ 的相關（這裡是 0.74）帶來的那一份。用任何「先固定一個、再估另一個」的流程，都會低估不確定性。
+
+# %% tags=["remove-input"]
+t = np.array(F['times']); e = np.geomspace(.004, 60, 20); h = np.histogram(t, e)[0]; x = np.geomspace(.002, 60, 300)
+fig = make_subplots(rows=1, cols=2, column_widths=[.5, .5], horizontal_spacing=.14, subplot_titles=('率：資料與擬合', 'ΔlnL：c 與 p'))
+fig.add_scatter(x=np.sqrt(e[1:]*e[:-1]), y=np.where(h > 0, h/np.diff(e), np.nan), mode='markers', name='對數箱的觀測率', marker=dict(color=GRAY, size=8), error_y=dict(type='data', array=np.sqrt(h)/np.diff(e), color=GRAY, thickness=1), row=1, col=1)
+fig.add_scatter(x=x, y=F['K']*(x+F['c'])**-F['p'], name='Omori–Utsu MLE', line=dict(color=ACCENT, width=3), row=1, col=1)
+s = F['surface']; X, Y, Z = np.array(s['log10c']), np.array(s['p']), np.array(s['Z'])
+fig.add_contour(x=X, y=Y, z=Z, colorscale=SEQUENTIAL, zmin=-10, zmax=0, contours=dict(start=-10, end=0, size=1), colorbar=dict(title='ΔlnL', len=.9), row=1, col=2, hovertemplate='log₁₀c %{x:.2f}<br>p %{y:.2f}<br>%{z:.1f}<extra></extra>')
+for lev, w in ((-1.15, 2), (-3.0, 3)):
+    fig.add_contour(x=X, y=Y, z=Z, contours=dict(start=lev, end=lev, size=1, coloring='lines'), line=dict(width=w), colorscale=[[0, QUAKE_COLOR], [1, QUAKE_COLOR]], showscale=False, showlegend=False, hoverinfo='skip', row=1, col=2)
+fig.add_scatter(x=[np.log10(F['c'])], y=[F['p']], mode='markers', marker=dict(symbol='x', size=11, color=QUAKE_COLOR), showlegend=False, row=1, col=2, name='MLE')
+fig.update_xaxes(type='log', title_text='距主震（天）', tickvals=[.01, .1, 1, 10], ticktext=['0.01', '0.1', '1', '10'], row=1, col=1); fig.update_yaxes(type='log', title_text='顆／天', row=1, col=1)
+fig.update_xaxes(title_text='c（天）', tickvals=np.log10([.002, .005, .01, .02, .05, .1, .2]), ticktext=['0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2'], row=1, col=2); fig.update_yaxes(title_text='p', row=1, col=2)
+apply_layout(fig, height=430, legend=dict(orientation='h', y=-.24)); fig
+
+# %% [markdown]
+# 左圖的分箱只用來看，估計用的是每一顆事件的時間，所以改變箱寬不會改變參數。右圖兩條紅線是下降 1.15 與 3.0 的等高線，對應兩個參數的 68% 與 95% 聯合範圍。等高線是斜的：$c$ 大一點，$p$ 就得大一點，兩者互相補償。
+#
+# $p=0.943\pm0.038$，95% 範圍約 0.87 到 1.02，包含 1。$c$ 的分布明顯不對稱，用「估計值加減兩倍標準誤」會得到幾乎是零的下界；改看單一參數的剖面概似（下降 1.92），範圍是 0.009 到 0.040 天，也就是 13 到 57 分鐘。用擬合出的參數模擬 400 份序列、每份重新估計，$c$ 與 $p$ 的散布是 0.0099 與 0.036，和 Fisher 矩陣的 0.0094 與 0.038 接近，表示這裡的大樣本近似可以用。
+#
+# ### $c$ 是物理，還是漏測？
+#
+# 大地震之後的幾分鐘到幾小時，波形互相重疊，小地震記不下來。這叫做**短期不完整**（short-term aftershock incompleteness，見{doc}`第 3 頁 <p03_catalog_statistics>`）。早期少了一批事件，率看起來比較平，擬合就會把 $c$ 推大。
+#
+# 判斷的辦法是換門檻。若 $c$ 是物理時間，M≥3 與 M≥4 應該給出差不多的 $c$；若主要是漏測，門檻越高漏得越少，$c$ 就會越小。左圖是四條義大利序列的結果，右圖是真值已知的模擬：真正的 $c$ 是 0.002 天，按「主震規模 $-4.5-0.75\log_{10}\tau$」這個門檻刪掉早期小地震，再重新估計（函數形式取自 Helmstetter 等人，轉引自 Naylor 等 2023 式 16；兩個係數是本站為示範選定的）。
+
+# %% tags=["remove-input"]
+fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=.06, subplot_titles=('四條真實序列（主震後 60 天）', '模擬：真值 c = 0.002 天'))
+nm = dict(Amatrice='Amatrice 2016', LAquila='L’Aquila 2009', Norcia='Norcia 2016', Emilia='Emilia 2012')
+for (n, lab), col, sym, dx in zip(nm.items(), (ACCENT, PALETTE[1], PALETTE[2], PALETTE[3]), ('circle', 'square', 'diamond', 'triangle-up'), (-.045, -.015, .015, .045)):
+    r = [v for v in D['table'] if v['name'] == n and v['S'] == 0]; c = np.array([v['c'] for v in r]); s = np.array([v['sec'] for v in r])/c
+    fig.add_scatter(x=[v['mc']+dx for v in r], y=c, mode='lines+markers', name=lab, line_color=col, marker=dict(symbol=sym, size=9), error_y=dict(type='data', array=c*np.exp(s)-c, arrayminus=c-c*np.exp(-s), thickness=1), row=1, col=1)
+R = D['incomplete']['result']
+for tag, lab, col, dash in (('full', '沒有漏測', GRAY, 'solid'), ('cut', '早期漏測', PALETTE[1], 'dash')):
+    q = np.array([R[f'{tag}{m}']['c'] for m in ('3.0', '3.5', '4.0')])
+    fig.add_scatter(x=[3, 3.5, 4], y=q[:, 1], mode='lines+markers', name=lab, line=dict(color=col, dash=dash), error_y=dict(type='data', array=q[:, 2]-q[:, 1], arrayminus=q[:, 1]-q[:, 0], thickness=1), row=1, col=2)
+fig.add_hline(y=.002, line_dash='dot', line_color=GRAY, row=1, col=2)
+fig.update_yaxes(type='log', tickvals=[.0005, .001, .002, .005, .01, .02, .05, .1], ticktext=['0.0005', '0.001', '0.002', '0.005', '0.01', '0.02', '0.05', '0.1']); fig.update_yaxes(title_text='估得的 c（天）', row=1, col=1); fig.update_xaxes(title_text='規模門檻', tickvals=[3, 3.5, 4])
+apply_layout(fig, height=430, legend=dict(orientation='h', y=-.22)); fig
+
+# %% [markdown]
+# 四條序列都呈現同一個方向：門檻從 3 提高到 4，$c$ 縮小約 5 到 15 倍。模擬中，漏測讓 M≥3 的 $c$ 從 0.002 變成 0.017，$p$ 也從 1.05 被推高到 1.10；門檻提高到 4，$c$ 回到 0.0035。沒有漏測的對照組在三個門檻下都在 0.002 附近。Utsu 等（1995）表 1 對 1993 年北海道南西外海地震的分析也是如此：$c$ 隨門檻提高而減小，門檻 4.8 以上變成零。
+#
+# 所以本頁的 $\hat c=0.02$ 天不該解讀成物理時間，它混了觀測能力。這不代表真正的 $c$ 是零：Utsu 等（1995）也列出仔細檢查過完整性之後、$c$ 仍大於零的例子。每條序列在高門檻下的誤差很大（Amatrice 在 M≥4 是 $0.004\pm0.006$），能確定的是趨勢，個別數值還不能。
+#
+# ### 起算時間 $S$ 與估壞的徵兆
+#
+# 避開漏測的另一個作法是晚一點開始算。同一份 Amatrice 資料，改變 $S$：
+#
+# | 起算 $S$（天） | $N$ | $\hat c$（天） | $c$ 的 95% 範圍 | $\hat p$ |
+# |---|---|---|---|---|
+# | 0 | 298 | 0.0205 | 0.009–0.040 | 0.943 |
+# | 0.02 | 281 | 停在下界 | 0.020 以下 | 0.911 |
+# | 0.1 | 238 | 停在下界 | 0.05 以下 | 0.907 |
+# | 1 | 164 | 3.74 | 整個搜尋範圍 | 1.202 |
+#
+# 丟掉前 29 分鐘的 17 顆事件，$c$ 就失去下界。$S=1$ 天時，$c$ 從零到 10 天都可以接受，$p$ 卻被帶到 1.20。$S$ 取多大，就只能看到比 $S$ 更晚的轉折；這時報告 $\hat c=3.74$ 天毫無意義，比較好的做法是固定 $c$，或者只報告 $p$ 對 $c$ 的條件結果。Ogata（1999）建議用 AIC 比較「整段一個模型」與「前後兩段各一個模型」來挑 $S$。
+#
+# 另一個典型的失敗是 Emilia 2012。以 $S=0.1$ 天起算，最佳化會讓 $c$ 變成 35 天、$p$ 撞上搜尋上界 5、$K_O$ 變成 $10^9$ 等級。原因可以從極限看出來：讓 $c$ 與 $p$ 一起變大、$p/c$ 保持不變，
+#
+# $$
+# \left(1+\frac\tau c\right)^{-p}=\exp\Bigl[-p\ln\bigl(1+\tfrac{\tau}{c}\bigr)\Bigr]\longrightarrow e^{-(p/c)\,\tau},
+# $$
+#
+# 冪次律退化成指數律。Emilia 主震 9 天後又發生規模 5.9 的地震，率在中途回升，單一條下降曲線只好把前段壓得很平。看到 $c$ 和 $p$ 一起往大值跑，意思是資料不支持冪次衰減，通常是序列裡有第二個大事件。
+#
+# 診斷順序可以固定成：多組起點的概似是否相同；估計值有沒有停在邊界；Fisher 矩陣能不能求逆；剖面概似在搜尋範圍內有沒有往兩側降超過 2。四項都過，才去解讀數值。
+#
+# ### 對數圖上畫直線，為什麼不行
+#
+# 最直覺的估法是畫每日次數，在雙對數圖上用最小平方拉一條直線，斜率就是 $-p$。拿真值 $p=1.1$、平均 300 顆的合成序列試 400 次，結果如下。
+
+# %% tags=["remove-input"]
+q = D['lsq']; lab = dict(mle='MLE（事件時間）', logbin='對數箱、丟掉零', daily='每日次數、丟掉零', daily_plus='每日次數加 1', cum='累積數的斜率')
+fig = go.Figure()
+for k, name in reversed(list(lab.items())):
+    lo, a, med, b, hi = q['q'][k]; col = ACCENT if k == 'mle' else GRAY
+    fig.add_scatter(x=[lo, hi], y=[name]*2, mode='lines', line=dict(color=col, width=2), showlegend=False, hoverinfo='skip')
+    fig.add_scatter(x=[a, b], y=[name]*2, mode='lines', line=dict(color=col, width=9), showlegend=False, hoverinfo='skip')
+    fig.add_scatter(x=[med], y=[name], mode='markers', marker=dict(color='white', size=8, line=dict(color=col, width=2)), showlegend=False, hovertemplate='中位數 %{x:.2f}<extra></extra>')
+fig.add_vline(x=1.1, line_dash='dash', line_color=QUAKE_COLOR); fig.update_xaxes(range=[.74, 1.21], title_text='估得的 p（紅色虛線是真值 1.1；粗線 68%，細線 95%）')
+apply_layout(fig, title='同一批合成序列，五種估法', height=360); fig
+
+# %% [markdown]
+# 每日次數的作法平均得到 0.91，95% 範圍的上緣才剛碰到 1.00，幾乎不會包含真值。問題有三個。第一，零不能取對數，丟掉沒有地震的日子，等於把後期的率墊高（真實的 Amatrice 序列，60 天裡有 13 天是零；同樣作法得到 0.82）。第二，補救的「加 1」讓偏差更大。第三，最小平方把每個點看成一樣準，但 134 顆的對數誤差約 0.09，1 顆的誤差約 1。改用對數寬度的箱，偏差縮小到 1.08，因為後期的箱夠寬、很少是零。
+#
+# 累積數的作法最危險。它的散布只有 0.013，看起來精準，中位數卻是 0.87。$N(\tau)\propto\tau^{1-p}$ 只在 $p<1$ 時成立；$p>1$ 時累積數趨近常數，斜率仍然是正的，換算出來的 $p$ 永遠小於 1。
+#
+# ## 5.4 產能律：大地震多生多少餘震
+#
+# ### 定義
+#
+# **產能**（productivity）是一顆地震平均帶來的餘震數。它隨規模指數增加：
+#
+# $$
+# \kappa(m)=K\,e^{\alpha(m-m_0)} .
+# $$
+#
+# $m_0$ 是計數的規模門檻，$K$ 是門檻規模事件的產能，$\alpha$ 是增加的速度。規模加 1，產能乘上 $e^\alpha$。把 $\kappa(m)$ 乘上{eq}`eq:omori-density` 的密度，就是一顆規模 $m$ 的地震對未來率的完整貢獻；$K_O=\kappa(m)(p-1)c^{p-1}$ 是兩種寫法之間的換算。
+#
+# 「餘震數」有兩種意思，混用會出錯。ETAS 裡的 $\kappa$ 只算**直接**後代；從目錄直接數出來的，包含後代的後代，也包含碰巧落在範圍內的背景地震。本節數的是後者。
+#
+# ### 從義大利目錄估 $\alpha$
+#
+# 取 1990 到 2021 年 M≥4 的地震，若它之前 365 天、100 公里內沒有同樣大或更大的地震，就當成候選主震，共 343 顆。其中 12 顆在 30 天、30 公里內出現更大的地震（5.6 節會談它們），剩下 331 顆，各數 30 天、30 公里內 M≥2.5 的地震。
+
+# %% tags=["remove-input"]
+P = D['productivity']; M, n = np.array(P['M']), np.array(P['count']); rng = np.random.default_rng(1); x = np.linspace(4, 6.7, 60); fig = go.Figure()
+fig.add_scatter(x=M+rng.uniform(-.03, .03, len(M)), y=np.where(n > 0, n, .5), mode='markers', marker=dict(color=GRAY, size=6, opacity=.5), name='一個主震（0 顆畫在 0.5）', customdata=np.c_[P['day'], n], hovertemplate='%{customdata[0]}<br>M %{x:.1f}，%{customdata[1]} 顆<extra></extra>')
+fig.add_scatter(x=[g['mm'] for g in P['group']], y=[g['mean'] for g in P['group']], mode='markers', marker=dict(symbol='diamond', size=12, color=PALETTE[1]), name='分組平均')
+fig.add_scatter(x=x, y=np.exp(P['nb']['b0']+P['nb']['alpha']*(x-4)), name=f"負二項迴歸，α = {P['nb']['alpha']:.2f}", line=dict(color=ACCENT, width=3))
+fig.update_yaxes(type='log', title_text='30 天內 M≥2.5 的顆數', tickvals=[.5, 1, 10, 100, 1000], ticktext=['0', '1', '10', '100', '1,000']); fig.update_xaxes(title_text='主震規模')
+apply_layout(fig, title='產能律：平均很規律，個別差很多', height=430, legend=dict(orientation='h', y=-.22), hovermode='closest'); fig
+
+# %% [markdown]
+# ::::{tab-set}
+# :::{tab-item} 三種迴歸
+# ```{literalinclude} _code/p05_productivity.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_productivity.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 三種迴歸給出三個答案。Poisson 迴歸得到 $2.90\pm0.02$，殘差的離散程度卻是假設的 22 倍，標準誤完全不可信，而且結果被少數幾顆大主震主導。丟掉零再取對數，得到偏低的 2.28，因為小主震有一大半沒有餘震，丟掉它們等於只留下「產能高的小主震」。負二項迴歸容許額外變異，得到 $\alpha=2.71\pm0.19$，也就是規模加 1，餘震變成 15 倍。它和{doc}`第 1 頁 <p01_forecast_experiment>`規格卡中 $b=1.084$ 換算的 $\beta=2.50$ 相差約一個標準誤，資料不足以說兩者不同。這個比較在下一節會變得很重要。
+#
+# ### 它也是平均後的規律
+#
+# 2003 年 3 月 29 日的 M5.4 地震，30 天內有 175 顆 M≥2.5 的後續地震；2001 年 5 月 19 日的 M5.4，一顆都沒有。目錄規模大於 4.95、不超過 5.45 的這一組的平均是 35 顆，變異數 1787，分散指數 51。產能律說的是平均，單一主震的餘震數可以上下差十倍以上。做預報時只代入平均產能，會嚴重低估不確定性；{doc}`第 7 頁 <p07_short_term>`會用序列自己的早期資料來修正。
+#
+# 這組數字也依賴選法。半徑固定 30 公里，對 M4 太大、對 M6.6 可能太小；沒有扣掉背景；2016 年 10 月的 Norcia 被當成主震，它的 1862 顆裡有一部分仍屬於 Amatrice 序列。換一套時空窗，$\alpha$ 會移動。
+#
+# ## 5.5 Båth 定律：最大餘震為什麼大約小 1.2
+#
+# ### 現象與一個常見的錯誤推導
+#
+# **Båth 定律**（Båth’s law）說，主震與最大餘震的規模差 $\Delta M$ 平均約 1.2，而且與主震規模無關（Båth 1965）。它聽起來像一條獨立的物理定律，其實可以由前面兩條律推出來。從統計角度解釋它的研究很早就有（Vere-Jones 1969；Lombardi 2002）；以下的推導與手算由本站寫出，義大利的數字也是本站計算。
+#
+# 先排除一個似是而非的想法：把主震與餘震當成同一個 GR 分布的樣本，最大與次大的差就是 $\Delta M$。GR 是指數分布，由無記憶性，最大值超過次大值的部分仍是率 $\beta$ 的指數分布，平均 $1/\beta=0.40$（$b=1.084$）。這比觀測到的小得多，而且最可能的值是零。主震在這裡是**先被選出來**的，它的規模不是和餘震一起抽的。
+#
+# ### 推導
+#
+# 假設規模 $M$ 的主震帶來 Poisson 個餘震，期望數是 $\kappa(M)=Ke^{\alpha(M-m_0)}$，每顆的規模獨立服從{doc}`第 3 頁 <p03_catalog_statistics>`的 GR 分布，$P(m'>m)=e^{-\beta(m-m_0)}$。Poisson 計數經過獨立篩選仍是 Poisson，所以規模超過 $m$ 的餘震數是期望 $\kappa(M)e^{-\beta(m-m_0)}$ 的 Poisson。最大餘震 $M_1$ 不超過 $m$，等於這種餘震一顆都沒有：
+#
+# $$
+# P(M_1\le m)=\exp\bigl[-\kappa(M)\,e^{-\beta(m-m_0)}\bigr].
+# $$
+#
+# 這是 Gumbel 分布。換成規模差 $\Delta M=M-M_1$，
+#
+# $$
+# P(\Delta M>\delta)=\exp\bigl[-K\,e^{(\alpha-\beta)(M-m_0)}\,e^{\beta\delta}\bigr].
+# $$
+#
+# Gumbel 分布的平均是眾數加上 $\gamma_E/\beta$，$\gamma_E=0.5772$ 是 Euler 常數，標準差是 $\pi/(\sqrt6\,\beta)$，因此
+#
+# $$
+# \mathbb E[\Delta M]=\Bigl(1-\frac{\alpha}{\beta}\Bigr)(M-m_0)-\frac{\ln K+\gamma_E}{\beta},\qquad
+# \operatorname{SD}[\Delta M]=\frac{\pi}{\sqrt6\,\beta}.
+# $$
+#
+# 平均式忽略了「一顆餘震都沒有」的情形，$\kappa(M)$ 夠大時可以不管。**只有 $\alpha=\beta$ 時，第一項才消失，$\Delta M$ 才與主震規模無關**。換句話說，Båth 定律成立與「產能的成長速度剛好等於 GR 的下降速度」是同一件事：主震大 1 級，餘震多 $10^b$ 倍，最大的那顆也跟著大 1 級。
+#
+# ### 手算：要多少產能才會剛好是 1.2
+#
+# 取 $\alpha=\beta=2.496$。由 $1.2=-(\ln K+0.5772)/2.496$，得 $\ln K=-(2.995+0.577)=-3.572$，$K=0.0281$。標準差是 $1.2825/2.496=0.51$。取 $P(\Delta M>\delta)=0.84$ 與 $0.16$ 反解，68% 的主震落在 0.73 到 1.67 之間。所以「平均 1.2」底下，差 0.7 或 1.7 都很普通。Amatrice 主震 6.2、最大餘震 5.5，差 0.7，在這個模型裡有 15% 的主震比它更小。
+#
+# 同一個 $K$ 還給出另一個機率：$\delta=0$ 時 $P(\Delta M<0)=1-e^{-K}=2.8\%$，也就是「主震」之後跟著更大地震的機率。5.4 節的義大利資料裡，343 顆候選主震有 12 顆在 30 天、30 公里內出現更大的地震，是 3.5%。兩個數字來自不同的資訊，相當接近。
+
+# %% tags=["remove-input"]
+v = np.array(D['productivity']['dm']['values']); B, K = D['bath']['beta'], D['bath']['K']; x = np.linspace(-.6, 3.2, 300)
+fig = go.Figure(go.Histogram(x=v, xbins=dict(start=-.05, end=3.15, size=.2), histnorm='probability density', marker_color=ACCENT, opacity=.55, name=f"義大利 M≥5 主震（{len(v)} 個）"))
+fig.add_scatter(x=x, y=B*K*np.exp(B*x)*np.exp(-K*np.exp(B*x)), name='α = β、平均 1.2 的 Gumbel 理論', line=dict(color=QUAKE_COLOR, width=3)); fig.add_scatter(x=x[x >= 0], y=B*np.exp(-B*x[x >= 0]), name='錯誤推導：最大減次大', line=dict(color=GRAY, dash='dash'))
+fig.update_xaxes(title_text='主震規模減最大餘震規模'); fig.update_yaxes(title_text='機率密度')
+apply_layout(fig, title=f"ΔM：觀測平均 {v.mean():.2f}，標準差 {v.std(ddof=1):.2f}", height=400, legend=dict(orientation='h', y=-.24)); fig
+
+# %% [markdown]
+# 34 個 M≥5 的主震中有 31 個找得到 M≥2.5 的餘震，$\Delta M$ 平均 $1.11\pm0.11$，和 1.2 相容（出現更大地震的 12 個候選已排除，所以全部不小於零）。也可以直接用 5.4 節的產能迴歸來預測：M5.5 主震的期望餘震數是 $e^{0.313+2.708\times1.5}=79.6$，有效門檻 2.45，因此 $\mathbb E[M_1]=2.45+(\ln79.6+0.577)/2.496=4.43$，$\Delta M=1.07$。產能律加上 GR，已經把 Båth 定律算出來了。觀測的標準差 0.61 比理論的 0.51 大一些，方向符合預期，因為各主震的產能本身就有很大的差異。
+#
+# ### 什麼時候不是 1.2
+#
+# | 情形 | $\Delta M$ 會怎樣 | 從公式看 |
+# |---|---|---|
+# | $\alpha<\beta$ | 主震越大，差越大 | 第一項 $(1-\alpha/\beta)(M-m_0)$ |
+# | 這一帶產能高、或計數時間拉長 | 變小 | $K$ 變大 |
+# | 門檻太靠近主震 | 找得到餘震的主震，差偏小 | 沒有餘震的主震被丟掉 |
+# | 限定餘震不得大於主震 | 略為變大 | 截掉 $\Delta M<0$ 那一塊 |
+# | 大餘震也算進下一代 | 變小、尾巴變長 | 餘震數不再是 Poisson |
+#
+# 第三列最容易在自己的資料裡碰到。M4 主震配上 2.45 的門檻，$\kappa=0.0281\times e^{2.496\times1.55}=1.35$，有 $e^{-1.35}=26\%$ 的主震連一顆餘震都沒有，其餘的 $\Delta M$ 也不可能超過 1.55。把這些主震混進來平均，得到的是門檻的性質。
+#
+# 最後，1.2 是許多序列的平均，沒有對單一序列作保證。Amatrice 之後兩個月，Norcia 的 6.6 就超過了 6.2。拿 Båth 定律當成「不會再有更大地震」的理由，正好用在它不適用的地方。
+#
+# ## 5.6 前震與反 Omori
+#
+# ### 前震是被定義出來的
+#
+# 2009 年 3 月 30 日，L’Aquila 附近發生 M4.4 地震，7 天後是 M6.3 的主震。事後我們叫它前震。用上一節的模型，事前能說什麼？M4.4 地震之後 30 天內出現 M≥6.3 的機率約為
+#
+# $$
+# K\,e^{\beta(4.4-m_0)}\times e^{-\beta(6.3-m_0)}=K\,e^{-\beta\times1.9}=0.0281\times0.0087=0.00024,
+# $$
+#
+# 大約四千分之一。這個數字遠高於平常，卻也遠低於能據此行動的程度。更重要的是，算式裡沒有任何「前震」的特殊性質：任何一顆 M4.4 都有同樣的機率。在這個觀點下，前震就是剛好觸發了比自己更大的地震的那些事件。有沒有額外的前兆訊息，是可以檢驗的假說，{doc}`第 8 頁 <p08_psi_eepas>`的 Ψ 就是其中一種。
+#
+# ### 反 Omori 律從哪裡來
+#
+# 把許多主震對齊、疊加，主震之前的平均率會升高，形狀近似 $(\tau+c)^{-p'}$，$\tau$ 是距主震的天數。這叫做**反 Omori 律**（inverse Omori law）。看起來像是地殼在倒數，但觸發模型自己就會產生它。
+#
+# 以下論證與模擬由本站寫出，觀測事實則引自 Utsu 等（1995）。推導只需要換個方向數配對。每一對「先發生的來源、後發生的直接後代」，時間差的密度都是 $g(\tau)$。站在來源看，後代的率隨 $\tau$ 下降，這是 Omori 律。站在後代看，它的來源位於 $\tau$ 天之前的機率密度也是 $g(\tau)$。挑一批比前面事件都大的後代當作主震，往回看，來源就集中在主震前不久。率升高的原因是我們**選了**有來源的事件，並從它往回看。
+#
+# 下面的模擬有 157 萬顆事件，率在事件發生時跳高、之後下降，沒有任何「主震前加速」的機制。
+
+# %% tags=["remove-input"]
+q = D['fore']; fig = go.Figure()
+fig.add_scatter(x=q['x'], y=q['after'], mode='lines+markers', name='主震後（Omori）', line_color=ACCENT); fig.add_scatter(x=q['x'], y=q['before'], mode='lines+markers', name='主震前（反 Omori）', line=dict(color=PALETTE[1], dash='dash'), marker_symbol='diamond')
+fig.add_hline(y=q['rate'], line_dash='dot', line_color=GRAY, ); fig.add_annotation(x=1.0, y=np.log10(q['rate']), text='長期平均率', showarrow=False, yshift=-11); fig.update_xaxes(type='log', title_text='與主震相隔的天數（往前或往後）', tickvals=[.01, .1, 1, 10], ticktext=['0.01', '0.1', '1', '10']); fig.update_yaxes(type='log', title_text='每個主震的平均率（顆／天）')
+apply_layout(fig, title=f"合成目錄：{q['n_main']:,} 個主震疊加", height=420, legend=dict(orientation='h', y=-.22)); fig
+
+# %% [markdown]
+# 扣掉長期率後，主震前的雙對數斜率是 $-0.95$，主震後是 $-1.06$。兩者都比輸入的 $p=1.2$ 平緩，因為疊加裡混了後代的後代，間接的時間差比較長。
+#
+# ### 平均有規律，個別沒有
+#
+# 同一份模擬裡，12,872 個主震只有 27% 在前一天內有任何事件。前 30 天有 5 顆以上的主震有 1,495 個，其中只有 28% 的率是一段比一段高的。每一條序列都沒有加速，疊加起來卻是漂亮的加速曲線。真實資料也是這樣：Utsu 等（1995）回顧前震時指出，逐漸加速的類型相當少見，發展完整的前震序列大多不規則，疊加之後卻以 $p=0.7$ 到 1.3 相當接近反向的 Omori 律。
+#
+# 看到疊加圖就宣稱「大地震前活動會加速、可以監測」，犯了兩個錯：把平均當成個別，也忘了曲線是以「主震已經發生」為條件畫出來的。
+#
+# ## 5.7 從一條衰減曲線到條件強度
+#
+# ### 單一主震的模型什麼時候失效
+#
+# 用前 60 天擬合的 Omori–Utsu 曲線，外推到第 63.6 天（Visso 之前）是 301 顆，實際 298 顆，非常好。再外推到第 200 天，模型預期第 60 到 200 天有 58 顆，實際是 784 顆。
+
+# %% tags=["remove-input"]
+t = np.array(D['models']['times']); x = np.linspace(.001, 200, 500); fig = go.Figure()
+fig.add_scatter(x=np.r_[0, t], y=np.arange(len(t)+1), line=dict(shape='hv', color=GRAY, width=3), name='HORUS 累積數')
+fig.add_scatter(x=x, y=[F['K']*integ(0, v, F['c'], F['p']) for v in x], line=dict(color=ACCENT, width=3, dash='dash'), name='前 60 天擬合的 Omori–Utsu')
+fig.add_vline(x=60, line_dash='dot', line_color=GRAY, annotation_text='擬合到這裡')
+for a, n, dy in ((63.74, 'Visso 6.1', 60), (67.21, 'Norcia 6.6', 160), (147.36, '1 月 18 日 5.7', 160)): fig.add_vline(x=a, line_color=QUAKE_COLOR, line_width=1, ); fig.add_annotation(x=a, y=dy, text=n, showarrow=False, xanchor='left', xshift=5)
+fig.update_xaxes(title_text='距 Amatrice 主震（天）'); fig.update_yaxes(title_text='累積顆數（M≥3）'); apply_layout(fig, title='一條下降曲線，遇上新的大地震', height=420, legend=dict(orientation='h', y=-.2)); fig
+
+# %% [markdown]
+# 單一主震的公式只會下降。新的大地震帶來新的餘震，它完全沒有準備。一種補救是把每顆大事件各給一條 Omori 曲線相加（Utsu 1970；Ogata 1983），但要由人指定哪些事件有資格當來源，而且只能事後指定。更徹底的想法是：**每一顆地震都可以是來源**，率由到目前為止的全部事件決定。
+#
+# ### 歷史與條件強度
+#
+# **歷史**（history）$H_t$ 是時刻 $t$ **之前**已經發生的全部事件，包含時間、位置與規模，不包含恰好發生在 $t$ 的事件。**條件強度**是已知歷史時，下一瞬間的率：
+#
+# $$
+# \lambda^*(t)=\lim_{\Delta\to0}\frac{P\{N(t,t+\Delta]\ge1\mid H_t\}}{\Delta}.
+# $$
+#
+# $N(t,t+\Delta]$ 是這一小段內的顆數。寫成展開式是 $P\{N(t,t+\Delta]=1\mid H_t\}=\lambda^*(t)\Delta+o(\Delta)$，$o(\Delta)$ 是比 $\Delta$ 更快趨近零的項；同時發生兩顆以上的機率也是 $o(\Delta)$，這個性質叫做**有序**（orderly）。星號提醒讀者這個率依賴歷史。對非齊次 Poisson，$\lambda^*(t)=r(t)$，歷史沒有作用；兩者的差別全在這個條件上。
+#
+# 率可以大於 1，機率不行。以 Amatrice 主震後 1 小時的率 505 顆／天為例：
+#
+# | 時段長 $\Delta$ | $\lambda\Delta$ | 至少一顆的機率 $1-e^{-\lambda\Delta}$ | 兩者相差 |
+# |---|---|---|---|
+# | 1 小時 | 21.0 | 1.0000 | 無法比較 |
+# | 1 分鐘 | 0.3505 | 0.2957 | 18.5% |
+# | 1 秒 | 0.00584 | 0.00582 | 0.3% |
+#
+# 時段縮小，$\lambda\Delta$ 才變成機率。「率 505」要讀成「照這個速度，一天會有 505 顆」，實際上這個速度幾小時內就會降下來。
+#
+# ### 和「等下一顆」的關係
+#
+# 假設上一顆事件在 $t_n$，之後還沒有新事件。令 $S(t)$ 為到 $t$ 為止仍沒有事件的機率（**存活函數**，survival function），$f(t)$ 為下一顆發生時間的密度。由定義
+#
+# $$
+# \lambda^*(t)=\frac{f(t\mid H_{t_n})}{S(t\mid H_{t_n})},\qquad
+# S(t)=\exp\Bigl[-\int_{t_n}^t\lambda^*(u)\,du\Bigr].
+# $$
+#
+# 右式的推導是 $S(t+\Delta)=S(t)[1-\lambda^*(t)\Delta]+o(\Delta)$，移項取極限得 $S'=-\lambda^*S$，解出指數。這正是{doc}`附錄 C <appendix_f_hazard>`中斷層復發模型的危害率。知道 $\lambda^*$，就能依序寫出每一顆事件的分布，因此條件強度決定了整個點過程。
+#
+# ### Hawkes 過程：每顆事件都加一份
+#
+# **線性 Hawkes 過程**（linear Hawkes process）是最簡單的回饋模型：
+#
+# $$
+# \lambda^*(t)=\mu+\sum_{t_i<t}\phi(t-t_i),\qquad \mu>0,\ \phi\ge0 .
+# $$
+#
+# $\mu$ 是**背景率**（background rate），$\phi(\tau)$ 是**觸發核**（triggering kernel），表示一顆事件在 $\tau$ 天後增加的率，$\tau\le0$ 時為零。它叫做**自激發**（self-exciting）過程，因為事件會提高後續事件的率。「線性」指各事件的貢獻直接相加，核本身可以是彎曲的。Omori–Utsu 核給的是長記憶，指數核 $\phi(\tau)=Ae^{-\delta\tau}$ 給的是短記憶，$\delta$ 是衰減率。
+
+# %% tags=["remove-input"]
+show_diagram("d11_hawkes_process", caption="線性 Hawkes：非負觸發核沿已發生的事件相加；每顆新事件只改變其後的率。事件時間是指定的合成示意。")
+
+# %% [markdown]
+# 展件用 $\mu=0.3$、$\phi(\tau)=1.5e^{-\tau/1.3}$，三顆事件的時間是指定的。核的高度 1.5 是事件剛發生時率增加多少；核的面積 $1.5\times1.3=1.95$ 是每顆事件一生平均直接帶來幾顆後代。面積大於 1 時，後代會越生越多，這組參數只適合示範有限的一小段，5.13 節會說明原因。
+#
+# 最容易寫錯的一步，是把 $t_i$ 自己算進 $\lambda^*(t_i)$。事件發生的那一刻，模型應該用**左極限**：先用過去評估現在，再把現在收進歷史。把自己算進去，等於拿答案解釋答案，下一節會看到它讓概似虛增多少。
+#
+# ### 帶上位置與規模
+#
+# 完整的條件強度是 $\lambda^*(t,x,y,m)$，單位是每天、每平方公里、每規模單位的顆數。規模是事件附帶的**標記**（mark）。通常把它拆成
+#
+# $$
+# \lambda^*(t,x,y,m)=\lambda_g^*(t,x,y)\;s(m),
+# $$
+#
+# $\lambda_g^*$ 叫做**基礎過程**（ground process）的強度，它仍可依賴過去事件的規模。$s(m)$ 不隨歷史改變時，標記稱為**不可預測的**（unpredictable）：新事件的規模和過去無關。這和「所有規模互相獨立」是兩回事（Reinhart 2018 第 2.3 節）。在 ETAS 裡，新事件的規模抽自固定的 GR，但一顆事件後面跟著一大群後代時，回頭推測它的規模，答案會偏大。預報到格箱時，要把 $\lambda^*$ 在時間、面積與規模上積分，才是第 1 頁規格卡裡的期望數。
+#
+# ## 5.8 點過程的概似：完整推導
+#
+# ### 做法一：切成小格取極限
+#
+# 把觀測窗 $(S,T]$ 切成寬 $h$ 的小格，小到每格最多一顆。給定之前的歷史，第 $j$ 格有事件的機率約 $\lambda^*(u_j)h$，沒有的機率約 $1-\lambda^*(u_j)h$。用條件機率的連乘法則，把每一格依時間順序乘起來。以 $A$ 表示有事件的格子，$B$ 表示沒有事件的格子：
+#
+# $$
+# P\approx\prod_{j\in A}\lambda^*(u_j)h\prod_{j\in B}\bigl[1-\lambda^*(u_j)h\bigr].
+# $$
+#
+# 這裡不需要各格獨立，因為每一項都已經以前面的結果為條件。取對數，用 $\ln(1-x)=-x+O(x^2)$：
+#
+# $$
+# \ln P\approx\sum_{i=1}^N\ln\lambda^*(t_i)+N\ln h-\sum_{j\in B}\lambda^*(u_j)h .
+# $$
+#
+# $h\to0$ 時，最後一項趨近積分（有事件的 $N$ 格只差 $O(h)$）。$N\ln h$ 發散，但它不含參數，來自「精確時刻的機率是零」；除以 $h^N$ 換成密度就消失了。於是
+#
+# $$
+# \ell(\theta)=\sum_{i=1}^N\ln\lambda_\theta^*(t_i)-\int_S^T\lambda_\theta^*(u)\,du .
+# $$ (eq:point-process-loglik)
+#
+# ### 做法二：把等待時間的密度乘起來
+#
+# 第 $i$ 顆事件的等待時間密度是 $f=\lambda^*(t_i)\exp[-\int_{t_{i-1}}^{t_i}\lambda^*]$，令 $t_0=S$；最後一段從 $t_N$ 到 $T$ 沒有事件，機率是 $\exp[-\int_{t_N}^T\lambda^*]$。全部相乘，指數裡的積分首尾相接：
+#
+# $$
+# L=\prod_{i=1}^N\lambda^*(t_i)\;\exp\Bigl[-\int_S^T\lambda^*(u)\,du\Bigr].
+# $$
+#
+# 取對數就是同一個式子。這個做法讓最後一段空白的角色很清楚：**沒有地震也是資料**。漏掉 $t_N$ 之後的積分，是常見的錯誤，會讓率估得太高。
+#
+# ### 怎麼讀這個式子
+#
+# 第一項獎勵在事件發生的地方給高的率，第二項扣掉整個窗的期望顆數。把率全部提高兩倍，第一項增加 $N\ln2$，第二項也加倍，兩者平衡時期望數等於觀測數。取 $\lambda^*=r(\tau)$ 就回到 5.3 節；取常數就回到第 2 頁的齊次 Poisson。
+#
+# 率有單位，取對數看似不合法。把時間單位由天換成小時，每個率除以 24，$\ell$ 減少 $N\ln24$，對每個模型都一樣，所以差值不變。比較兩個模型的概似，前提是單位相同、評估窗相同、進入求和的事件也相同。
+#
+# 加上空間與規模時，求和的每一項代入 $(t_i,x_i,y_i,m_i)$，積分也要涵蓋同一塊時間、區域與規模範圍。窗前與區外的事件不進求和，但可以留在歷史裡貢獻率，這就是第 1 頁收集區比測試區大的理由。
+#
+# ### 手算：三顆事件的 Hawkes
+#
+# 取 $\mu=0.3$、$\phi(\tau)=0.6e^{-\tau}$（$\tau$ 以天計），事件在第 2、5、5.8 天，觀測窗 $(0,12]$。
+#
+# **事件處的率**，只用更早的事件：
+#
+# $$
+# \begin{aligned}
+# \lambda^*(2)&=0.3,\\
+# \lambda^*(5)&=0.3+0.6e^{-3}=0.3+0.02987=0.32987,\\
+# \lambda^*(5.8)&=0.3+0.6(e^{-3.8}+e^{-0.8})=0.3+0.6(0.02237+0.44933)=0.58302 .
+# \end{aligned}
+# $$
+#
+# 取對數相加：$-1.20397-1.10905-0.53953=-2.85256$。
+#
+# **積分**：背景是 $0.3\times12=3.6$。每顆事件從發生到窗末的面積是 $0.6(1-e^{-(12-t_i)})$，依序為 0.59997、0.59945、0.59878，和是 1.79821。總積分 5.39821。
+#
+# $$
+# \ell=-2.85256-5.39821=-8.2508 .
+# $$
+#
+# ::::{tab-set}
+# :::{tab-item} 逐項核對
+# ```{literalinclude} _code/p05_hawkes_hand.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_hawkes_hand.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 程式用三種方法核對：公式、數值積分，以及真的把時間切成 12 萬個小格、每格當成一次丟銅板。三者一致。輸出倒數第二行示範錯誤的寫法，把事件自己算進歷史，概似從 $-8.25$ 變成 $-5.41$，憑空多了 2.84。這種錯誤不會讓程式當掉，只會讓模型看起來太好。
+#
+# 齊次 Poisson 用 $\hat\lambda=3/12$ 得到 $-7.16$，比這組 Hawkes 還高。5 天與 5.8 天的兩顆看似成對，三顆事件卻不足以支持觸發：Hawkes 預期 5.4 顆，實際只有 3 顆，積分項扣得更多。
+#
+# ## 5.9 計算成本：指數核的捷徑與冪次核的代價
+#
+# ### 遞迴為什麼可行
+#
+# 每計算一次概似，都要在每顆事件處加總所有更早的事件，共 $n(n-1)/2$ 對，成本是 $O(n^2)$。指數核有捷徑。令 $S_i=\sum_{j<i}e^{-\delta(t_i-t_j)}$，把每一項拆成兩段：
+#
+# $$
+# S_i=\sum_{j<i}e^{-\delta(t_i-t_{i-1})}e^{-\delta(t_{i-1}-t_j)}
+# =e^{-\delta(t_i-t_{i-1})}\,(1+S_{i-1}),\qquad S_1=0 .
+# $$
+#
+# 括號裡的 1 是第 $i-1$ 顆自己。過去的全部影響濃縮在一個數字裡，總成本變成 $O(n)$。用手算例驗證：$S_2=e^{-3}=0.04979$，$S_3=e^{-0.8}(1.04979)=0.47170$，率是 $0.3+0.6\times0.47170=0.58302$，和前面一樣。
+#
+# 能這樣做，靠的是 $e^{-(a+b)}=e^{-a}e^{-b}$。Omori–Utsu 核沒有這個性質：$(\tau_1+\tau_2+c)^{-p}$ 不能拆成兩個因子相乘，每顆舊事件都得記住自己的年齡。ETAS 擬合的成本隨事件數平方成長，目錄從 3 千筆變成 3 萬筆，時間約變成 100 倍。
+#
+# ::::{tab-set}
+# :::{tab-item} 直接加總與遞迴
+# ```{literalinclude} _code/p05_recursion.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_recursion.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 輸出最後一行用上了 5.2 節的 Gamma 混合：既然 Omori 核是許多指數核的加權平均，取 30 個衰減率的加權和，就能在 0.001 到 1000 天之間以萬分之三的誤差逼近它。每個指數核各用一次遞迴，成本是 $O(30n)$。資料超過數萬筆時，這是值得的作法；幾千筆時直接加總比較簡單，也不容易出錯。
+#
+# ### 積分項與數值細節
+#
+# 單一來源的積分有封閉式：指數核是 $\frac{A}{\delta}(1-e^{-\delta(T-t_i)})$，Omori 核用 5.2 節的 $I$。這一項只要對事件加總一次。實作時有幾個細節值得固定下來。
+#
+# 參數 $\mu,A,\delta$ 都要大於零，用 $\ln\mu$ 等當作最佳化變數，就不必處理邊界。$T-t_i$ 很小時用 `-expm1(-x)` 代替 `1-exp(-x)`。目錄的時間若只記到分鐘，會出現時間完全相同的事件，要先決定誰在前；Omori 核在 $\tau=0$ 是有限值，不會報錯，但結果取決於排序。最後，$c$ 接近零時早期的貢獻極大，一兩顆幾秒內的事件就能支配擬合，換掉最早的事件重估，是便宜又有效的敏感度檢查。
+#
+# ## 5.10 用同一條序列比較六個模型
+#
+# 把 Amatrice 起 200 天、共 1082 顆 M≥3 的地震，交給六個模型。它們都用同一批事件、同一個時間窗，主震（$\tau=0$）只當歷史，不進求和。最後兩個模型要用到規模。
+#
+# | 模型 | 誰可以當來源 | 參數數 | $\ln L$ | AIC |
+# |---|---|---|---|---|
+# | 齊次 Poisson | 沒有 | 1 | 744.7 | −1487 |
+# | 單一 Omori–Utsu | 只有 Amatrice | 3 | 1090.7 | −2175 |
+# | Hawkes，指數核 | 每顆，貢獻相同 | 3 | 2820.6 | −5635 |
+# | Hawkes，冪次核 | 每顆，貢獻相同 | 4 | 2926.1 | −5844 |
+# | 多來源 Omori–Utsu | 7 顆 M≥5.5，依規模 | 5 | 3051.5 | −6093 |
+# | 冪次核加產能律 | 每顆，依規模 | 5 | 3098.4 | −6187 |
+#
+# AIC 的定義見第 2 頁，越小越好。表依 AIC 由差到好排列，可以讀出三件事。
+#
+# 第一，**讓事件影響率，比讓率隨時間下降重要得多**。單一 Omori 只讓 $\ln L$ 增加 346，指數核 Hawkes 再增加 1730，參數數目相同。第二，**記憶的形狀有影響**：冪次核比指數核多一個參數，$\ln L$ 多 106。第三，**規模很重要**。沒有規模的 Hawkes 必須讓 M6.6 和 M3.0 的產能一樣，輸給只有 7 個來源、但知道規模的模型。兩個優點合起來就是最後一列，它是{doc}`第 6 頁 <p06_etas>` ETAS 的純時間版本。
+#
+# 參數也透露了哪裡不對勁。冪次核 Hawkes 的面積 $Ac^{1-p}/(p-1)=1.07$，表示每顆事件平均生出超過一顆直接後代，照理活動會無止境增加；只算 200 天以內的面積則是 0.97。模型不知道有大地震，只好讓每顆小地震都多生一點，來解釋暴增。看到面積接近或超過 1，先懷疑模型少了什麼，再談物理。
+#
+# 這張表是樣本內的比較，用同一段資料擬合與評分，而且 7 顆來源是事後挑的，不能當成預報能力。早期漏測也沒有處理。它適合回答「缺了哪個成分」，真正的預報比較在{doc}`第 9 頁 <p09_model_comparison>`與{doc}`第 10 頁 <p10_testing>`。
+#
+# ## 5.11 時間變換：把任何模型變成同一個檢查
+#
+# ### 補償子
+#
+# AIC 只告訴我們誰比較好，沒有說最好的那個夠不夠好。要檢查單一模型，先定義**補償子**（compensator），它是沿著實際歷史累積的率：
+#
+# $$
+# \Lambda^*(t)=\int_S^t\lambda^*(u)\,du .
+# $$
+#
+# 模型認為活躍時，$\Lambda^*$ 走得快；認為平靜時走得慢。把它當成新的時鐘，令 $\tau_i=\Lambda^*(t_i)$。
+#
+# ### 定理與推導
+#
+# **隨機時間變換定理**（random time change theorem）：若 $\lambda^*$ 是真正的條件強度，且 $\Lambda^*$ 連續、趨於無限，則 $\tau_1,\tau_2,\dots$ 是率為 1 的齊次 Poisson 過程。
+#
+# 推導分兩步。第一步是單一間隔。給定 $H_{t_{i-1}}$，下一顆晚於 $t$ 的機率是 $S(t)=\exp[-(\Lambda^*(t)-\Lambda^*(t_{i-1}))]$。令間隔 $E_i=\Lambda^*(t_i)-\Lambda^*(t_{i-1})$。$\Lambda^*$ 遞增，所以 $E_i>e$ 等價於 $t_i$ 晚於「累積量增加到 $e$ 的那個時刻」，在那個時刻 $S=e^{-e}$：
+#
+# $$
+# P(E_i>e\mid H_{t_{i-1}})=e^{-e}.
+# $$
+#
+# 這是平均為 1 的指數分布，和歷史無關。第二步是獨立性：條件分布不管歷史是什麼都一樣，所以 $E_i$ 和 $E_1,\dots,E_{i-1}$ 獨立。間隔是獨立的單位指數，就是率為 1 的 Poisson 過程。
+#
+# 直觀上，這等於對每個模型做一次「扣除預期」。率高的時段，時鐘走得快，原本擠在一起的事件被拉開；若模型對，剩下的應該只有純粹的隨機。Ogata（1988）把這個作法引進地震學，稱為**殘差分析**（residual analysis）。
+#
+# ### 三種檢查
+#
+# 1. **累積圖**：畫 $i$ 對 $\tau_i$，應該沿著對角線。高於對角線的斜率表示活動比模型預期多，較平的段落表示**相對平靜**（relative quiescence）。
+# 2. **間隔分布**：$U_i=1-e^{-E_i}$ 應該均勻分布在 0 到 1。用 **KS 檢定**（Kolmogorov–Smirnov test）量測經驗分布與均勻分布的最大垂直距離 $D_N$，參數全部已知時，5% 臨界值約 $1.358/\sqrt N$。
+# 3. **間隔相依**：$U_i$ 與 $U_{i+1}$ 應該無關，可看自相關或用 Ljung–Box 檢定。
+#
+# ::::{tab-set}
+# :::{tab-item} 對 Poisson 與 Hawkes 做檢查
+# ```{literalinclude} _code/p05_residual.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_residual.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 這份合成資料來自 Hawkes。齊次 Poisson 模型的 KS 距離是 0.204，間隔也明顯相依；換成 Hawkes，距離降到 0.029，相依消失。接著看真實序列。
+
+# %% tags=["remove-input"]
+M = D['models']['fit']; N = D['models']['N']; i = np.arange(1, N+1)
+fig = make_subplots(rows=1, cols=2, horizontal_spacing=.12, subplot_titles=('累積數減去補償子', '變換後間隔的分布，減去理論'))
+for k, name, col, dash in (('omori_big', '多來源 Omori', PALETTE[2], 'dot'), ('hawkes_exp', 'Hawkes 指數核', PALETTE[1], 'dash'), ('hawkes_pow', 'Hawkes 冪次核', PALETTE[3], 'dashdot'), ('etas', '冪次核加產能律', ACCENT, 'solid')):
+    L = np.array(M[k]['comp'])[1:] if len(M[k]['comp']) == N+1 else np.array(M[k]['comp']); u = np.sort(1-np.exp(-np.diff(np.r_[0, L])))
+    fig.add_scatter(x=L, y=np.arange(1, len(L)+1)-L, name=name, line=dict(color=col, dash=dash), row=1, col=1); fig.add_scatter(x=u, y=np.arange(1, len(u)+1)/len(u)-u, line=dict(color=col, dash=dash), showlegend=False, name=name, row=1, col=2)
+for s in (1, -1): fig.add_hline(y=s*1.358/np.sqrt(N), line_dash='dot', line_color=QUAKE_COLOR, row=1, col=2)
+fig.add_hline(y=0, line_color=GRAY, line_width=1); fig.update_xaxes(title_text='變換後的時間', row=1, col=1); fig.update_xaxes(title_text='U', row=1, col=2); fig.update_yaxes(title_text='顆數差', row=1, col=1); fig.update_yaxes(title_text='累積比例差', row=1, col=2)
+apply_layout(fig, height=430, legend=dict(orientation='h', y=-.22)); fig
+
+# %% [markdown]
+# | 模型 | KS 距離 | 相鄰 $U$ 的相關 |
+# |---|---|---|
+# | 單一 Omori–Utsu | 0.408 | 0.69 |
+# | Hawkes，指數核 | 0.035 | 0.28 |
+# | Hawkes，冪次核 | 0.060 | 0.25 |
+# | 多來源 Omori–Utsu | 0.031 | 0.16 |
+# | 冪次核加產能律 | 0.027 | 0.10 |
+#
+# 這裡有一個漂亮的反例。$N=1082$ 的名義臨界值是 0.041，指數核 Hawkes 的 0.035「通過」了 KS 檢定，但它的 AIC 比最好的模型差了 552，相鄰間隔的相關高達 0.28（獨立時的標準差約 0.03）。KS 只看間隔的分布，把所有間隔打亂順序，結果完全一樣，所以它看不出「短的間隔接著短的間隔」。只報告 KS 通過，等於只檢查了一半。連最好的模型也還有 0.10 的殘餘相關，可能的原因包括早期漏測、$c,p$ 在各次大震不同，以及 30 公里的範圍裡其實有好幾條斷層。
+#
+# ### 參數是估出來的，臨界值就變了
+#
+# $1.358/\sqrt N$ 假設參數事先知道。用同一份資料估參數，模型已經被調整到貼近資料，KS 距離會系統性變小，名義上的 p 值因此太大。正確的做法是**參數式 bootstrap**：由擬合模型模擬，**每一份都重新估計參數**，再算 KS 距離，用這個分布當參考。
+#
+# 以 Amatrice 前 60 天的 Omori–Utsu 為例，有兩種 KS：一種檢查間隔 $E_i$ 是否為指數分布，另一種檢查事件在變換時間上是否均勻（也就是累積圖離對角線多遠）。400 次模擬的結果：
+#
+# | 檢查 | KS 距離 | 名義 p 值 | 重新估計後的 p 值 |
+# |---|---|---|---|
+# | 間隔分布 | 0.058 | 0.26 | 0.11 |
+# | 累積形狀 | 0.047 | 0.50 | 0.04 |
+#
+# 第二列的結論翻轉了：名義上完全正常，校正後落在 5% 邊緣。累積形狀受影響比較大，因為估 $K_O$ 時強迫終點相等，估 $p$ 與 $c$ 又把中段拉近，三個自由度都用在縮小這個距離。400 次模擬的 p 值本身有約 0.01 的誤差，所以 0.04 該讀成「有一點跡象」。
+#
+# ### 常見誤讀
+#
+# 累積曲線在終點與模型相遇，是估計造成的，不能當成證據。曲線沿著對角線，只檢查了時間；位置與規模要另外檢查。圖上某段變平，可能是真正的平靜，也可能是當時測站故障或門檻改變。先挑出最平的一段、再檢定那一段，p 值會過小，因為你已經看過所有的段落。
+#
+# ```{admonition} 常見誤讀：KS 沒有拒絕，所以模型是對的？
+# :class: pitfall
+# KS 檢定在樣本少時很難拒絕任何模型，樣本大時又會拒絕所有模型。沒有拒絕只表示這個特定的角度沒看到問題。比較有用的做法是看偏離出現在哪裡：哪個時段、多大的事件之後，再回去改模型。
+# ```
+#
+# ## 5.12 發報時的期望，與事後的補償子
+#
+# 補償子是事後沿著**實際**歷史積分的，窗內每發生一顆，率就更新一次。發報時還不知道窗內會發生什麼，要回答「未來 10 天期望幾顆」，得對所有可能的未來取平均：
+#
+# $$
+# \mathbb E[N(t_0,T)\mid H_{t_0}]=\mathbb E\Bigl[\int_{t_0}^T\lambda^*(u)\,du\ \Big|\ H_{t_0}\Bigr].
+# $$
+#
+# 右邊的 $\lambda^*(u)$ 是隨機的，因為它依賴窗內還沒發生的事件。把歷史凍結在 $t_0$ 直接積分，會漏掉「新事件再觸發」的部分。指數核可以算出差多少。令 $\bar\lambda(s)=\mathbb E[\lambda^*(t_0+s)\mid H_{t_0}]$。觸發部分以 $\delta$ 的速度衰減，又以平均 $\bar\lambda$ 的速度得到新的跳升 $A$，所以
+#
+# $$
+# \frac{d\bar\lambda}{ds}=-\delta(\bar\lambda-\mu)+A\bar\lambda
+# \ \Longrightarrow\
+# \bar\lambda(s)=\lambda_\infty+(\lambda_0-\lambda_\infty)\,e^{-\delta(1-n)s},\qquad n=\frac A\delta,\ \lambda_\infty=\frac{\mu}{1-n}.
+# $$
+#
+# **手算**。沿用 5.8 節的例子，第三顆事件剛發生後 $\lambda_0=0.583+0.6=1.183$，$n=0.6$，$\lambda_\infty=0.3/0.4=0.75$。未來 10 天，凍結歷史得到 $0.3\times10+0.883(1-e^{-10})=3.88$ 顆；完整期望是 $0.75\times10+\frac{0.433}{0.4}(1-e^{-4})=8.56$ 顆。兩者差 2.2 倍。
+#
+# 本站主線的 ETAS 採用「背景加已知歷史的第一代」，就是凍結歷史的近似。它少算多少、什麼時候可以接受，由{doc}`第 7 頁 <p07_short_term>`用完整模擬來回答。
+#
+# ## 5.13 模擬與分支比
+#
+# ### Thinning：先多抽，再丟掉
+#
+# 多數模型沒有現成的公式可以直接抽出事件時間。**稀疏化**（thinning）只需要會算 $\lambda^*$ 和它的一個上界。先看非齊次 Poisson。以固定率 $\bar\lambda\ge\lambda(t)$ 抽候選點，每個候選以機率 $\lambda(t)/\bar\lambda$ 留下。小時段 $(t,t+\Delta]$ 內留下一點的機率是
+#
+# $$
+# \bar\lambda\Delta\times\frac{\lambda(t)}{\bar\lambda}=\lambda(t)\Delta ,
+# $$
+#
+# $\bar\lambda$ 消掉了，不重疊的時段又互相獨立，所以留下的就是率 $\lambda(t)$ 的 Poisson 過程（Lewis 與 Shedler 1979）。
+#
+# Ogata（1981）把它推廣到依賴歷史的過程。上面的論證只用到「當下」的率，所以把 $\lambda(t)$ 換成 $\lambda^*(t)$ 仍然成立，條件是上界 $\bar\lambda$ 在下一個候選點之前有效。對遞減的核，沒有新事件時率只會下降，現在的率就是上界：
+#
+# 1. 目前時刻 $s$，令 $\bar\lambda=\lambda^*(s^+)$（剛接受一顆時要包含它）。
+# 2. 抽 $w\sim\operatorname{Exp}(\bar\lambda)$，令 $s\leftarrow s+w$。超過 $T$ 就停止。
+# 3. 抽 $U\sim\operatorname{Unif}(0,1)$。若 $U\bar\lambda\le\lambda^*(s)$，接受，把 $s$ 加入歷史。
+# 4. 不論接受與否，回到步驟 1。拒絕時時間仍然前進。
+#
+# 步驟 4 最常寫錯。拒絕後把時間退回去重抽，會讓平靜的時段變短，率偏高。上界無效（$\lambda^*/\bar\lambda>1$）時也不能把比值截成 1 了事，要另找上界；率會上升的模型，例如 EEPAS 的核或本頁後面的自我修正過程，都要這樣處理。
+#
+# ### 分支：照著故事生
+#
+# 線性 Hawkes 有另一種等價的說法。背景事件以率 $\mu$ 獨立出現；每顆事件各自以率 $\phi$ 產生 Poisson 個直接後代；後代再產生後代。率相加對應 Poisson 過程的疊加，所以兩種說法是同一個過程（Hawkes 與 Oakes 1974）。模擬就照著故事走：先抽背景，再一代一代抽，直到某一代沒有人生後代。
+#
+# ::::{tab-set}
+# :::{tab-item} Thinning
+# ```{literalinclude} _code/p05_thinning.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_thinning.out
+# :language: text
+# ```
+# :::
+# :::{tab-item} 分支
+# ```{literalinclude} _code/p05_branching.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_branching.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# 兩種方法平均都接近 200 顆，也都略少。這不是誤差：模擬從空的歷史開始，少了更早事件的後代，由上一節的公式，不足的總數是 $(\lambda_\infty-\mu)/[\delta(1-n)]=0.5/1=0.5$ 顆。核是 Omori 型時，這個**邊界效應**（edge effect）可以持續很久，做法是提早開始模擬，再丟掉前段，或把真實歷史放進來。
+#
+# | | Thinning | 分支 |
+# |---|---|---|
+# | 需要什麼 | 任何可計算的 $\lambda^*$ 與上界 | 線性相加、非負的核 |
+# | 成本 | 每個候選重算率，冪次核是 $O(n^2)$ | 約 $O(n)$ |
+# | 額外得到 | 接受比例可檢查上界 | 誰生了誰的家族樹 |
+# | 不能用在 | 找不到上界的過程 | 事件會降低率的過程 |
+#
+# ### 抽 Omori 等待時間
+#
+# 分支法需要從 $g(\tau)$ 抽樣。令 $G(\tau)=U$ 反解：
+#
+# $$
+# \tau=c\,\bigl[(1-U)^{-1/(p-1)}-1\bigr].
+# $$
+#
+# ::::{tab-set}
+# :::{tab-item} 反函數與 etas 套件
+# ```{literalinclude} _code/p05_omori_etas.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_omori_etas.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# $c=0.02$、$p=1.2$ 時，有 $50001^{-0.2}=11.5\%$ 的後代晚於 1000 天（抽樣得到 11.6%），這就是冪次尾巴的意義：把模擬或目錄截在幾年，會系統性少掉一成的後代。`etas` 4.1.0 的預設核在尾端乘上指數截尾，1000 天以後的比例降到 0.5%，中位數也由 0.62 天變成 0.33 天。同樣寫著 $c$ 與 $p$ 的兩個程式，等待時間可以差一倍，比較參數前要先確認核的形式。
+#
+# ### 分支比：為什麼要小於 1
+#
+# **分支比**（branching ratio）$n=\int_0^\infty\phi(\tau)\,d\tau$ 是每顆事件的平均直接後代數。一顆背景事件平均有 $n$ 個子代、$n^2$ 個孫代，連同自己總共
+#
+# $$
+# 1+n+n^2+\cdots=\frac{1}{1-n}\qquad(n<1).
+# $$
+#
+# 長期平均率因此是 $\mu/(1-n)$，而全部事件中有 $n$ 的比例是被觸發的。$n\ge1$ 時級數發散，沒有穩定的長期率。這和傳染病的再生數是同一個道理，只是再生數描述一段時間，$n$ 算到永遠。
+#
+# 叢集也讓計數的變異變大。家族大小 $C$ 的平均是 $1/(1-n)$，變異數是 $n/(1-n)^3$（Poisson 後代數的分支過程總數，稱為 Borel 分布）。長窗的計數是 Poisson 個家族的總和，變異數與平均數之比是
+#
+# $$
+# \frac{\mathbb E[C^2]}{\mathbb E[C]}=(1-n)\left[\frac{n}{(1-n)^3}+\frac{1}{(1-n)^2}\right]=\frac{1}{(1-n)^2}.
+# $$
+#
+# | $n$ | 平均家族大小 | 計數的變異數／平均數 |
+# |---|---|---|
+# | 0.5 | 2 | 4 |
+# | 0.8 | 5 | 25 |
+# | 0.95 | 20 | 400 |
+#
+# $n=0.5$ 的理論值 4，模擬得到 3.97 與 3.77，窗長有限所以略低。這張表直接影響檢驗：用 Poisson 誤差去檢驗會叢集的地震，信賴區間太窄，{doc}`第 10 頁 <p10_testing>`會處理。加入規模之後，$n$ 要對 GR 分布取平均，還會牽涉 $\alpha$ 與 $\beta$ 的大小關係，那是第 6 頁的主題。
+#
+# ## 5.14 叢集不等於觸發
+#
+# ### 兩個機制，同一個過程
+#
+# **Neyman–Scott 過程**：看不見的中心以率 $\rho_c$ 隨機出現，每個中心帶來平均 $\bar m$ 個點，延遲時間的密度是 $f$；點與點之間互不影響，中心本身不被觀測。**Cox 過程**：率 $\xi(t)$ 是一條隨機的外在曲線，例如流體壓力；給定這條曲線，事件是普通的 Poisson。兩者都會產生明顯的叢集，而事件完全不影響彼此。
+#
+# 更麻煩的是，兩者可以是同一個過程。給定中心的位置 $s_1,s_2,\dots$，Neyman–Scott 的點是率 $\sum_j\bar m\,f(t-s_j)$ 的 Poisson 過程（假設每個中心的點數是 Poisson）。把這條和看成隨機的 $\xi(t)$，它就符合 Cox 過程的定義。Daley 與 Vere-Jones（2003，第 6.2 節）因此說，對點過程本身做任何測量，都無法區分「有中心的叢集」與「起伏的環境」這兩種解釋。這是數學上的完全相同，和資料多寡無關。
+#
+# ### Hawkes 與 Neyman–Scott 有多像
+#
+# Hawkes 和 Neyman–Scott 不是同一個過程，但可以調到非常像。指數核 Hawkes 的共變異密度是 $\mu\delta n(1-\frac n2)(1-n)^{-2}e^{-\delta(1-n)|y|}$（Daley 與 Vere-Jones 式 6.3.28），延遲為指數分布、衰減率 $\theta$ 的 Neyman–Scott 則是 $\frac12\rho_c\bar m^2\theta\,e^{-\theta|y|}$。令兩者的率與共變異都相等：
+#
+# $$
+# \theta=\delta(1-n),\qquad \bar m=\frac{2n(1-n/2)}{(1-n)^2},\qquad \rho_c=\frac{\mu}{(1-n)\,\bar m}.
+# $$
+#
+# 取 $\mu=0.5$、$n=0.5$、$\delta=2$，得 $\theta=1$、$\bar m=3$、$\rho_c=1/3$。這兩個過程的平均率相同，任何長度時段的計數變異數也相同。
+
+# %% tags=["remove-input"]
+q = D['cluster']; fig = go.Figure(); G = np.array(q['grid'])
+fig.add_scatter(x=G, y=q['surv'][0], name='Hawkes（有觸發，n = 0.5）', line=dict(color=ACCENT, width=3)); fig.add_scatter(x=G, y=q['surv'][1], name='Neyman–Scott（沒有觸發）', line=dict(color=PALETTE[1], width=3, dash='dash')); fig.add_scatter(x=G, y=np.exp(-G), name='齊次 Poisson', line=dict(color=GRAY, dash='dot'))
+fig.update_xaxes(type='log', title_text='間隔（平均為 1）', tickvals=[.01, .1, 1, 10], ticktext=['0.01', '0.1', '1', '10']); fig.update_yaxes(type='log', title_text='間隔更長的比例', range=[-2.2, .05], tickvals=[.01, .1, 1], ticktext=['0.01', '0.1', '1'])
+apply_layout(fig, title='間隔分布：兩種叢集機制，各約 10 萬顆事件', height=420, legend=dict(orientation='h', y=-.22)); fig
+
+# %% [markdown]
+# 兩條曲線都遠離 Poisson，彼此卻靠得很近。10 萬顆事件時，兩者的間隔分布最大差 0.040，還是分得出來。換成地震序列常見的大小，每份約 300 顆，用雙樣本 KS 檢定比較，200 次中只有 18.5% 說兩者不同（名義水準 5%）。更實際的處境是我們只有一條序列，也不知道對照組長什麼樣，單看間隔分布無法判斷機制。
+#
+# ### 沒有觸發，也能擬合出分支比
+#
+# 如果直接拿 Hawkes 去擬合呢？
+#
+# ::::{tab-set}
+# :::{tab-item} 四種資料，同一個 Hawkes 擬合
+# ```{literalinclude} _code/p05_not_triggering.py
+# :language: python
+# ```
+# 輸出：
+# ```{literalinclude} _code/p05_not_triggering.out
+# :language: text
+# ```
+# :::
+# ::::
+#
+# Neyman–Scott 資料得到 $\hat n=0.58$，概似比 Poisson 高出 702。率每 50 天高低切換的 Poisson 資料，事件之間毫無關係，卻得到 $\hat n=0.82$，因為模型把「背景率變高」誤認成「事件觸發事件」。只有真正的齊次 Poisson 才得到零。概似大幅改善、分支比顯著大於零，證明的是率不固定，沒有證明觸發。
+#
+# 有幾種額外資訊可以幫忙。規模是第一種：觸發模型預期大事件之後有更多後代，共同環境沒有理由認得哪顆事件比較大，5.10 節規模帶來的 AIC 改善因此比間隔分布更有說服力。位置是第二種：後代應該集中在來源附近，並沿破裂面分布。背景率是第三種：讓 $\mu$ 隨時間改變，看 $\hat n$ 掉多少；義大利的群震與火山地區尤其需要。最後是預報：觸發模型應該能在大事件發生後，**事前**給出較高的率。
+#
+# ### 除叢，以及它做不到的事
+#
+# **除叢**（declustering）想從目錄分離出獨立的背景事件。Gardner 與 Knopoff（1974）的方法依主震規模給出時空窗，窗內較小的事件一律移除。規則簡單，但窗的大小是人定的，留下來的事件也不會因此變成已證實的獨立事件。第 6 頁的隨機除叢改用機率：由擬合的 $\lambda^*$ 算出每顆事件有多少機率屬於背景。它的前提正是本節的警告：機率以模型正確為條件，模型把環境變化當成觸發，除叢的結果也會跟著錯。
+#
+# ## 5.15 四個模型放在一起
+#
+# | | 齊次 Poisson | 非齊次 Poisson | 單一 Omori–Utsu | Hawkes |
+# |---|---|---|---|---|
+# | 率依賴什麼 | 常數 | 指定的時間函數 | 距指定主震的時間 | 全部歷史 |
+# | 新事件會改變率嗎 | 不會 | 不會 | 不會 | 會 |
+# | 新增的假設 | — | 知道率的形狀 | 冪次衰減、主震已知 | 貢獻可相加、核相同 |
+# | 參數數 | 1 | 依形狀 | 3 | 3 到 4 |
+# | 不重疊時段 | 獨立 | 獨立 | 獨立 | 不獨立 |
+# | 概似成本 | $O(1)$ | $O(n)$ | $O(n)$ | $O(n)$ 或 $O(n^2)$ |
+# | 發報時的期望 | 率乘時間 | 積分 | 積分 | 對未來歷史取平均 |
+# | 適用情境 | 長期、粗略 | 已知的外在變化 | 大震後、無第二個大震 | 序列持續更新 |
+#
+# 這張表也是一條動機鏈。固定率解釋不了暴增；讓率隨時間表改變，得有人先給時間表；Omori–Utsu 律給了大震後的時間表，卻要人指定主震；Hawkes 讓每顆事件自己當來源，代價是事件不再獨立，計數變異變大，發報時的期望也要考慮還沒發生的事件。它仍缺兩樣東西：規模與空間，這是第 6 頁的起點。
+#
+# ### 其他依賴歷史的方式
+#
+# Hawkes 只是回饋的一種。依「事件發生後率怎麼變」來分類，比較容易記住各模型的位置。
+#
+# | 模型 | 率用到什麼資訊 | 事件發生後 |
+# |---|---|---|
+# | Cox | 外在的隨機曲線 | 率本身不變，只更新我們對它的猜測 |
+# | 更新過程（renewal） | 距上一次指定事件多久 | 年齡歸零，率怎麼跳由間隔分布決定 |
+# | 自我修正（self-correcting） | 持續的載入減去已釋放的量 | 率下降，平靜時再慢慢上升 |
+# | Hawkes | 全部過去事件 | 率上升，再衰減 |
+#
+# 更新過程常用來描述同一條斷層的反覆破裂，間隔若是指數分布，就回到齊次 Poisson。自我修正過程的一個例子是應力釋放模型 $\lambda^*(t)=\lambda_{\rm ref}\exp\{\gamma X(t^-)\}$，狀態 $X$ 隨載入穩定增加、隨每次地震的釋放下降（Mangira 等 2019 有整理）。它和 Hawkes 的方向相反，兩者卻都有觀測支持：短時間、小範圍看到觸發，長時間、單一斷層看到恢復。這些類別不互斥，也沒有窮盡所有模型；公式與危害計算見{doc}`附錄 C <appendix_f_hazard>`。
+#
+# ## 5.16 把論文的方法段落翻成操作
+#
+# 讀到「以最大概似估計條件強度的參數」時，依序問六個問題，就能把文字對回資料處理。
+#
+# 1. 誰進入求和？評估哪段時間、哪個區域、哪個規模以上的事件。
+# 2. 誰進入歷史？窗前與區外的事件有沒有當來源。Amatrice 主震在本頁只當來源，不進求和。
+# 3. 積分範圍和求和範圍一致嗎？沒有地震的日子與區域也要積分。
+# 4. 核有沒有正規化？$K_O(\tau+c)^{-p}$ 與 $\kappa\,g(\tau)$ 的係數差 $(p-1)c^{p-1}$ 倍，不能直接比較。
+# 5. 早期漏測怎麼處理？起算時間 $S$、門檻，或模型化的完整規模。
+# 6. 怎麼檢查？只報 AIC，還是有殘差分析；臨界值有沒有考慮參數是估出來的。
+#
+# 例如窗前有一顆大地震沒有出現在求和裡，它仍會提高窗內的強度與積分；若作者把它一併刪掉，背景率就會被估高。這類細節通常不寫在摘要裡，卻會改變參數。
+#
+# 讀一條餘震率曲線時，則先對齊三個尺度：規模門檻、空間範圍、時間箱寬。門檻由 3.0 降到 2.5，以 $b=1.084$ 計算，顆數大約變成 3.5 倍；半徑放大，可能混進別的序列；箱寬改變，計數跟著變，率才可以比較。
+#
+# ### 換成自己的序列：建議順序
+#
+# 先畫規模對時間的圖，看早期有沒有一塊缺掉的三角形，決定門檻與 $S$。用至少兩個門檻擬合 Omori–Utsu，看 $c$ 會不會隨門檻縮小。畫 $(c,p)$ 的概似等高線，再報告數值。把擬合外推到後面一段沒有用過的時間，畫累積圖；彎折的位置通常就是下一顆大事件。殘差仍有結構時，才進到 Hawkes 或 ETAS。最後，用估得的參數模擬、重新估計一次，確認在這個樣本數下估得回來。整套流程需要的程式都在本頁，資料取得見{doc}`附錄 B <appendix_b_catalog>`。
+#
+# ## 5.17 速查表
+#
+# | 量 | 公式 | 讀法 |
+# |---|---|---|
+# | Omori–Utsu 率 | $K_O(\tau+c)^{-p}$ | 顆／天；$\tau\gg c$ 時加倍時間變 $2^{-p}$ 倍 |
+# | 累積數 | $K_O[(b+c)^{1-p}-(a+c)^{1-p}]/(1-p)$ | $p=1$ 時改用對數 |
+# | 時間密度 | $\frac{p-1}{c}(1+\tau/c)^{-p}$ | 需要 $p>1$ |
+# | 半數時間 | $c\,(2^{1/(p-1)}-1)$ | 對 $p$ 極度敏感 |
+# | $K_O$ 的估計 | $N/I(S,T;c,p)$ | 總數必然吻合 |
+# | 產能 | $Ke^{\alpha(m-m_0)}$ | 規模加 1 變 $e^\alpha$ 倍 |
+# | 最大餘震的規模差 | 平均 $-(\ln K+0.577)/\beta$，標準差 $1.28/\beta$ | 平均式需要 $\alpha=\beta$ |
+# | 點過程概似 | $\sum\ln\lambda^*(t_i)-\int\lambda^*$ | 沒有地震的時段也要積分 |
+# | 指數核遞迴 | $S_i=e^{-\delta(t_i-t_{i-1})}(1+S_{i-1})$ | $O(n)$ |
+# | 時間變換 | $\tau_i=\int_S^{t_i}\lambda^*$ | 模型正確時是率 1 的 Poisson |
+# | 分支比 | $n=\int\phi$ | 小於 1 才穩定；家族大小 $1/(1-n)$ |
+
+# %% tags=["remove-input"]
+display(HTML(italy.spec_card([('本頁新增', '率依賴歷史：λ*(t) 只用 t 以前的事件'), ('示範序列', f"Amatrice 2016；30 km；M≥3；主震後 60 天，{F['N']} 顆"), ('Omori–Utsu', f"K_O = {F['K']:.1f}、c = {F['c']:.4f} 天、p = {F['p']:.3f} ± {F['sep']:.3f}"), ('產能', f"α = {D['productivity']['nb']['alpha']:.2f} ± {D['productivity']['nb']['se']:.2f}（30 天、30 km，含所有世代）"), ('主線預報', '門檻不變：m₀ = 2.45、m_T = 5.0；ETAS 參數見第 6 頁')])))
+
+# %% [markdown]
+# 本頁的序列分析只用來示範方法，沒有改變預報實驗的規格。Amatrice 與 Norcia 都落在測試期內，這裡估出的參數不會回頭用在 2012–2021 年的預報上，否則就是{doc}`第 1 頁 <p01_forecast_experiment>`說的資料洩漏。下一頁把規模與空間加進來，組成完整的 ETAS。
+#
+# ## 參考資料與延伸閱讀
+#
+# 建議先讀 1995 年的 Omori 回顧，建立對資料的感覺；再讀 Reinhart 的回顧，補齊條件強度的語言；最後看 Ogata 1999，它把兩邊接起來。
+#
+# - Utsu、Ogata 與 Matsu’ura（1995），[The Centenary of the Omori Formula for a Decay Law of Aftershock Activity](https://doi.org/10.4294/jpe1952.43.1)。[免費全文](https://www.jstage.jst.go.jp/article/jpe1952/43/1/43_1_1/_article)。本頁 5.2、5.3 與 5.6 節的主要依據。先看圖 1 的百年衰減與圖 2 的漏測，再看第 6 節對 $c$ 的討論。
+# - Reinhart（2018），[A Review of Self-Exciting Spatio-Temporal Point Processes and Their Applications](https://doi.org/10.1214/17-STS629)。[免費作者稿](https://arxiv.org/abs/1708.02647)。條件強度、分支、模擬與殘差寫得最順，也包含地震以外的應用。
+# - Ogata（1999），[Seismicity Analysis through Point-process Modeling: A Review](https://doi.org/10.1007/s000240050275)。全文可能需要訂閱。附錄 A 有 thinning 的完整步驟與殘差分析，正文第 3 節是 Omori–Utsu 的 MLE 與起算時間。
+# - Ogata（1988），[Statistical Models for Earthquake Occurrences and Residual Analysis for Point Processes](https://doi.org/10.1080/01621459.1988.10478560)。時間變換用在地震資料的經典，也是 ETAS 的起點。
+# - Daley 與 Vere-Jones（2003），[An Introduction to the Theory of Point Processes, Volume I](https://doi.org/10.1007/b97277)。需要館藏或訂閱。對照本頁：第 6.2、6.3 節是 Cox、Neyman–Scott 與 Hawkes，第 7.2 節是概似，第 7.4 節是時間變換，第 7.5 節是 thinning。
+# - Mangira 等（2019），[Modeling the earthquake occurrence with time-dependent processes: a brief review](https://doi.org/10.1007/s11600-019-00284-4)。用一張地圖排開更新過程、應力釋放、ETAS 與 EEPAS，適合回答「還有哪些模型」。
+# - Naylor 等（2023），[Bayesian modeling of the temporal evolution of seismicity using the ETAS.inlabru package](https://doi.org/10.3389/fams.2023.1126759)。免費全文。圖 10 到 12 示範短期漏測如何帶偏全部觸發參數。
+# - Mancini 與 Marzocchi（2023 線上發表），[SimplETAS](https://doi.org/10.1785/0220230199)。說明為何可以把 $c$、$p$ 固定，並設 $\alpha=\beta$ 來重現 Båth 定律；程式公開在 [GitHub](https://github.com/smancini2/simplETAS)。
+# - [CORSSA 第三主題](https://www.corssa.org/en/articles/theme_iii/)。免費的地震統計教材，收錄餘震率與點過程模型的教學文章。
+# - Jalilian（2019），[ETAS: An R Package for Fitting the Space-Time ETAS Model to Earthquake Data](https://www.jstatsoft.org/article/view/v088c01)。免費全文，可對照套件怎麼寫條件強度與概似。
+# - Båth（1965），Lateral inhomogeneities of the upper mantle，*Tectonophysics* 2, 483–514。Båth 定律的原始出處。
+# - Vere-Jones（1969），A note on the statistical interpretation of Båth’s law，*Bulletin of the Seismological Society of America* 59, 1535–1541；Lombardi（2002），Probabilistic interpretation of «Bath’s Law»，*Annals of Geophysics* 45。兩篇都從統計角度解釋 Båth 定律，可以和 5.5 節的本站推導對照。

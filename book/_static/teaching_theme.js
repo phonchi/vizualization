@@ -3,6 +3,14 @@
   const applied = new WeakMap();
   const waitingMaps = new WeakSet();
   let scheduled = false;
+  // Figures are first drawn before the museum layout narrows the column; keep them as wide as their box.
+  const fit = fig => {
+    if (!window.Plotly || !fig._fullLayout || !fig.clientWidth) return;
+    if (fig.layout?.width || Math.abs(fig._fullLayout.width - fig.clientWidth) < 2) return;
+    Plotly.Plots.resize(fig);
+  };
+  const sizes = window.ResizeObserver && new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
+  const sized = new WeakSet();
   function updateFigures() {
     scheduled = false;
     if (!window.Plotly) return;
@@ -50,7 +58,10 @@
           layout[`${name}.countrycolor`] = dark ? '#b6c0cd' : '#56657a';
         }
       });
-      Promise.resolve(Plotly.relayout(fig, layout)).catch(error => {
+      Promise.resolve(Plotly.relayout(fig, layout)).then(() => {
+        fit(fig);
+        if (sizes && !sized.has(fig)) { sized.add(fig); sizes.observe(fig); }
+      }).catch(error => {
         console.error('Teaching figure theme failed', error);
       });
     });

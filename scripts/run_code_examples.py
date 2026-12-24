@@ -1,11 +1,12 @@
 """執行 book/_code/*.py，將標準輸出存成同名 .out（頁面以 literalinclude 同時引入兩者）。
 
 用法：python scripts/run_code_examples.py [檔名前綴 ...]；檔名含 _pyeepas 者用 Python 3.10 環境，其餘用研究環境。
-每支上限 120 秒、6 GB；最多 4 支平行。沒有改動的程式（以雜湊判斷）不重跑，加 --force 全部重跑。
+每支上限 120 秒，總記憶體 4 GB；一次一支（經 heavy.sh 排隊）。沒有改動的程式（以雜湊判斷）不重跑，加 --force 全部重跑。
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import fcntl, hashlib, json, os, resource, subprocess, sys, time
+if 'IN_HEAVY' not in os.environ: os.execv(str(Path(__file__).resolve().parent/'heavy.sh'), ['heavy.sh', sys.executable, os.path.abspath(__file__), *sys.argv[1:]])
 ROOT = Path(__file__).resolve().parents[1]; CODE = ROOT/'book/_code'; ENV = ROOT/'data/cache/research_env'
 STATE = CODE/'_runs.json'; args = [a for a in sys.argv[1:] if not a.startswith('--')]; force = '--force' in sys.argv
 state = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -22,7 +23,7 @@ def run(path):
     out.write_text(r.stdout.rstrip() + '\n'); return path.stem, dict(sha=digest, seconds=round(time.time()-began, 1)), 'ok'
 files = [p for p in sorted(CODE.glob('p*.py')) if not args or any(p.name.startswith(a) for a in args)]
 bad = 0
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(1) as pool:
     for name, row, status in pool.map(run, files):
         if row: state[name] = row
         bad += status not in ('ok', 'unchanged'); print(name, status, row or '')
