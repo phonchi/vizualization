@@ -836,11 +836,11 @@ display(HTML('<table><thead><tr><th>項目</th>' + ''.join(f'<th>{m}</th>' for m
 三個模型差不到 0.3%，ETAS 差一成。後者的原因還沒有逐項查明，可能來自歷史目錄、空間積分與近似方式的差別，所以本站的 ETAS 不能當成論文 ETAS 的重現。論文的目標是 27 顆，本站是 25 顆；論文用二元 cL、S 與每活躍箱的資訊增益，本站以 Poisson 版為主，數值不能逐項相減。結論的方向可以比較。
 %! eq(D['totals']['SUP'],12.25,2) and max(abs(12.249/12.27-1),abs(14.010/14.03-1),abs(14.437/14.41-1))<.003 and eq(1-7.502/8.36,.10,2)
 
-論文發現，三個月窗以 ETAS 最好；六個月以上，EEPAS 較好。以主震加餘震為目標時，EEPAS 對 SUP 的優勢只在五年與十年窗達到顯著。只看九顆主震時，排名的趨勢相同，但**任何窗長都不顯著**。作者也提醒目標太少，結論要保留。所有模型的期望數都低於實際顆數；用負二項時（全部目標的變異數 67.76，只取主震時 35.94），全部沒有被拒絕，和 10.4 節一致。
+論文發現，三個月窗以 ETAS 最好；六個月以上，EEPAS 較好。以主震加餘震為目標時，兩個 EEPAS 版本對 SUP 的區間在五種窗長都高於零（論文圖 8）；論文指出，它們作為最佳模型的優勢只在五年與十年窗達到顯著。只看九顆主震時，排名的趨勢相同，但**任何窗長都不顯著**。作者也提醒目標太少，結論要保留。所有模型的期望數都低於實際顆數；用負二項時（全部目標的變異數 67.76，只取主震時 35.94），全部沒有被拒絕，和 10.4 節一致。
 
 本站三個月窗的點估計也是 ETAS 最高，與論文同向。本站沒有做更長的窗，因此不能支持或反對「EEPAS 在長窗較好」。把 40 個三個月窗加總，也不能代替論文的十年窗：論文的十年預報在期初一次發布，看不到期間的任何地震。
 
-{doc}`第 9 頁 <p09_model_comparison>`把這些模型的假設與行為並排比較，{doc}`第 11 頁 <p11_ensembles_research>`再把它們混合起來，並討論混合的檢驗與決策用途。
+{doc}`第 9 頁 <p09_model_comparison>`已經把這些模型的假設與行為並排比較，{doc}`第 11 頁 <p11_ensembles_research>`接著把它們混合起來，並討論混合的檢驗與決策用途。
 
 ## 10.21 換一個看得出優勢的考場
 
@@ -895,8 +895,8 @@ apply_layout(fig, title='優勢在什麼時候累積（M≥4.0，往上表示前
 
 EEPAS 真正的主場是規模 5 以上、範圍夠大的區域。證據有三項：上述日本結果（擬合資料上的增益，以 AIC 扣除參數）；加州與關東約十年的測試期，等權版每顆目標比 PPE 多 0.71 與 0.23（{doc}`第 8 頁 <p08_psi_eepas>` 8.14 節）；以及本站 M≥5 的 Molchan 圖，以 PPE 為參考時面積是 0.78，去掉最大的序列仍是 0.78。本站 M≥5 每顆 0.30 的增益方向相同，只是顆數還不夠確認。
 
-混合模型的權重是 ETAS 0.905、EEPAS 0.095、PPE 0，它沒有勝過單獨的 ETAS，但對 EEPAS、PPE 與 SVP 的增益都在 2.2 以上。在每日更新的 M≥4.0 預報裡，資訊幾乎都來自 ETAS。
-%! np.round(D['home']['holdout']['weights'],3).tolist()==[.905,.095,.0] and all(D['home']['final']['C2'][k]['4.0']['I']>2.15 for k in ('EEPAS','PPE','SVP'))
+混合模型的權重是 ETAS 0.905、EEPAS 0.095、PPE 0，它沒有勝過單獨的 ETAS，但對 EEPAS、PPE 與 SVP 的增益是 2.18、2.37 與 2.20。在每日更新的 M≥4.0 預報裡，資訊幾乎都來自 ETAS。
+%! np.round(D['home']['holdout']['weights'],3).tolist()==[.905,.095,.0] and all(eq(D['home']['final']['C2'][k]['4.0']['I'],v,2) for k,v in (('EEPAS',2.18),('PPE',2.37),('SVP',2.20)))
 
 ### 可以怎麼寫進論文
 
@@ -977,7 +977,7 @@ EEPAS 真正的主場是規模 5 以上、範圍夠大的區域。證據有三�
 
 建議先讀 Zechar 的入門，再讀 Biondini 等的應用，最後看 Khawaja 與 Brehmer 對方法的檢討。
 
-- Zechar（2010），[Evaluating earthquake predictions and earthquake forecasts](https://doi.org/10.5078/corssa-77337879)，CORSSA。免費全文。N、M、S、L 檢驗的入門，附清楚的步驟。
+- Zechar（2010），[Evaluating earthquake predictions and earthquake forecasts: a guide for students and new researchers](https://www.corssa.org/en/articles/theme_6/)，CORSSA。免費全文。N、M、S、L 檢驗的入門，附清楚的步驟。
 - [pyCSEP 理論說明](https://docs.cseptesting.org/getting_started/theory.html)。免費。格箱與模擬目錄兩類檢驗的公式，和函式名稱直接對應。
 - Rhoades 等（2011），[Efficient testing of earthquake forecasting models](https://doi.org/10.2478/s11600-011-0013-5)，*Acta Geophysica* 59(4), 728–747。T 檢定、W 檢定與每事件資訊增益的出處。
 - Biondini、Rhoades 與 Gasperini（2023），[Application of the EEPAS earthquake forecasting model to Italy](https://doi.org/10.1093/gji/ggad123)。[免費機構典藏](https://www.earth-prints.org/handle/2122/17084)。七個模型、三個月到十年的多種窗長，第 10.20 節的對照來源。

@@ -384,6 +384,44 @@ def boundary_checks():
     require('shared time boundary belongs to right window', counts[0].sum() == 0 and counts[1, 0, 0] == 1)
 
 
+def research_edition_checks():
+    """研究銜接版新增的式子：分支量、EEPAS 率平衡、混合權重、更新間隔、讀取器時區。"""
+    from scipy.special import ndtr
+    P, beta = models.PARAMS, 1.084*np.log(10)
+    # 有限時間的平均直接後代數：規模與時間兩個積分都直接數值計算
+    K, c, p, alpha = .029, .004, 1.042, 1.12
+    size = quad(lambda x: beta*np.exp((alpha-beta)*x), 0, 5)[0]/(1-np.exp(-5*beta))
+    omori = quad(lambda y: np.exp(y)*(np.exp(y)+c)**-p, np.log(1e-9), np.log(3652.5), limit=400)[0]
+    check('ETAS ten-year mean direct offspring', K*size*omori, .691, 1e-3)
+    check('ETAS infinite-time branching ratio', K*size*c**(1-p)/(p-1), 1.578, 1e-3)
+    # EEPAS：GR 來源加總後回到 GR，與 a_M、sigma_M 無關
+    m0, mu = 2.45, .18
+    for aM, sM in ((1.22, .25), (1.32, .25), (1.22, .30)):
+        eta = (1-mu)*np.exp(-beta*aM-(beta*sM)**2/2)
+        for m in (5., 6.):
+            delta = ndtr((m-aM-m0-beta*sM**2)/sM)
+            total = quad(lambda x: beta*np.exp(-beta*(x-m0))*eta*np.exp(-((m-aM-x)/sM)**2/2)/(sM*np.sqrt(2*np.pi))/delta,
+                         m0, m-aM+8*sM, points=[max(m0, m-aM)], limit=200)[0]
+            check(f'EEPAS rate balance aM={aM} sM={sM} m={m}', total/((1-mu)*beta*np.exp(-beta*(m-m0))), 1., 1e-6)
+    # 凸組合的 KKT：最佳權重下，正權重成分的平均率比為 1，零權重不超過 1
+    q = np.random.default_rng(SEED).dirichlet(np.ones(30), 3)[:, np.random.default_rng(3).integers(0, 30, 40)].T
+    w = np.ones(3)/3
+    for _ in range(20000):
+        r = w*q; w = (r/r.sum(1, keepdims=True)).mean(0)
+    ratio = (q/(q@w)[:, None]).mean(0)
+    require('mixture KKT conditions at EM fixed point', bool(np.all(ratio <= 1+1e-4) and np.allclose(ratio[w > 1e-3], 1, atol=1e-4)))
+    # 地下水檔案是臺灣時間：轉成 UTC 後，震波應在主震後數十秒內出現
+    from gdms_toolkit.download import CACHE_DIR
+    from gdms_toolkit.readers import read_groundwater
+    archive = CACHE_DIR/'edu-gw-hualien2024.tgz'
+    if archive.is_file():
+        level = read_groundwater(archive, 'TUN', start='2024-04-02', end='2024-04-02', resample=None).water_level_cm
+        require('groundwater UTC day has 86400 s', len(level) == 86400, n=len(level))
+        first = level.index[int(np.argmax(level.diff().abs().to_numpy() > 1))]
+        delay = (first.tz_localize(None)-np.datetime64('2024-04-02T23:58:11')).total_seconds()
+        require('groundwater shaking follows the Hualien origin time', 10 < delay < 60, delay_seconds=delay)
+
+
 def cache_checks():
     cache_dir = ROOT / 'data/cache/italy_forecasts'
     files = [cache_dir/f'{model}_{period}.npy' for model in models.MODELS for period in ['learning', 'testing']]
@@ -475,10 +513,8 @@ def main():
     )
     source_paths = [ROOT/'scripts/verify_teaching_math.py', ROOT/'gdms_toolkit/csep_teaching.py',
                     ROOT/'gdms_toolkit/italy.py', ROOT/'gdms_toolkit/italy_models.py',
-                    ROOT/'book/11_conditional_intensity.py',
+                    *sorted((ROOT/'book/_src').glob('p*.md')),
                     ROOT/'book/appendix_a_point_process.md',
-                    ROOT/'book/appendix_d_eepas.md',
-                    ROOT/'book/appendix_e_testing.md',
                     ROOT/'book/appendix_f_hazard.md']
     paper_text = Path('/tmp/italy_eepas_source.txt')
     if paper_text.is_file():
@@ -491,6 +527,7 @@ def main():
         kernel_checks()
         boundary_checks()
         model_concept_checks()
+        research_edition_checks()
         cache_checks()
         from unittest.mock import patch
         from tempfile import TemporaryDirectory

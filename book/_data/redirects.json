@@ -5,11 +5,11 @@
  ],
  "02_reading_horus": [
   "p01_forecast_experiment",
-  ""
+  "1.4 "
  ],
  "03_experiment_spec": [
   "p01_forecast_experiment",
-  ""
+  "1.10 "
  ],
  "04_poisson_and_sup": [
   "p02_counts_likelihood",
@@ -17,11 +17,11 @@
  ],
  "05_likelihood_estimation": [
   "p02_counts_likelihood",
-  ""
+  "2.6 "
  ],
  "06_simulation_tests_scores": [
   "p02_counts_likelihood",
-  ""
+  "2.16 "
  ],
  "07_gr_bvalue": [
   "p03_catalog_statistics",
@@ -29,11 +29,11 @@
  ],
  "08_completeness": [
   "p03_catalog_statistics",
-  ""
+  "3.7 "
  ],
  "09_ppe_forecast": [
   "p04_spatial_baselines",
-  ""
+  "4.10 "
  ],
  "10_clustering_laws": [
   "p05_clustering_intensity",
@@ -41,7 +41,7 @@
  ],
  "11_conditional_intensity": [
   "p05_clustering_intensity",
-  ""
+  "5.7 "
  ],
  "12_etas_structure": [
   "p06_etas",
@@ -49,7 +49,7 @@
  ],
  "13_etas_italy_forecast": [
   "p07_short_term",
-  ""
+  "7.8 "
  ],
  "14_psi_precursory_scale": [
   "p08_psi_eepas",
@@ -61,15 +61,15 @@
  ],
  "16_test_number": [
   "p10_testing",
-  ""
+  "10.3 "
  ],
  "17_test_space_magnitude": [
   "p10_testing",
-  ""
+  "10.5 "
  ],
  "18_test_comparison": [
   "p10_testing",
-  ""
+  "10.10 "
  ],
  "19_ensembles": [
   "p11_ensembles_research",
@@ -77,11 +77,11 @@
  ],
  "20_beyond_forecast": [
   "p11_ensembles_research",
-  ""
+  "11.10 "
  ],
  "appendix_c_etas": [
   "p06_etas",
-  ""
+  "6.7 "
  ],
  "appendix_d_eepas": [
   "p08_psi_eepas",

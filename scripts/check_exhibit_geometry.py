@@ -12,7 +12,7 @@ for path in sorted((ROOT/'book/_static/diagrams').glob('d*.html')):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--allow-file-access-from-files'])
     page=browser.new_page(viewport={'width':1440,'height':1000})
-    page.goto((ROOT/'book/_build/html/03_experiment_spec.html').as_uri(),wait_until='load')
+    page.goto((ROOT/'book/_build/html/p01_forecast_experiment.html').as_uri(),wait_until='load')
     result=page.evaluate('''async configs=>{
       await document.fonts.ready;
       const root=document.createElement('div');root.className='quake-exhibit';root.dataset.mounted='true';root.style.cssText='position:absolute;left:-5000px;top:0';document.body.append(root);

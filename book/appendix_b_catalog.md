@@ -16,7 +16,7 @@ HORUS 是義大利均一化儀器地震目錄。
 它以地震矩衡量地震大小。
 
 資料入口是 [PyEEPAS 公開程式庫](https://github.com/phonchi/EEPAS)。
-其 [data/README](https://github.com/phonchi/EEPAS/blob/main/data/README.md)
+其 [data/README](https://github.com/phonchi/EEPAS/blob/master/data/README.md)
 指向 [Google Drive 資料夾](https://drive.google.com/drive/folders/170WNb8M8PQJDX1B2JSQYfqj4ad80TC0U)。
 公開程式是資料入口，不是目錄的原始作者。
 目錄來源應引用 Lolli 等（2020）。

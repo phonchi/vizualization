@@ -167,6 +167,26 @@ print(f"測站清單 HUAL：緯度 {hual.lat}, 經度 {hual.lon}")
 # | 震後逐漸變緩 | 餘滑或其他鬆弛過程 | 更長序列、空間分布與模型 |
 # | 季節性往返 | 地表負載等週期效應 | 降雨、水文及背景資料 |
 #
+# ### 速度要量多久才準
+#
+# 每天一個位置、散布 $\sigma$、共 $N$ 天、總長 $T$ 年。若每天的誤差互相獨立，直線斜率的
+# 標準誤是
+#
+# $$
+# \sigma_v\approx\frac{\sigma\sqrt{12}}{T\sqrt N}.
+# $$
+#
+# 取 $\sigma=3$ mm、$T=5$ 年、$N=1826$，得到 $3\times3.46/(5\times42.7)=0.05$ mm/年，好得不太
+# 真實。原因是 GNSS 的誤差有時間相關：參考框架、大氣、水文與測站本身都會緩慢漂移。
+# 最簡單的漂移模型是隨機漫步，每年累積 $\sigma_{\rm rw}$，它單獨貢獻的速度誤差約是
+# $\sigma_{\rm rw}/\sqrt T$。若 $\sigma_{\rm rw}=1$ mm，五年仍有 $1/\sqrt5=0.45$ mm/年，是前一個數字的
+# 九倍，而且**每天多量幾次也沒有幫助，只能等更久**。這和{doc}`第 14 頁 <03_groundwater>`的
+# 自相關標準誤是同一件事（Williams, 2003）。
+#
+# 階變也能這樣估。取事件前後各 $n$ 天平均相減，獨立誤差下的標準誤是 $\sigma\sqrt{2/n}$；
+# $\sigma=3$ mm、$n=7$ 時是 1.6 mm，所以約 3 mm 以上的水平同震位移才分辨得出來。取更多天會
+# 降低這項誤差，但震後滑移也會混進平均，$n$ 不是越大越好。
+#
 # 每日解能比較震前後座標是否不同，卻不能從一天一點的圖判定幾秒內如何
 # 移動。研究快速同震過程需要高頻 GNSS 解及相應處理；原始觀測每三十秒
 # 一筆，也不等於已經有三十秒精密位移。
@@ -183,6 +203,8 @@ print(f"測站清單 HUAL：緯度 {hual.lat}, 經度 {hual.lon}")
 # %% [markdown]
 # ## 參考資料與延伸閱讀
 #
+# - **速度誤差・全文可能需訂閱**：Williams, S. D. P.（2003），〈[The effect of coloured noise on the uncertainties of rates estimated from geodetic time series](https://doi.org/10.1007/s00190-002-0283-4)〉，*Journal of Geodesy*。
+#   推導有時間相關的誤差怎麼放大速度的不確定性，本頁兩個公式的來源。
 # - **資料實作・免費網站**：Nevada Geodetic Laboratory，〈[Plug and Play GPS Data Products](https://geodesy.unr.edu/PlugNPlayPortal.php)〉。
 #   從測站清單進入位置時間序列與資料格式說明，延伸本章「原始衛星觀測」和「已解算座標」的區別；比較位移前先確認參考框架及單位。
 # - **格式查詢・免費檔案**：IGS／RTCM RINEX Working Group，〈[RINEX](https://igs.org/wg/rinex/)〉。

@@ -24,7 +24,7 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-只閱讀或建置已有輸出的教學頁不需要GDMS帳密。自行下載觀測資料時，另依附錄G準備帳號、資料與 `.env`，不要將帳密放進notebook。
+只閱讀或建置已有輸出的教學頁不需要GDMS帳密。自行下載觀測資料時，另依附錄 D準備帳號、資料與 `.env`，不要將帳密放進notebook。
 
 ## 重現義大利實驗
 
@@ -41,7 +41,7 @@ HORUS 資料使用條款與來源見快取中的原始 README／DataOrigin；不
 例如：
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/execute_teaching_pages.py --in-process 01_forecast_question
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/execute_teaching_pages.py --in-process p01_forecast_experiment
 python scripts/verify_teaching_math.py
 ```
 
@@ -61,7 +61,7 @@ python scripts/build_teaching_offline.py
 資料取得頁不應在無帳號或缺資料時盲目重跑。
 本次改編的離線建置、圖表執行與瀏覽器驗收記錄見 `reference/notes/refresh_20260913_exhibition/`。
 
-完整重現觀測分析需依附錄G準備公開資料；來源規範見中央氣象署GDMS，DOI：
+完整重現觀測分析需依附錄 D準備公開資料；來源規範見中央氣象署GDMS，DOI：
 [10.7914/SN/T5](https://doi.org/10.7914/SN/T5)。
 
 ## 發布

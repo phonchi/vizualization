@@ -105,7 +105,7 @@ $$
 
 ### 每個成分的最佳條件
 
-成分多於兩個時，用拉格朗日乘數處理 $\sum_k\pi_k=1$。先看只混合形狀的情形，總數項是常數，目標是最大化 $\sum_i\ln\sum_k\pi_kq_{k,b_i}$。令 $\mathcal L=\ell-\gamma(\sum_k\pi_k-1)$，對 $\pi_k$ 微分：
+成分多於兩個時，用拉格朗日乘數處理 $\sum_k\pi_k=1$。先看只混合形狀的情形：令 $q_{k,b}=\Lambda_{k,b}/\Lambda_k$，也就是模型 $k$ 縮放到總數為 1 之後在格箱 $b$ 的值（不是第 10 頁的分位數分數）。總數項是常數，目標是最大化 $\sum_i\ln\sum_k\pi_kq_{k,b_i}$。令 $\mathcal L=\ell-\gamma(\sum_k\pi_k-1)$，對 $\pi_k$ 微分：
 
 $$
 \frac{\partial\mathcal L}{\partial\pi_k}
@@ -283,7 +283,7 @@ fig.add_vline(x=M_['pick']['w'], line_dash='dot', line_color=GRAY, row=1, col=1)
 fig.update_yaxes(title_text='每顆相對 EEPAS 的形狀增益', col=1); apply_layout(fig, title='ETAS 與 EEPAS 的兩種混合（只比形狀）', height=400, legend=dict(orientation='h', y=-.2)); fig
 ```
 
-義大利的例子裡，學習期選出 $\theta=1.15$，測試期每顆增益 0.73；加法選出 $\pi=0.90$，測試期 0.72。兩者打平，也都和單獨的 ETAS 相同（0.73）。
+義大利的例子裡，學習期選出 $\theta=1.15$，測試期每顆比 EEPAS 多 0.73（只比形狀，總數縮放到相同）；加法選出 $\pi=0.90$，測試期 0.72。兩者打平，也都和單獨的 ETAS 相同（0.73）。
 %! (lambda p: eq(p['theta'],1.15,2) and eq(p['test'],.73,2) and p['w']==.9 and eq(p['test_add'],.72,2))(D['mult']['pick']) and eq(D['shape']['test']['ETAS']-D['shape']['test']['EEPAS'],.73,2)
 
 ### 一個從興奮到冷靜的故事
@@ -383,7 +383,7 @@ $$
 \text{act}\iff P>\frac{C_a}{L} .
 $$
 
-門檻是成本與損失的比，和機率絕對值的大小無關。檢查瓦斯與通道的成本很低，比值可能是 0.001；疏散一座城市的比值可能是 0.3。同一個 6.8% 的機率，足以支持前者，不足以支持後者。
+門檻是成本與損失的比，和機率絕對值的大小無關。檢查瓦斯與通道的成本很低，比值可能是 0.001；疏散一座城市的比值可能是 0.3。例如 6.8% 的機率（下面 ETAS 的例子），足以支持前者，不足以支持後者。
 
 用上面的例子，若某項準備措施針對的是「這一格發生 M≥5 地震」，比值是 0.02，ETAS 的三個月機率 6.8% 會建議行動，EEPAS 的 0.8%、PPE 的 0.6%、SUP 的 0.17% 都不會。**換一個模型，決定就不同。** 事件的定義也會改變決定：若措施針對的是「場址 PGA 超過 0.1 g」，ETAS 的機率是 1.15%，低於 2%，四個模型都不建議行動。先說清楚要防的是哪一件事，再談機率。
 %! '0.0678' in out('p11_hazard') and '0.0081' in out('p11_hazard') and '0.0058' in out('p11_hazard') and '0.0017' in out('p11_hazard')

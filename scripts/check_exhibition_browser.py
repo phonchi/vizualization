@@ -40,7 +40,7 @@ def main():
                 row={'page':stem,'device':device,**metrics,'errors':errors,'html_sha256':hashlib.sha256((HTML/f'{stem}.html').read_bytes()).hexdigest(),'exhibit_checks':[]}
                 if width>=960:
                     sidebar=page.locator('.bd-sidebar-primary')
-                    row['menu_opens']=sidebar.is_visible() and sidebar.locator('.bd-sidenav a').count()>=37
+                    row['menu_opens']=sidebar.is_visible() and sidebar.locator('.bd-sidenav a').count()>=len(allpages)
                     row['menu_closes']=not page.get_by_role('button',name='開啟章節目錄',exact=True).is_visible()
                     current=sidebar.locator('a[aria-current=page]')
                     row['sidebar_current_visible']=bool(current.count()) and current.evaluate('e=>{const a=e.getBoundingClientRect(),b=e.closest(".bd-sidebar-primary").getBoundingClientRect();return a.top>=b.top&&a.bottom<=b.bottom}')

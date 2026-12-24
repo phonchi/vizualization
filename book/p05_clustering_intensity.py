@@ -263,7 +263,7 @@ apply_layout(fig, height=430, legend=dict(orientation='h', y=-.24)); fig
 #
 # 大地震之後的幾分鐘到幾小時，波形互相重疊，小地震記不下來。這叫做**短期不完整**（short-term aftershock incompleteness，見{doc}`第 3 頁 <p03_catalog_statistics>`）。早期少了一批事件，率看起來比較平，擬合就會把 $c$ 推大。
 #
-# 一個有用的敏感度檢查是換門檻。若規模和餘震時間無關、目錄又完整，M≥3 與 M≥4 應該給出差不多的 $c$；若早期有漏測，門檻越高漏得越少，$c$ 就會越小。左圖是四條義大利序列的結果，右圖是真值已知的模擬：真正的 $c$ 是 0.002 天，按「主震規模 $-4.5-0.75\log_{10}\tau$」這個門檻刪掉早期小地震，再重新估計（函數形式取自 Helmstetter 等人，轉引自 Naylor 等 2023 式 16；兩個係數是本站為示範選定的）。
+# 一個有用的敏感度檢查是換門檻。若規模和餘震時間無關、目錄又完整，M≥3 與 M≥4 應該給出差不多的 $c$；若早期有漏測，門檻越高漏得越少，$c$ 就會越小。左圖是四條義大利序列的結果，右圖是真值已知的模擬：真正的 $c$ 是 0.002 天，按「主震規模 $-4.5-0.75\log_{10}\tau$」這個門檻刪掉早期小地震，再重新估計（Helmstetter 等 2006 的經驗式，{doc}`第 3 頁 <p03_catalog_statistics>` 3.9 節）。
 
 # %% tags=["remove-input"]
 fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=.06, subplot_titles=('四條真實序列（主震後 60 天）', '模擬：真值 c = 0.002 天'))
@@ -421,7 +421,7 @@ apply_layout(fig, title=f"ΔM：觀測平均 {v.mean():.2f}，標準差 {v.std(d
 # %% [markdown]
 # 34 個 M≥5 的主震中有 31 個找得到 M≥2.5 的餘震，$\Delta M$ 平均 $1.11\pm0.11$，和 1.2 相容（出現更大地震的 12 個候選已排除，所以全部不小於零）。也可以把 5.4 節的平均產能代進來：M5.5 主震的期望餘震數約 $e^{0.313+2.708\times1.5}\approx79.5$，有效門檻 2.45，因此 $\mathbb E[M_1]\approx2.45+(\ln79.5+0.577)/2.496=4.43$，$\Delta M=1.07$。
 #
-# 這個漂亮的吻合要打折扣。它只用了平均產能，並假設計數是 Poisson；5.4 節才剛看到，實際計數的變異大得多。改用同一個平均、離散度 2.31 的負二項，令 $\phi$ 是離散度、$\mu$ 是平均，$P(M_1\le m)=[1+\phi\mu e^{-\beta(m-m_0)}]^{-1/\phi}$，至少有一顆餘震時的平均差變成 1.40。原因是有些主震的產能很低，最大餘震也就很小。所以「產能律加 GR」說明了 1.2 這個數量級從哪裡來，確切的平均則取決於計數怎麼分布、主震怎麼挑。觀測的標準差 0.61 大於 Poisson 理論的 0.51，也和產能因主震而異的方向一致。
+# 這個漂亮的吻合要打折扣。它只用了平均產能，並假設計數是 Poisson；5.4 節才剛看到，實際計數的變異大得多。改用同一個平均、離散度 2.31 的負二項，令 $\phi$ 是離散度、$\mu$ 是平均，$P(M_1\le m)=[1+\phi\mu e^{-\beta(m-m_0)}]^{-1/\phi}$（把 Poisson 版 $\exp[-\theta\mu e^{-\beta(m-m_0)}]$ 裡的倍率 $\theta$，對平均 1、變異 $\phi$ 的 Gamma 分布取平均），至少有一顆餘震時的平均差變成 1.40。原因是有些主震的產能很低，最大餘震也就很小。所以「產能律加 GR」說明了 1.2 這個數量級從哪裡來，確切的平均則取決於計數怎麼分布、主震怎麼挑。觀測的標準差 0.61 大於 Poisson 理論的 0.51，也和產能因主震而異的方向一致。
 #
 # ### 什麼時候不是 1.2
 #
@@ -878,7 +878,7 @@ apply_layout(fig, height=430, legend=dict(orientation='h', y=-.22)); fig
 #
 # 長期平均率因此是 $\mu/(1-n)$，而全部事件中有 $n$ 的比例是被觸發的。$n\ge1$ 時級數發散，沒有穩定的長期率。這和傳染病的再生數是同一個道理，只是再生數描述一段時間，$n$ 算到永遠。
 #
-# 叢集也讓計數的變異變大。家族大小 $C$ 的平均是 $1/(1-n)$，變異數是 $n/(1-n)^3$（Poisson 後代數的分支過程總數，稱為 Borel 分布）。長窗的計數是 Poisson 個家族的總和，變異數與平均數之比是
+# 叢集也讓計數的變異變大。家族大小 $C$ 的平均是 $1/(1-n)$，變異數是 $n/(1-n)^3$（Poisson 後代數的分支過程總數，稱為 Borel 分布）。長窗的計數是 Poisson 個家族的總和。家族數平均為 $M$ 時，總數的平均是 $M\,\mathbb E[C]$，變異數是 $M\,\mathbb E[C^2]$（複合 Poisson 的性質：每個家族各自貢獻，家族數本身也在變）。兩者之比是
 #
 # $$
 # \frac{\mathbb E[C^2]}{\mathbb E[C]}=(1-n)\left[\frac{n}{(1-n)^3}+\frac{1}{(1-n)^2}\right]=\frac{1}{(1-n)^2}.
@@ -902,7 +902,7 @@ apply_layout(fig, height=430, legend=dict(orientation='h', y=-.22)); fig
 #
 # ### Hawkes 與 Neyman–Scott 有多像
 #
-# Hawkes 和 Neyman–Scott 不是同一個過程，但可以調到非常像。指數核 Hawkes 的共變異密度是 $\mu\delta n(1-\frac n2)(1-n)^{-2}e^{-\delta(1-n)|y|}$（Daley 與 Vere-Jones 式 6.3.28），延遲為指數分布、衰減率 $\theta$ 的 Neyman–Scott 則是 $\frac12\rho_c\bar m^2\theta\,e^{-\theta|y|}$。令兩者的率與共變異都相等：
+# Hawkes 和 Neyman–Scott 不是同一個過程，但可以調到非常像。指數核 Hawkes 的共變異密度（兩個時刻都有事件的率，減去兩者獨立時的值）是 $\mu\delta n(1-\frac n2)(1-n)^{-2}e^{-\delta(1-n)|y|}$（Daley 與 Vere-Jones 式 6.3.28），延遲為指數分布、衰減率 $\theta$ 的 Neyman–Scott 則是 $\frac12\rho_c\bar m^2\theta\,e^{-\theta|y|}$。令兩者的率與共變異都相等：
 #
 # $$
 # \theta=\delta(1-n),\qquad \bar m=\frac{2n(1-n/2)}{(1-n)^2},\qquad \rho_c=\frac{\mu}{(1-n)\,\bar m}.
@@ -1024,7 +1024,7 @@ display(HTML(italy.spec_card([('本頁新增', '率依賴歷史：λ*(t) 只用 
 # - Mangira 等（2019），[Modeling the earthquake occurrence with time-dependent processes: a brief review](https://doi.org/10.1007/s11600-019-00284-4)。用一張地圖排開更新過程、應力釋放、ETAS 與 EEPAS，適合回答「還有哪些模型」。
 # - Naylor 等（2023），[Bayesian modeling of the temporal evolution of seismicity using the ETAS.inlabru package](https://doi.org/10.3389/fams.2023.1126759)。免費全文。圖 10 到 12 示範短期漏測如何帶偏全部觸發參數。
 # - Mancini 與 Marzocchi（2023 線上發表），[SimplETAS: A Benchmark Earthquake Forecasting Model Suitable for Operational Purposes and Seismic Hazard Analysis](https://doi.org/10.1785/0220230199)，*Seismological Research Letters* 95(1)，2024 年刊。說明為何可以把 $c$、$p$ 固定，並設 $\alpha=\beta$ 來重現 Båth 定律；程式公開在 [GitHub](https://github.com/smancini2/simplETAS)。
-# - [CORSSA 第三主題](https://www.corssa.org/en/articles/theme_iii/)。免費的地震統計教材，收錄餘震率與點過程模型的教學文章。
+# - [CORSSA 第五主題：Models and Techniques for Analyzing Seismicity](https://www.corssa.org/en/articles/theme_5/)。免費的地震統計教材，收錄餘震率與點過程模型的教學文章。
 # - Jalilian（2019），[ETAS: An R Package for Fitting the Space-Time ETAS Model to Earthquake Data](https://www.jstatsoft.org/article/view/v088c01)。免費全文，可對照套件怎麼寫條件強度與概似。
 # - Båth（1965），Lateral inhomogeneities of the upper mantle，*Tectonophysics* 2, 483–514。Båth 定律的原始出處。
 # - Vere-Jones（1969），A note on the statistical interpretation of Båth’s law，*Bulletin of the Seismological Society of America* 59, 1535–1541；Lombardi（2002），Probabilistic interpretation of «Bath’s Law»，*Annals of Geophysics* 45。兩篇都從統計角度解釋 Båth 定律，可以和 5.5 節的本站推導對照。

@@ -7,12 +7,8 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 HTML=ROOT/'book/_build/html'
 OUT=ROOT/'reference/notes/rewrite_20260913/continuation/interactions'
-PAGES={'d01_forecast_pipeline':'01_forecast_question','d02_regions_s_r':'02_reading_horus',
-       'd03_timeline_windows':'03_experiment_spec','d03_thresholds':'03_experiment_spec',
-       'd04_density_to_counts':'04_poisson_and_sup','d06_quantile_pvalue':'06_simulation_tests_scores',
-       'd09_kernel_smoothing':'09_ppe_forecast','d12_etas_branching':'12_etas_structure',
-       'd15_eepas_kernels':'15_eepas_italy_forecast','d16_csep_tests_flow':'16_test_number',
-       'd19_convex_mix':'19_ensembles','d20_model_family':'20_beyond_forecast'}
+from _teaching_runtime import diagram_pages
+PAGES=diagram_pages()
 
 
 def main():

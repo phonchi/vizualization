@@ -11,7 +11,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1024,'height':900})
     for width in [959,960,1024,1280,1440]:
         page.set_viewport_size({'width':width,'height':900})
-        for stem in ['00_intro','11_conditional_intensity','appendix_g_observations']:
+        for stem in ['00_intro','p05_clustering_intensity','appendix_g_observations']:
             page.goto((ROOT/'book/_build/html'/f'{stem}.html').as_uri(),wait_until='load')
             page.wait_for_timeout(300)
             menu=page.get_by_role('button',name='開啟章節目錄',exact=True)
@@ -27,9 +27,9 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth')<=width+2
             page.screenshot(path=str(OUT/f'{width}-{stem}.png'))
             rows.append({'width':width,'page':stem,'passed':True})
-    sidebar.locator('a[href="20_beyond_forecast.html"]').click()
-    page.wait_for_url('**/20_beyond_forecast.html')
-    assert sidebar.locator('[aria-current=page]').inner_text().startswith('20.')
+    sidebar.locator('a[href="p11_ensembles_research.html"]').click()
+    page.wait_for_url('**/p11_ensembles_research.html')
+    assert sidebar.locator('[aria-current=page]').inner_text().startswith('11.')
     page.set_viewport_size({'width':390,'height':844})
     page.get_by_role('button',name='開啟章節目錄',exact=True).click()
     assert page.locator('.museum-menu').is_visible()

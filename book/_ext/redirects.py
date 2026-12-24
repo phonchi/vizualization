@@ -18,7 +18,7 @@ def write(app, exception):
         if new not in app.env.found_docs: log.warning('轉址目標不存在：%s → %s', old, new); continue
         soup = soups.get(new) or soups.setdefault(new, BeautifulSoup((out/f'{new}.html').read_text(), 'html.parser')); anchor = ''
         if heading:
-            hit = next((h for h in soup.find_all(['h2', 'h3']) if heading in h.get_text()), None)
+            hit = next((h for h in soup.find_all(['h2', 'h3']) if h.get_text().startswith(heading)), None)
             if hit is None: log.warning('轉址小節不存在：%s → %s「%s」', old, new, heading)
             else: anchor = '#' + hit.find_parent('section')['id']
         url = f'{new}.html{anchor}'; title = soup.find('h1').get_text().replace('#', '').replace('¶', '').strip()
