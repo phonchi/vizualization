@@ -1,0 +1,16 @@
+你是獨立的統計地震學與課程審查者。唯讀：不寫檔、不委派其他代理。請用繁體中文回覆，3,500 字以內，附檔案:行號或論文式號。
+
+【背景】/home/phonchi/vizualization/book/ 是 Jupyter Book 教學網站（目錄 book/_toc.yml；正文 book/NN_*.py，為 jupytext；附錄 book/appendix_*.md）。讀者是專題生與碩士生，修過基礎統計。目標是讀完能推導、重算、修改模型，並接上三條研究線：EEPAS／Ψ、ETAS 與短期預報、模型組合與 CSEP 檢驗。
+【已定決策】第一部 20 章合併成 11 個長頁，每頁約 1.5–2.2 萬中文字，含完整推導、數字手算、估計演算法、精簡程式（盡量用公開套件 pycsep 0.8.2、etas 4.1.0、seismostats 1.0.1、PyEEPAS、SciPy）、模型對照表、速查表；不出習題與 quiz。
+頁序：1 預報問題與規格；2 計數、概似與模擬推論；3 b 值與完整度；4 SUP/SVP/PPE；5 叢集律與條件強度；6 ETAS 結構與估計；7 短期預報 R-J/STEP/ETAS 模擬；8 Ψ 與 EEPAS；9 模型總比較；10 CSEP 檢驗；11 模型組合與研究銜接。
+【程式】PyEEPAS 只看 /home/phonchi/vizualization/data/cache/upstream/PyEEPAS_3bc8b258/（GitHub 最新 branch）。不要看 /home/phonchi/vizualization/EEPAS/ 舊副本。教學模型在 gdms_toolkit/italy_models.py、csep_teaching.py。
+【文獻】reference/ 的 PDF、reference/document_cache/text/ 的文字版、reference/notes/*.md。
+【禁止開啟】審稿中稿件：檔名含「PyEEPAS」「EEPAS_Software」「Taiwan_EEPAS」「EEPAS_TW」的 reference/ 檔案；document_cache/text/ 下的 2025-eepas-software*、2026-pyeepas*、taiwan-2026*；reference/notes/eepas.md 第 230 行以後。
+
+請回答：
+A. 現有正文、附錄與 gdms_toolkit 中的科學錯誤、符號或單位不一致、過度宣稱。請回到原論文核對，按嚴重度排序。
+B. 獨立推導並核對：(1) EEPAS 的 η(m) 與 Δ(m)，列出每個假設與近似成立的條件；(2) ETAS 在 Biondini 2023 Table 3（ETAS-SUP）參數下的分支比，分別考慮無限時間、有限時間、規模上限；(3) PPE 的 1/(t−t0)、s 項與正規化。
+C. 各模型的動機鏈：前者解釋不了什麼、後者新增什麼假設、付出什麼代價，附文獻。指出常見但錯誤的動機說法。
+D. 第 8 頁（Ψ 與 EEPAS）與第 9 頁（模型總比較）的 h2/h3 大綱，以及每節應有的手算例與程式例。
+E. 學生要接上三條研究線，最容易卡住的計算與統計缺口，按重要性排序。
+不確定或未核對的事請明說。

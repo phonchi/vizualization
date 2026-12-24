@@ -1,0 +1,23 @@
+{
+  "commit": "3bc8b258bd71efe6a648bbf7a3008c3d76f89ee9",
+  "PPE": {
+    "windows": [
+      40,
+      40
+    ],
+    "pyeepas_total": 14.002067624194435,
+    "teaching_total": 14.009961373352763,
+    "max_rel_diff_cell_total": 0.011179196824601334,
+    "max_rel_diff_window": 0.000696791330350055
+  },
+  "EEPAS": {
+    "windows": [
+      40,
+      40
+    ],
+    "pyeepas_total": 14.436902788424462,
+    "teaching_total": 14.437109867085834,
+    "max_rel_diff_cell_total": 0.0033498932601262466,
+    "max_rel_diff_window": 2.204428376595402e-05
+  }
+}
