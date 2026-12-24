@@ -136,7 +136,7 @@ def simulate(rng, th, beta, start, T1, bg, hist=None, mmax=4.55):
     while len(gen[0]):
         lo, hi = np.maximum(start-gen[0], 0)+c, T1-gen[0]+c; k = rng.poisson(K*np.exp(a*gen[3])*H(lo, hi, p)); i = np.repeat(np.arange(len(k)), k); m = len(i); total += m
         if total > 300000: return None
-        u = rng.random(m); tt = gen[0][i]-c+(lo[i]**e+u*(hi[i]**e-lo[i]**e))**(1/e)
+        u = rng.random(m); tt = gen[0][i]-c+(lo[i]*(hi[i]/lo[i])**u if abs(e) < 1e-9 else (lo[i]**e+u*(hi[i]**e-lo[i]**e))**(1/e))
         r = np.sqrt(D*D*np.exp(g*gen[3][i])*((1-rng.random(m))**(1/(1-q))-1)); f = rng.random(m)*2*np.pi
         gen = [tt, gen[1][i]+r*np.cos(f), gen[2][i]+r*np.sin(f), mag(m)]; keep.append(np.c_[tuple(gen)+(np.zeros(m),)])
     E = np.vstack(keep); E = E[POLY.contains_points(E[:, 1:3])]; return E[np.argsort(E[:, 0])]
@@ -270,7 +270,7 @@ def build():
     pk = {}
     for k in ('free', 'omori'):
         q = json.loads((X/f'etas_italy_mizrahi/{k}/summary.json').read_text()); t = q['theta']; rho, w, ltau = t['rho'], t['omega'], t['log10_tau']; d, c_ = 10**t['log10_d'], 10**t['log10_c']; KB = 10**t['log10_k0']*np.pi/rho*d**-rho; tau = 10**ltau
-        frac = lambda T: quad(lambda s: KB*np.exp(s*(-w))*np.exp(-np.exp(s)/tau), np.log(c_), np.log(T+c_), limit=300)[0]   # τ 截尾；s=ln(t+c)
+        frac = lambda T: quad(lambda s: KB*np.exp(s*(-w))*np.exp((c_-np.exp(s))/tau), np.log(c_), np.log(T+c_), limit=300)[0]   # τ 截尾；s=ln(t+c)
         pk[f'lm_{k}'] = dict(KB=KB, c=c_, p=1+w, alpha=t['a']-rho*t['gamma'], D=d**.5, q=1+rho, gamma=t['gamma'], tau_years=tau/365.25, bg=q['n_hat']/6005, share={str(T): frac(T)*beta['3.0']/(beta['3.0']-t['a']+rho*t['gamma']) for T in (1, 91.31, 8035, 36525, 365250)})
     for h in (20, 50): q = json.loads((OUT/f'mizrahi_kernel/h{h}.json').read_text()); pk[f'lm_h{h}'] = dict(bg=q['background_fraction'], n=q['branching_ratio'])
     for mc in ('3.0', '3.5'):
@@ -280,7 +280,10 @@ def build():
     z = np.load(OUT/'phi.npz'); j = np.arange(len(z['t'])) >= z['first']; dphi = z['adaptive']-z['uniform']; big = j & (z['m'] >= .5)
     c3 = catalog(3.0)[0]; out['events'] = dict(lon=c3.lon.to_numpy()[big].round(3).tolist(), lat=c3.lat.to_numpy()[big].round(3).tolist(), m=c3.mb.to_numpy()[big].round(1).tolist(), date=c3.time.dt.strftime('%Y-%m-%d').to_numpy()[big].tolist(), u=z['uniform'][big].round(3).tolist(), a=z['adaptive'][big].round(3).tolist())
     out['phi'] = dict(moved=float((dphi[j] > .5).mean()), lost=float((dphi[j] < -.5).mean()), mid_u=float(((z['uniform'][j] > .1) & (z['uniform'][j] < .9)).mean()), mid_a=float(((z['adaptive'][j] > .1) & (z['adaptive'][j] < .9)).mean()), hist_u=np.histogram(z['uniform'][j], np.linspace(0, 1, 21))[0].tolist(), hist_a=np.histogram(z['adaptive'][j], np.linspace(0, 1, 21))[0].tolist())
-    rel = z['u'][j]*(T1-T0)*AREA/float(z['adaptive'].sum()); out['phi']['density_ratio'] = np.percentile(rel, [5, 25, 50, 75, 95]).round(3).tolist()
+    rel = z['u'][j]*(T1-T0)*AREA/float(z['adaptive']@in_mass(z['x'], z['y'], z['h'])); out['phi']['density_ratio'] = np.percentile(rel, [5, 25, 50, 75, 95]).round(3).tolist()
+    ns = lambda f, M, T, m0: f['KB']*np.exp(f['alpha']*(M-m0))*H(f['c'], T+f['c'], f['p'])   # 固定親代規模的直接子代數
+    out['parent'] = {k: {f'{M}|{T}': float(ns(out['fits'][f'{k}_mc3.0'], M, T, 2.95)) for M in (3., 6.2) for T in (1, 7, 91.31)} for k in ('uniform', 'adaptive')}
+    out['stai_ratio'] = {f'{M}|{T}': [ns(r['stai_adaptive'], M, T, 3.45)/ns(r['full_adaptive'], M, T, 3.45) for r in out['synthetic']['variable']] for M in (5., 6.) for T in (1, 30)}
     # 診斷
     dg = rd('diag.json')
     for k, v in dg.items(): S = np.array([w for w in v.pop('sims') if w], float); v['sim_q'] = np.percentile(S, [2.5, 50, 97.5], axis=0).round(4).tolist(); v['nsim'] = len(S)
