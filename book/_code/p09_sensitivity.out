@@ -1,0 +1,8 @@
+ETAS  b     → 1.134  預報變為 0.75 倍
+ETAS  shift → 0.1    預報變為 1.12 倍
+ETAS  alpha → 1.22   預報變為 1.07 倍
+ETAS  p     → 1.092  預報變為 1.05 倍
+EEPAS b     → 1.134  預報變為 0.85 倍
+EEPAS shift → 0.1    預報變為 1.28 倍
+EEPAS aM    → 1.32   預報變為 1.00 倍
+EEPAS sM    → 0.3    預報變為 1.00 倍
