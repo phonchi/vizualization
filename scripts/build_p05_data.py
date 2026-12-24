@@ -8,7 +8,7 @@ import json, sys, time
 import numpy as np
 import statsmodels.api as sm
 from numba import njit
-from scipy.optimize import minimize
+from scipy.optimize import brentq, minimize, minimize_scalar
 from scipy.stats import kstest, ks_2samp
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from gdms_toolkit import italy as it
@@ -31,6 +31,11 @@ def fit(t, S, T, lo=1e-5, hi=100., starts=((.01, 1.), (.3, 1.3))):
     r = min((minimize(f, [np.log(c), p], method='L-BFGS-B', bounds=[(np.log(lo), np.log(hi)), (.2, 5)]) for c, p in starts), key=lambda r: r.fun)
     c, p = np.exp(r.x[0]), r.x[1]
     return dict(N=len(t), K=len(t) / integ(S, T, c, p), c=c, p=p, lnL=-r.fun, edge=bool(c < 1.01 * lo or c > .99 * hi or p > 4.99))
+def c_interval(t, S, T, r, lo=1e-5, hi=1000.):
+    """c 的剖面概似 95% 界線（下降 1.92），對每個 c 連續最佳化 p；某一側到搜尋邊界仍未下降 1.92 時回傳 None。"""
+    g = lambda u: -minimize_scalar(lambda p: -prof(t, S, T, np.exp(u), p), bounds=(.2, 30), method='bounded', options=dict(xatol=1e-7)).fun - r['lnL'] + 1.92
+    mid = np.log(r['c']); a, b = np.log(lo), np.log(hi)
+    return [float(np.exp(brentq(g, a, mid))) if g(a) < 0 < g(mid) else None, float(np.exp(brentq(g, mid, b))) if g(b) < 0 < g(mid) else None]
 def fisher(K, c, p, S, T):
     u = np.linspace(np.log(S + c), np.log(T + c), 20001); s = np.exp(u); lam = K * s ** -p
     g = np.array([np.full_like(s, 1 / K), -p / s, -np.log(s)])
@@ -52,7 +57,7 @@ f.update(seK=se[0], sec=se[1], sep=se[2], cor=(C / np.outer(se, se)).tolist(), t
 lc, pp = np.linspace(-3, -.4, 53), np.linspace(.78, 1.16, 58)
 f['surface'] = dict(log10c=lc.tolist(), p=pp.tolist(), Z=[[round(prof(t60, 0, 60, 10 ** a, b) - f['lnL'], 4) for a in lc] for b in pp])
 pc = [max(prof(t60, 0, 60, 10 ** a, b) for b in np.linspace(.7, 1.4, 141)) - f['lnL'] for a in lc]; f['profile_c'] = [round(v, 4) for v in pc]
-f['c95'] = [float(10 ** lc[np.array(pc) > -1.92][i]) for i in (0, -1)]
+f['c95'] = c_interval(t60, 0, 60, f)
 out['omori'] = f; print({k: v for k, v in f.items() if k not in ('times', 'surface', 'profile_c')})
 
 # ---- 3 不同門檻、不同起點、不同序列
@@ -63,8 +68,7 @@ for name, day in MAIN.items():
         rows.append(dict(r, name=name, mc=mc, S=0, seK=s[0], sec=s[1], sep=s[2]))
 for S in (.02, .1, .5, 1.):
     a = t60[t60 > S]; r = fit(a, S, 60)
-    q = -np.array([max(prof(a, S, 60, 10 ** x, b) for b in np.linspace(.6, 3, 121)) for x in np.linspace(-5, 1, 61)]) + r['lnL']
-    ok = np.linspace(-5, 1, 61)[q < 1.92]; rows.append(dict(r, name='Amatrice', mc=3.0, S=S, c95=[10 ** ok[0], 10 ** ok[-1]]))
+    rows.append(dict(r, name='Amatrice', mc=3.0, S=S, c95=c_interval(a, S, 60, r)))
 _, a, _ = sequence(MAIN['Emilia'], 3.0); a = np.sort(a[(a > .1) & (a <= 60)]); rows.append(dict(fit(a, .1, 60, hi=1000.), name='Emilia', mc=3.0, S=.1))
 out['table'] = rows
 for r in rows: print(r['name'], r['mc'], r['S'], 'N', r['N'], 'K %.2f c %.4f p %.3f' % (r['K'], r['c'], r['p']), [round(r[k], 4) for k in ('seK', 'sec', 'sep') if k in r], r.get('c95'), r['edge'])
@@ -137,7 +141,7 @@ def run(name, free, x0, kind, main, build):
     f = lambda z: -hawkes(np.array(build(z)), ts, ms, T, kind, main)[0]
     r = min((minimize(f, np.array(s, float), method='Nelder-Mead', options=dict(maxiter=6000, maxfev=6000, xatol=1e-5, fatol=1e-6, adaptive=True)) for s in x0), key=lambda r: r.fun)
     par = np.array(build(r.x)); ll, comp = hawkes(par, ts, ms, T, kind, main); g = np.diff(comp)[:N]; kt = kstest(g, 'expon')
-    u = 1 - np.exp(-g); row = dict(k=free, lnL=ll, AIC=-2 * ll + 2 * free, par=par.tolist(), ks=kt.statistic, comp=comp[:-1].round(3).tolist(), ac1=float(np.corrcoef(u[1:], u[:-1])[0, 1]))
+    u = 1 - np.exp(-g); row = dict(k=free, lnL=ll, AIC=-2 * ll + 2 * free, par=par.tolist(), ks=kt.statistic, comp=comp[:-1].round(7).tolist(), ac1=float(np.corrcoef(u[1:], u[:-1])[0, 1]))
     print(name, {a: b for a, b in row.items() if a != 'comp'}); return row
 e = np.exp; M7 = {}
 row = dict(k=1, lnL=N * np.log(N / T) - N, par=[N / T]); row['AIC'] = -2 * row['lnL'] + 2; M7['poisson'] = row
@@ -184,11 +188,14 @@ H, S = hawkes_branch(mu, nu, a, TT), neyman(muc, mbar, th, TT); gh, gs = np.diff
 for w in (.5, 2, 10, 50): fano[str(w)] = [float(np.histogram(s, np.arange(0, TT + w, w))[0][:-1].var() / np.histogram(s, np.arange(0, TT + w, w))[0][:-1].mean()) for s in (H, S)] + [1 + 2 * mu * a * nu * (1 - nu / 2) / (1 - nu) ** 2 / R * (1 / th - (1 - e(-th * w)) / (th ** 2 * w))]
 grid = np.geomspace(.002, 12, 60); rej = 0; fits = []
 for _ in range(200): h_, s_ = hawkes_branch(mu, nu, a, 300.), neyman(muc, mbar, th, 300.); rej += ks_2samp(np.diff(h_), np.diff(s_)).pvalue < .05; fits.append(np.r_[fitexp(h_, 300.)[:3], fitexp(s_, 300.)[:3]])
+keep_rng, rng = rng, np.random.default_rng(77)   # 兩份都來自同一機制時，KS 的實際拒絕率（間隔不獨立，名義 5% 不成立）
+same = [float(np.mean([ks_2samp(np.diff(make()), np.diff(make())).pvalue < .05 for _ in range(400)])) for make in (lambda: hawkes_branch(mu, nu, a, 300.), lambda: neyman(muc, mbar, th, 300.))]
+rng = keep_rng
 fits = np.array(fits); fl = fitexp(H[H < 20000], 20000.), fitexp(S[S < 20000], 20000.)
 step = np.sort(np.concatenate([rng.uniform(k * 50, k * 50 + 50, rng.poisson(50 * (.3 if k % 2 else 1.7))) for k in range(40)])); fc = fitexp(step, 2000.)
 null = []
 for _ in range(200): s = np.sort(rng.uniform(0, 2000, rng.poisson(2000))); null.append(fitexp(s, 2000.)[1])
-out['cluster'] = dict(nu=nu, a=a, mu=mu, rate=R, th=th, mbar=mbar, muc=muc, n=[len(H), len(S)], fano=fano, grid=grid.tolist(), surv=[[float((g > v).mean()) for v in grid] for g in (gh, gs)], ks_big=ks_2samp(gh, gs).statistic, reject300=rej / 200,
+out['cluster'] = dict(nu=nu, a=a, mu=mu, rate=R, th=th, mbar=mbar, muc=muc, n=[len(H), len(S)], fano=fano, grid=grid.tolist(), surv=[[float((g > v).mean()) for v in grid] for g in (gh, gs)], ks_big=ks_2samp(gh, gs).statistic, reject300=rej / 200, same300=same,
     cv=[float(g.std() / g.mean()) for g in (gh, gs)], fit300=np.median(fits, 0).tolist(), q300=np.percentile(fits, [16, 84], axis=0).tolist(), fitlong=[list(v) for v in fl], step=dict(n=len(step), fit=list(fc)), null_n95=float(np.quantile(null, .95)))
 print('cluster', {k: v for k, v in out['cluster'].items() if k not in ('grid', 'surv')})
 
@@ -221,6 +228,6 @@ out['fore'] = dict(n=len(t), n_main=len(ok), K=Kp, alpha=al, c=.01, p=1.2, mu=.0
 # ---- 11 最大餘震：封閉式對模擬
 b = 1.084; B = b * np.log(10); K1 = e(-(1.2 * B) - np.euler_gamma); sim = {}
 for dmm in (2., 3., 4.):
-    n = rng.poisson(K1 * e(B * dmm), 200000); mx = np.where(n > 0, -np.log(-np.expm1(np.log(rng.random(200000)) / np.maximum(n, 1))) / B, np.nan); v = dmm - mx; sim[str(dmm)] = dict(mean=float(np.nanmean(v)), sd=float(np.nanstd(v)), neg=float(np.nanmean(v < 0) * np.mean(n > 0)), none=float((n == 0).mean()), cond=float(np.nanmean(v[v >= 0])))
+    n = rng.poisson(K1 * e(B * dmm), 200000); mx = np.where(n > 0, -np.log(-np.expm1(np.log(rng.random(200000)) / np.maximum(n, 1))) / B, np.nan); v = dmm - mx; sim[str(dmm)] = dict(mean=float(np.nanmean(v)), sd=float(np.nanstd(v)), neg=float(np.mean(v < 0)), none=float((n == 0).mean()), cond=float(np.nanmean(v[v >= 0])))
 out['bath'] = dict(b=b, beta=B, K=K1, sim=sim, sd=np.pi / np.sqrt(6) / B, p_larger=1 - e(-K1)); print('bath', out['bath'])
 P = ROOT / 'book/_data/p05.json'; P.write_text(json.dumps(out, default=float)); print(P, P.stat().st_size, round(time.time() - began), 's')

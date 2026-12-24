@@ -6,7 +6,7 @@ from pathlib import Path
 import json, sys
 import numpy as np
 from scipy.optimize import minimize_scalar
-from scipy.stats import chi2, norm
+from scipy.stats import betabinom, chi2, norm
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from gdms_toolkit import italy as it, italy_models as im
 DM, L = .1, np.log(10); cat = it.experiment_catalog(); R = cat[cat.in_R]; learn = R[R.period == 'learning']; out = {}
@@ -24,9 +24,13 @@ for name, (a, z, mc) in ERAS.items():
     out['eras'][name] = dict(years=z-a+1, lit_mc=mc, hist=k.tolist(), mcs=mcs, b=[q[0] for q in f], se=[q[1] for q in f], n=[q[2] for q in f])
 E = out['eras']; at = lambda era, c: tuple(E[era][q][E[era]['mcs'].index(c)] for q in ('b', 'se', 'n'))
 out['b_at'] = {f'{e}|{c}': at(e, c) for e in E for c in (1.8, 2.5, 3.0, 4.0) if c in E[e]['mcs']}
+def stat(era, c): v = np.array(E[era]['hist'])[round(c*10):]; return int(v.sum()), int((np.arange(len(v))*v).sum())
 def lr(a, b):
-    (b1, _, n1), (b2, _, n2) = a, b; b0 = (n1+n2)/(n1/b1+n2/b2); v = 2*(n1*np.log(b1/b0)+n2*np.log(b2/b0)); return dict(lr=v, p=float(chi2.sf(v, 1)))
-out['lr_60_90_at25'] = lr(at('1960–1980', 2.5), at('1990–2011', 2.5)); out['lr_60_90_at_mc'] = lr(at('1960–1980', 4.0), at('1990–2011', 2.5)); out['lr_60_90_at4'] = lr(at('1960–1980', 4.0), at('1990–2011', 4.0))
+    """離散（幾何）模型的概似比；p_exact 是給定總超額格數後的條件檢定，雙尾取較小尾的 2 倍。"""
+    (n1, s1), (n2, s2) = a, b; f = lambda n, s, r: n*np.log(1-r)+s*np.log(r); r0 = (s1+s2)/(n1+n2+s1+s2)
+    v = 2*(f(n1, s1, s1/(n1+s1))+f(n2, s2, s2/(n2+s2))-f(n1, s1, r0)-f(n2, s2, r0)); bb = betabinom(s1+s2, n1, n2)
+    return dict(lr=v, p=float(chi2.sf(v, 1)), p_exact=float(2*min(bb.cdf(s1), bb.sf(s1-1))))
+out['lr_60_90_at25'] = lr(stat('1960–1980', 2.5), stat('1990–2011', 2.5)); out['lr_60_90_at_mc'] = lr(stat('1960–1980', 4.0), stat('1990–2011', 2.5)); out['lr_60_90_at4'] = lr(stat('1960–1980', 4.0), stat('1990–2011', 4.0))
 
 # ---- 2 開場與 1.084 的來源 ----
 m = learn.mb.round(1).to_numpy(); b, se, n = b_fit(m, 2.5); n5 = len(it.target_events(cat, 'learning'))
@@ -54,10 +58,11 @@ out['cells'] = dict(mc=mcell, n=ncell)
 def seq(day, days, n_max=None):
     d = cat[(cat.time >= day)].head(200000); main = d[(d.time < np.datetime64(day)+np.timedelta64(1, 'D'))]; main = main.loc[main.mb.idxmax()]
     tau = (d.time-main.time).dt.total_seconds()/86400; ok = (np.hypot(d.x_km-main.x_km, d.y_km-main.y_km) <= 50) & (tau > 0) & (tau <= days) & (d.mb > 0)
-    return dict(main=float(main.mb), time=str(main.time)[:16], t=[float(f'{v:.3g}') for v in tau[ok]], m=d.mb[ok].round(1).tolist())
+    return dict(main=float(main.mb), time=str(main.time)[:16], t=tau[ok].tolist(), m=d.mb[ok].round(1).tolist())
 out['laquila'] = seq('2009-04-06', 30); out['norcia'] = seq('2016-10-30', 30)
 for s in ('laquila', 'norcia'):
     t, mm = np.array(out[s]['t']), np.array(out[s]['m']); out[s]['frac_small'] = {lab: [int(((t > a) & (t <= z) & (mm < 2.45) & (mm >= 1.45)).sum()), int(((t > a) & (t <= z) & (mm >= 2.45)).sum())] for lab, a, z in (('0–1 h', 0, 1/24), ('1–6 h', 1/24, .25), ('6–24 h', .25, 1), ('1–7 d', 1, 7), ('7–30 d', 7, 30))}
+    out[s]['t'] = [float(f'{v:.3g}') for v in t]   # 分組完成後才縮減精度，只供繪圖
 
 # ---- 5b Norcia 前 1000 顆：b 對差值門檻，與合成餘震（p03_stai 的設定）對照 ----
 H = it.load_horus(); H = H[(H.time >= '2016-10-30') & (H.time < '2016-11-02')]; mn = H.loc[H.mw.idxmax()]

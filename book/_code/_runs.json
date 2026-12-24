@@ -92,8 +92,8 @@
   "seconds": 18.8
  },
  "p03_extrapolate": {
-  "sha": "3524616b76634734",
-  "seconds": 4.4
+  "sha": "69842fb843ba9e5d",
+  "seconds": 1.0
  },
  "p03_hand": {
   "sha": "16a88cc383f7c927",
@@ -220,8 +220,8 @@
   "seconds": 1.1
  },
  "p06_decluster": {
-  "sha": "9abd42d51199f9e5",
-  "seconds": 20.7
+  "sha": "b561d7de3fd19816",
+  "seconds": 4.7
  },
  "p06_em3": {
   "sha": "9d24275ece136daf",
@@ -236,8 +236,8 @@
   "seconds": 3.8
  },
  "p06_pkg_r": {
-  "sha": "e66448b4ad67b4ce",
-  "seconds": 43.2
+  "sha": "725567b7eb01efa4",
+  "seconds": 24.7
  },
  "p08_circular": {
   "sha": "dc01ccbe507e8f90",

@@ -6,6 +6,7 @@ from pathlib import Path
 import json, sys
 import numpy as np
 from scipy import optimize, stats
+from scipy.special import gammaln
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from gdms_toolkit import italy as it, italy_models as im
 cat = it.experiment_catalog(); big = cat[cat.in_R & (cat.mb >= 5.0) & (cat.mb < 7.5)]
@@ -18,6 +19,14 @@ out = dict(all=full.tolist(), learn=learn.tolist(), test=test.tolist(), N=N, n_o
 def var(a): return float(np.var(a, ddof=1))
 out['moments'] = dict(mean=learn.mean(), var=var(learn), fano=var(learn)/learn.mean(), all_mean=full.mean(), all_var=var(full),
     disp_stat=21*var(learn)/learn.mean(), disp_p=chi2.sf(21*var(learn)/learn.mean(), 21))
+# 過度離散的精確條件檢定：給定總數 N，各年是等機率多項分布；動態規劃累計「已用顆數、平方和」的機率
+state = {(0, 0): 1.0}
+for _ in range(T):
+    new = {}
+    for (u, s), w in state.items():
+        for k_ in range(N - u + 1): new[u + k_, s + k_*k_] = new.get((u + k_, s + k_*k_), 0.0) + w*np.exp(-gammaln(k_ + 1))
+    state = new
+out['moments']['disp_exact'] = float(np.exp(gammaln(N + 1) - N*np.log(T))*sum(w for (u, s), w in state.items() if u == N and s >= (learn**2).sum()))
 
 # ---- 1 區間：N 顆觀測下期望數的五種 95% 區間，以及各自的真實涵蓋率 ----
 def intervals(n):

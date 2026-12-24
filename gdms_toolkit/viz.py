@@ -38,6 +38,9 @@ PLOTLY_LAYOUT = dict(
 def apply_layout(fig, **kw):
     """套用全書一致的 Plotly 版面設定。"""
     fig.update_layout(**{**PLOTLY_LAYOUT, **kw})
+    top = [a for a in fig.layout.annotations if a.yref == "paper" and a.yanchor == "bottom" and (a.y or 0) > .99]
+    if top and fig.layout.title.text:  # 子圖標題會貼住總標題：上邊界加高，總標題靠頂
+        fig.update_layout(margin_t=max(fig.layout.margin.t or 0, 84), title=dict(y=.985, yanchor="top"))
     return fig
 
 
