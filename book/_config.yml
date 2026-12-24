@@ -22,6 +22,7 @@ sphinx:
   local_extensions:
     teaching_render: _ext
     museum_layout: _ext
+    redirects: _ext
   config:
     html_static_path: ["_static"]
     html_css_files: ["teaching.css", "museum.css", "exhibits.css"]

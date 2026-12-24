@@ -5,7 +5,7 @@
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import hashlib, json, os, resource, subprocess, sys, time
+import fcntl, hashlib, json, os, resource, subprocess, sys, time
 ROOT = Path(__file__).resolve().parents[1]; CODE = ROOT/'book/_code'; ENV = ROOT/'data/cache/research_env'
 STATE = CODE/'_runs.json'; args = [a for a in sys.argv[1:] if not a.startswith('--')]; force = '--force' in sys.argv
 state = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -26,4 +26,9 @@ with ThreadPoolExecutor(4) as pool:
     for name, row, status in pool.map(run, files):
         if row: state[name] = row
         bad += status not in ('ok', 'unchanged'); print(name, status, row or '')
-STATE.write_text(json.dumps(dict(sorted(state.items())), indent=1) + '\n'); raise SystemExit(bool(bad))
+new = {n: state[n] for n in state if any(n == p.stem for p in files)}
+with open(ENV/'runs.lock', 'w') as lock:                 # 多人平行撰寫時，只更新自己的列
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    merged = json.loads(STATE.read_text()) if STATE.exists() else {}; merged.update(new)
+    tmp = STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(dict(sorted(merged.items())), indent=1) + '\n'); tmp.replace(STATE)
+raise SystemExit(bool(bad))
