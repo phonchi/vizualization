@@ -254,11 +254,12 @@ def bin_targets(targets: pd.DataFrame, windows: pd.DataFrame | None = None,
 
 # ---------------------------------------------------------------- 輸出 ----
 def write_csep_10col(rate_by_cell_bin: np.ndarray, path: Path,
-                     spec: ExperimentSpec = SPEC, depth=(0.0, 40.0)) -> Path:
+                     spec: ExperimentSpec = SPEC, depth=(0.0, 40.0), header: bool = True) -> Path:
     """以 177 格的經緯度外接框輸出 CSEP 十欄格式（教學示範，非重新分格）。
 
     欄位：LON_0 LON_1 LAT_0 LAT_1 Z_0 Z_1 MAG_0 MAG_1 RATE FLAG。
     方格在投影座標下是正方形，在經緯度下略呈梯形；正式 0.1° 重新分格見附錄 E。
+    header=False 不寫欄名列；pyCSEP 的 load_gridded_forecast 只接受沒有欄名的檔案（副檔名 .dat）。
     """
     cells = testing_cells()
     edges = magnitude_edges(spec)
@@ -273,7 +274,7 @@ def write_csep_10col(rate_by_cell_bin: np.ndarray, path: Path,
                                       "MAG_0", "MAG_1", "RATE", "FLAG"])
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(path, sep="\t", index=False, float_format="%.6e")
+    out.to_csv(path, sep="\t", index=False, header=header, float_format="%.6e")
     return path
 
 
