@@ -1,0 +1,4 @@
+同一點的密度：自己寫 2.1510e-05，statsmodels 2.1510e-05
+留一法最佳 sigma = 7.8 km（1447 顆 M>=3.5）
+statsmodels 內建 cv_ml： [7.  8.8] km（x、y 各一）
+gaussian_kde 預設核的標準差： [49.9 85.8] km
