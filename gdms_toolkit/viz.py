@@ -97,14 +97,15 @@ def plot_forecast_map(rate_by_cell, cells=None, targets=None, polygon=None,
     z = np.asarray(rate_by_cell, float)
     features = []
     for _, c in cells.iterrows():
-        ring = [[float(lo), float(la)] for lo, la in zip(c.corner_lon, c.corner_lat)]
+        # d3-geo 以球面方向判斷內外：外環要順時針，否則會填滿方格以外的整個地球
+        ring = [[float(lo), float(la)] for lo, la in zip(c.corner_lon[::-1], c.corner_lat[::-1])]
         features.append(dict(type="Feature", id=int(c.cell),
                              geometry=dict(type="Polygon", coordinates=[ring])))
     geojson = dict(type="FeatureCollection", features=features)
     if log_scale:
         zz = np.log10(np.maximum(z, 1e-6))
-        cb = dict(title=colorbar_title, tickvals=[-4, -3, -2, -1, 0],
-                  ticktext=["10⁻⁴", "10⁻³", "10⁻²", "10⁻¹", "1"])
+        cb = dict(title=colorbar_title, tickvals=[float(np.log10(v)) for v in (1e-4, 3e-4, 1e-3, 3e-3, .01, .03, .1, .3, 1, 3)],
+                  ticktext=["0.0001", "0.0003", "0.001", "0.003", "0.01", "0.03", "0.1", "0.3", "1", "3"])
     else:
         zz = z
         cb = dict(title=colorbar_title)
@@ -130,7 +131,7 @@ def plot_forecast_map(rate_by_cell, cells=None, targets=None, polygon=None,
                     coastlinecolor="rgba(120,130,150,0.5)", showland=True,
                     landcolor="rgba(238,242,247,0.6)", projection_type="mercator")
     apply_layout(fig, title=title, height=height, hovermode="closest",
-                 margin=dict(l=10, r=10, t=50, b=10),
+                 margin=dict(l=10, r=100, t=50, b=10),
                  legend=dict(orientation="h", y=-0.02))
     return fig
 

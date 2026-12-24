@@ -1,0 +1,4 @@
+dmc=0.1: b-positive 1.063±0.040 (N=461)   b-more-positive 1.207±0.054 (N=991)
+dmc=0.3: b-positive 1.261±0.064 (N=320)   b-more-positive 1.374±0.080 (N=980)
+dmc=0.5: b-positive 1.364±0.092 (N=190)   b-more-positive 1.417±0.108 (N=972)
+先取 M≥2.5 再取正差：1.158±0.056 (N=286)
