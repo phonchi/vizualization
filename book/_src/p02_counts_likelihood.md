@@ -5,7 +5,7 @@
 
 這個問題聽起來只需要一次除法和一張機率表。真的動手算，答案卻會隨假設移動。把學習期的平均率當成已知，十年內碰到 25 顆以上的機率約為千分之一；承認平均率本身也是由 27 顆估出來的，機率變成千分之七；再承認地震會成群發生，機率升到百分之五左右，甚至更高。這些答案都沒有算錯，它們回答的是不同假設下的問題。這一頁的工作，就是把每一層假設寫清楚、把每一個數字算出來。
 
-算完之後會留下一套通用工具。後面的 b 值、Omori 律、ETAS、EEPAS，參數從 1 個到 9 個，估計與檢驗的步驟都和這裡相同：寫出概似、找最高點、從曲率或剖面讀出不確定性、用模擬檢查。讀完這一頁，應該能替任何一個或兩個參數的模型自己走完這些步驟。
+算完之後會留下一套通用工具。後面的 b 值（大小地震的比例）、Omori 律（餘震隨時間減少的規律）、ETAS、EEPAS，參數從 1 個到 9 個，估計與檢驗的步驟都和這裡相同：寫出概似、找最高點、從曲率或剖面讀出不確定性、用模擬檢查。讀完這一頁，應該能替任何一個或兩個參數的模型自己走完這些步驟。
 
 2.1 到 2.4 節建立 Poisson 模型。2.5 到 2.9 節以單一參數說明概似、標準誤與區間。2.10 到 2.13 節進到兩個參數、最佳化與過度離散。2.14 到 2.17 節處理模型選擇、重抽與 p 值，並回到開場問題。最後兩節談對數分數，以及一次從頭到尾的練習。
 
@@ -34,7 +34,7 @@ y = np.array(D['learn'])
 ```{pycell}
 yr = np.arange(1960, 2022); a = np.array(D['all'])
 fig = go.Figure()
-for lo, hi, name, color in ((1960, 1989, '前置期', '#a9b7bd'), (1990, 2011, '學習期', ACCENT), (2012, 2021, '測試期', PALETTE[1])):
+for lo, hi, name, color in ((1960, 1989, '暖機期', '#a9b7bd'), (1990, 2011, '學習期', ACCENT), (2012, 2021, '測試期', PALETTE[1])):
     k = (yr >= lo) & (yr <= hi)
     fig.add_bar(x=yr[k], y=a[k], name=f'{name}：{a[k].sum()} 顆／{k.sum()} 年', marker_color=color)
     fig.add_scatter(x=[lo-.5, hi+.5], y=[a[k].mean()]*2, mode='lines', line=dict(color=color, dash='dash'), showlegend=False, hoverinfo='skip')
@@ -132,7 +132,7 @@ P(N=k)=\sum_{j=0}^{k}e^{-\Lambda_1}\frac{\Lambda_1^{j}}{j!}\,e^{-\Lambda_2}\frac
 =e^{-(\Lambda_1+\Lambda_2)}\frac{(\Lambda_1+\Lambda_2)^k}{k!}.
 $$
 
-最後一步是二項式定理。格箱預報能夠任意合併，靠的就是這件事。SUP（全區均勻的基準模型，{doc}`第 4 頁 <p04_spatial_baselines>`）對每一格每一窗給 0.0017 顆，40 窗乘 177 格加起來是 12.25 顆。在 Poisson 與獨立的假設下，十年總數的整個分布就跟著確定。
+最後一步是二項式定理。一格一箱的預報能夠任意合併，靠的就是這件事。SUP（全區均勻的基準模型，{doc}`第 4 頁 <p04_spatial_baselines>`）對每一格每一窗給 0.0017 顆，40 窗乘 177 格加起來是 12.25 顆。在 Poisson 與獨立的假設下，十年總數的整個分布就跟著確定。
 
 「至少一顆」的機率沒有這種可加性。兩格各有 0.3 的機率，合起來不是 0.6，因為兩格同時發生的情況被算了兩次。正確做法是先把期望數相加，再換成機率。
 %! eq(D['layers']['sup']/40/177,.0017,4) and eq(D['layers']['sup'],12.25,2)
@@ -152,7 +152,7 @@ $$
 %! (lambda q: eq(q,.0806,4) and eq(1-sum(np.exp(-270/22*q)*(270/22*q)**k/[1,1,2,6][k] for k in range(4)),.018,3))((10**-1.084-10**(-2.5*1.084))/(1-10**(-2.5*1.084)))
 %! eq(10**-1.084,.0824,4) and eq(270/22*10**-1.084,1.01,2) and eq(1-np.exp(-270/22*10**-1.084),.64,2) and D['misc']['n6']==4 and eq(D['misc']['p6'],.020,3)
 
-「標籤獨立」在這裡的意思是每顆地震的規模都從同一條 GR 律獨立抽出。若大震之後的餘震規模受主震限制，這個假設就要檢查。模擬 Hawkes 或 ETAS 目錄時用的 thinning 演算法是同一個想法的延伸，保留機率會隨歷史改變，見{doc}`第 5 頁 <p05_clustering_intensity>`。
+「標籤獨立」在這裡的意思是每顆地震的規模都從同一條 GR 律獨立抽出。若大震之後的餘震規模受主震限制，這個假設就要檢查。模擬 Hawkes 過程（每次事件都把之後的率推高，第 5 頁）或 ETAS 目錄時用的 thinning 演算法是同一個想法的延伸，保留機率會隨歷史改變，見{doc}`第 5 頁 <p05_clustering_intensity>`。
 
 ## 2.4 期望數、至少一次，以及等多久
 
@@ -164,7 +164,7 @@ $$
 \Lambda_{jk}=\int_{t_1}^{t_2}\!\!\iint_{A_j}\!\int_{B_k}\lambda(t,x,y,m)\;dm\,dA\,dt .
 $$
 
-$\lambda$ 的單位是顆／天／平方公里／規模單位，積分之後才是顆數。率密度可以大於 1，也可以小到 $10^{-9}$，單看它的大小沒有意義，一定要乘上體積。非齊次仍然是獨立的計數；如果新發生的地震會回頭改變之後的率，獨立性就消失了，那是第 5 頁的條件強度。
+$\lambda$ 的單位是顆／天／平方公里／規模單位，積分之後才是顆數。率密度可以大於 1，也可以小到 $10^{-9}$，單看它的大小沒有意義，一定要乘上體積。非齊次仍然是獨立的計數；如果新發生的地震會回頭改變之後的率，獨立性就消失了，這種跟著過去事件改變的率叫條件強度，第 5 頁處理。
 
 ```{pycell}
 show_diagram("d04_density_to_counts", caption="把率密度逐格累積成期望數，再由 Poisson 假設換成 0、1、2、3 顆的機率。")
@@ -215,7 +215,7 @@ g = np.sort(D['gaps']['gap']); s = 1 - np.arange(1, len(g)+1)/(len(g)+1); x = np
 fig = go.Figure()
 fig.add_scatter(x=g, y=s, mode='markers', name='26 個實際間隔', marker=dict(color=QUAKE_COLOR, size=8))
 fig.add_scatter(x=x, y=np.exp(-x*27/8035), mode='lines', name='指數分布（Poisson 過程）', line=dict(color=ACCENT, width=3))
-fig.add_scatter(x=x, y=np.exp(-(x/D['gaps']['scale'])**D['gaps']['k']), mode='lines', name='Weibull（2.19 節）', line=dict(color=PALETTE[1], dash='dash', width=3))
+fig.add_scatter(x=x, y=np.exp(-(x/D['gaps']['scale'])**D['gaps']['k']), mode='lines', name='Weibull（多一個形狀參數，2.19 節）', line=dict(color=PALETTE[1], dash='dash', width=3))
 fig.update_xaxes(type='log', title_text='間隔 w（天）', tickvals=[.1, 1, 10, 100, 1000], ticktext=['0.1', '1', '10', '100', '1,000']); fig.update_yaxes(title_text='間隔比 w 更長的比例')
 apply_layout(fig, title='學習期目標地震的間隔：短的太短，長的太長', height=410, legend=dict(orientation='h', y=-.24)); fig
 ```
@@ -271,13 +271,13 @@ $$
 
 二階導數 $\ell''=-N/\lambda^2<0$，確認是最高點。平均率恰好是 MLE，這是 Poisson 的特性，別的模型通常要用數值方法找。
 
-概似只提供相對的支持程度，它在參數軸上的面積不等於 1，也不能直接讀成「參數等於某值的機率」。想談參數的機率要加上先驗分布，2.17 節有一個例子。
+概似只提供相對的支持程度，它在參數軸上的面積不等於 1，也不能直接讀成「參數等於某值的機率」。想談參數的機率，要先指定看資料之前的機率分布（先驗分布），2.17 節有一個例子。
 
 ```{pycell}
 N = 27; L = np.linspace(12, 48, 400); ll = N*np.log(L/N)-(L-N); quad_ = -(L-N)**2/(2*N); iv = D['intervals']
 fig = go.Figure()
 fig.add_scatter(x=L, y=ll, mode='lines', name='對數概似', line=dict(color=ACCENT, width=3))
-fig.add_scatter(x=L, y=quad_, mode='lines', name='二次近似（Wald 的依據）', line=dict(color=PALETTE[1], dash='dash', width=2))
+fig.add_scatter(x=L, y=quad_, mode='lines', name='二次近似（對稱的拋物線）', line=dict(color=PALETTE[1], dash='dash', width=2))
 fig.add_hline(y=-1.92, line_color=QUAKE_COLOR, line_dash='dot', annotation_text='下降 1.92', annotation_position='bottom right')
 fig.add_scatter(x=iv['profile'], y=[-1.9207]*2, mode='markers', marker=dict(color=ACCENT, size=10), name='概似比區間端點')
 fig.add_scatter(x=iv['wald'], y=[-1.9207]*2, mode='markers', marker=dict(color=PALETTE[1], size=10, symbol='diamond'), name='Wald 區間端點')
@@ -717,9 +717,9 @@ apply_layout(fig, title=f"虛無值在邊界時的概似比（{b['n']:,} 次模�
 
 | 限制 | 轉換 | 地震學的例子 |
 |---|---|---|
-| $\theta>0$ | $\ln\theta$ | 率 $\mu$、Omori $c$、$\sigma_M$ |
+| $\theta>0$ | $\ln\theta$ | 率 $\mu$、Omori 律的時間常數 $c$（第 5 頁）、EEPAS 的寬度 $\sigma_M$（第 8 頁） |
 | $0<\theta<1$ | $\ln\dfrac{\theta}{1-\theta}$ | 混合權重 $\mu_E$ |
-| $\theta>1$ | $\ln(\theta-1)$ | 正規化 Omori 的 $p$ |
+| $\theta>1$ | $\ln(\theta-1)$ | Omori 律的衰減指數 $p$（第 5 頁） |
 | 截距加斜率 | 中心化 | $a_T+b_T(m-\bar m)$ |
 
 轉換也讓曲面更接近二次函數，Wald 區間在對數尺度上比較可信。還有一個好處是單位：$c$ 可能是 0.004 天，$K$ 可能是 0.03，取對數後大小相近，有限差分的步長才不會對某個參數太粗、對另一個太細。
@@ -931,7 +931,7 @@ p 值小，表示資料與整套假設（期望數、分布、獨立性）不合
 
 **第一層：率已知，計數 Poisson。** $P(N\ge25\mid12.27)=0.0009$。
 
-**第二層：率未知。** 要預測，就得把率的不確定性平均進去。給 $\lambda$ 一個先驗 $\operatorname{Gamma}(a_0,r_0)$，乘上概似 $\lambda^Ne^{-\lambda T}$，後驗仍是 Gamma，參數為 $(a_0+N,\ r_0+T)$，這叫**共軛**（conjugate）。取 Jeffreys 先驗（$a_0=\tfrac12,r_0=0$），後驗是 $\operatorname{Gamma}(27.5,22)$，95% 可信區間換成 22 年期望數是 18.2–38.7，和 2.8 節的區間相近。把 Poisson 對這個 Gamma 平均，2.12 節的積分原封不動再用一次，得到 $\tau=27.5$、平均 $10\times27.5/22=12.5$ 的負二項分布，25 顆以上的機率是 0.0071。**負二項在這裡出現，來源是我們對率的無知；在 2.12 節出現，來源是率真的在變。** 公式一樣，意義不同。
+**第二層：率未知。** 要預測，就得把率的不確定性平均進去。給 $\lambda$ 一個先驗（看資料之前對 $\lambda$ 的機率分布） $\operatorname{Gamma}(a_0,r_0)$，乘上概似 $\lambda^Ne^{-\lambda T}$，後驗仍是 Gamma，參數為 $(a_0+N,\ r_0+T)$，這叫**共軛**（conjugate）。取 Jeffreys 先驗（$a_0=\tfrac12,r_0=0$），後驗是 $\operatorname{Gamma}(27.5,22)$，95% 可信區間換成 22 年期望數是 18.2–38.7，和 2.8 節的區間相近。把 Poisson 對這個 Gamma 平均，2.12 節的積分原封不動再用一次，得到 $\tau=27.5$、平均 $10\times27.5/22=12.5$ 的負二項分布，25 顆以上的機率是 0.0071。**負二項在這裡出現，來源是我們對率的無知；在 2.12 節出現，來源是率真的在變。** 公式一樣，意義不同。
 %! eq(D['misc']['bayes_ci'][0],18.2,1) and eq(D['misc']['bayes_ci'][1],38.7,1) and eq(D['layers']['bayes'],.0071,4)
 
 另一個常見的做法是**檢定**兩期的率是否相同，它回答的是不同的問題。由 2.4 節的條件性質，若兩期的率相同，52 顆中落在測試期的顆數服從二項分布，成功機率 $10/32=0.3125$，期望 16.25 顆。25 顆以上的機率是 0.0082。未知的率已經消掉，不需要代入 1.227。這個機率以「總共 52 顆」為條件，已經用到測試期的結果，所以它是 p 值，不能當成事前的預測機率；數值和 0.0071 相近，是因為兩者都把率的不確定性算了進去。statsmodels 的 `test_poisson_2indep` 用 `exact-cond` 給出雙尾 0.011，它把所有「機率不高於觀測值」的結果加總，和本頁「較小尾乘 2」（0.016）的定義不同。兩期率的比值是 2.04，score 法的 95% 區間是 1.19–3.49。
@@ -1100,7 +1100,7 @@ display(HTML(italy.spec_card([
 | 動差法 | $\tilde\tau=\bar y^2/(s^2-\bar y)$ | 0.465 |
 | AIC／AICc | $2k-2\ell$；再加 $\frac{2k(k+1)}{n-k-1}$ | 負二項 70.20／70.83 |
 | 模擬 p 值 | $(C+1)/(B+1)$ | 標準誤 $\sqrt{p(1-p)/B}$ |
-| 資訊增益 | $\frac1N\sum\ln\frac{\Lambda_B(i)}{\Lambda_A(i)}-\frac{\Lambda_B-\Lambda_A}{N}$ | 第 10 頁 |
+| 資訊增益 | $\frac1N\sum\ln\frac{\Lambda_A(i)}{\Lambda_B(i)}-\frac{\Lambda_A-\Lambda_B}{N}$ | 第 10 頁 |
 %! 'AICc= 70.83' in out('p02_aic')
 
 下一頁{doc}`3. 目錄統計 <p03_catalog_statistics>`把同一套概似用在規模上：b 值的估計式、它的標準誤，以及目錄漏記怎麼讓最高點跑到錯的地方。

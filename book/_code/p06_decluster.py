@@ -20,7 +20,7 @@ exposure = (np.exp(alpha * m) * (G(T1 - t) - G(np.maximum(T0 - t, 0)))).sum()
 trigger = unit.sum(1)
 
 def decluster(h=None, itself=True, past=False, steps=300):
-    """h=None：均勻背景。h=每顆的頻寬：以背景機率加權的高斯核平滑。"""
+    """h=None：均勻背景。h=每顆的帶寬：以背景機率加權的高斯核平滑。"""
     if h is not None:
         kernel = np.exp(-r2 / (2 * h**2)) / (2 * np.pi * h**2)
         if not itself: np.fill_diagonal(kernel, 0)
@@ -36,7 +36,7 @@ def decluster(h=None, itself=True, past=False, steps=300):
 h = np.maximum(cKDTree(xy).query(xy, 6)[0][:, 5], 5.56)            # 第 5 近鄰，至少 5.56 km
 print(f"目標 {target.sum()} 顆，歷史共 {len(t)} 顆")
 for name, args in [("均勻", {}), ("固定 100 km", dict(h=100.)), ("固定 20 km", dict(h=20.)),
-                   ("變頻寬", dict(h=h)), ("變頻寬，不含自己", dict(h=h, itself=False)),
+                   ("變帶寬", dict(h=h)), ("變帶寬，不含自己", dict(h=h, itself=False)),
                    ("固定 20 km，只看過去", dict(h=20., past=True))]:
     share, K = decluster(**args)
     print(f"{name}：背景比例 {share:.3f}，K = {K:.3f}")

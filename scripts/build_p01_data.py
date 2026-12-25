@@ -166,4 +166,10 @@ if 'target27' not in out:
         fits=dict(old=[hit(old, 2009, 2010), hit(old, 2011, 2021)], new=[hit(new, 2009, 2010), hit(new, 2011, 2021)]),
         gain25={k: ig(om, k) for k in ('PPE', 'ETAS', 'EEPAS')}, gain27={k: ig(o2, k) for k in ('PPE', 'ETAS', 'EEPAS')})
     print(out['target27'])
+# ---- 12 收集區的深度分布 ----
+if 'depth' not in out:
+    s = h[h.is_earthquake & h.in_cpti15 & (h.time < '2022')]; d = s[s.depth > 40]; b = s[s.mb >= 5]
+    out['depth'] = dict(hist=np.histogram(s.depth.clip(lower=0), bins=np.arange(0, 101))[0].tolist(), n=len(s), deep=len(d), deep_abroad=float((~d.in_italy).mean()), over100=int((s.depth > 100).sum()),
+        m5=[len(b), int((b.depth > 40).sum())], negative=[[str(r.time)[:16], r.depth, r.mw] for r in s[s.depth < 0].itertuples()], first=[str(h.time.iloc[0])[:10], float(h.depth.iloc[0]), float(h.mw.iloc[0])])
+    print(out['depth'])
 TARGET.write_text(json.dumps(out, ensure_ascii=False, indent=0, default=float) + '\n')
