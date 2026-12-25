@@ -1,17 +1,26 @@
 format: jb-book
 root: 00_intro
 parts:
-  - caption: 第一部：一份地震預報實驗，從資料到檢驗
+  - caption: 起步：第一次來從這裡
     chapters:
+      - file: p00_first_steps
       - file: p01_forecast_experiment
+  - caption: 基礎工具：計數、目錄與規律
+    chapters:
       - file: p02_counts_likelihood
       - file: p03_catalog_statistics
       - file: p04_spatial_baselines
       - file: p05_clustering_intensity
+  - caption: 主軸一：ETAS 與短期預報
+    chapters:
       - file: p06_etas
       - file: p07_short_term
+  - caption: 主軸二：EEPAS 與中期預報
+    chapters:
       - file: p08_psi_eepas
       - file: p09_model_comparison
+  - caption: 主軸三：檢驗、比較與組合
+    chapters:
       - file: p10_testing
       - file: p11_ensembles_research
   - caption: 第二部：台灣地球物理觀測
