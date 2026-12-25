@@ -148,4 +148,22 @@ if 'review' not in out:
         logratio={k: float((om*np.log(G[k]/G['SUP'])).sum()/N) for k in ('PPE', 'ETAS', 'EEPAS')}, neg_depth=[[str(r.time)[:19], r.depth, r.mb, int(r.cell)] for r in cat[cat.depth < 0].itertuples()],
         y2016=int(((cat.year == 2016) & (cat.mb >= 2.5)).sum()), y2010=int(((cat.year == 2010) & (cat.mb >= 2.5)).sum()), flag_before2022=int(((~h.is_earthquake) & (h.time < '2022')).sum()), flag_mb=[int(((~h.is_earthquake) & (h.mb >= 2.5)).sum()), float(h.mw[~h.is_earthquake].max())])
     print(out['review'])
+# ---- 11 測試期 25 顆對論文 27 顆：換回較早的 ML→Mw 換算式（2010 年底前仍在用的那一條）----
+if 'target27' not in out:
+    o = pd.read_csv(it.ITALY_DIR/'HORUS_Ita_DataOrigin_o.txt', sep='\t', header=0, usecols=[0, 1, 2, 3, 4, 5, 18, 19, 22, 27, 28, 29], names=['y', 'mo', 'd', 'h', 'mi', 's', 'src', 'ml', 'mt', 'how', 'mw', 'sig'], low_memory=False)
+    o = o[(o.y >= 2009) & (o.y <= 2021) & (o.how.astype(str).str.strip() == 'Ml') & o.src.astype(str).str.contains('ISID')]
+    o[['ml', 'mw', 'sig']] = o[['ml', 'mw', 'sig']].apply(pd.to_numeric, errors='coerce'); o = o.dropna(subset=['ml', 'mw'])
+    o['time'] = pd.to_datetime(dict(year=o.y.astype(int), month=o.mo.astype(int), day=o.d.astype(int))) + pd.to_timedelta(o.h*3600 + o.mi*60 + o.s.clip(0, 59.999), unit='s')
+    old, new = lambda m: 1.066*m - .164, lambda m: 1.035*m - .030
+    hit = lambda f, a, b: int((abs(o.mw - f(o.ml)) < 6e-4)[(o.y >= a) & (o.y <= b)].sum())
+    m = cat.assign(key=cat.time.dt.round('10ms')).merge(o.assign(key=o.time.dt.round('10ms')).drop_duplicates('key')[['key', 'ml', 'mw', 'sig']].rename(columns=dict(mw='mw_o', sig='sig_o')), on='key', how='left'); assert len(m) == len(cat)
+    sel = m.ml.notna() & (m.year >= 2011); m2 = m.assign(mw=np.where(sel, old(m.ml), m.mw)); m2['mb'] = np.where(sel, np.floor(m2.mw*10 + .5 + 1e-9)/10, m.mb)
+    T2 = it.target_events(m2); extra = T2[~T2.time.isin(tg.time)]; o2 = om.copy()
+    for r in extra.itertuples(): o2[np.searchsorted(win.t1, r.t_days, side='right') - 1, r.cell, int(round(r.mb*10)) - 50] += 1
+    ig = lambda w, k: float((w*np.log(im.get_forecast(k)/im.get_forecast('SUP'))).sum() - im.get_forecast(k).sum() + im.get_forecast('SUP').sum())/float(w.sum())
+    out['target27'] = dict(n=[len(it.target_events(m2, 'learning')), len(T2)], lost=int((~tg.time.isin(T2.time)).sum()), extra=[[str(r.time)[:19], int(r.cell)] for r in extra.itertuples()],
+        ml_only=[[str(r.time)[:19], float(r.ml), float(r.mw_o), float(old(r.ml)), float(r.sig_o)] for r in m[sel & m.in_R & (m.ml >= 4.75)].itertuples()],
+        fits=dict(old=[hit(old, 2009, 2010), hit(old, 2011, 2021)], new=[hit(new, 2009, 2010), hit(new, 2011, 2021)]),
+        gain25={k: ig(om, k) for k in ('PPE', 'ETAS', 'EEPAS')}, gain27={k: ig(o2, k) for k in ('PPE', 'ETAS', 'EEPAS')})
+    print(out['target27'])
 TARGET.write_text(json.dumps(out, ensure_ascii=False, indent=0, default=float) + '\n')
