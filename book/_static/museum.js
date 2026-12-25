@@ -7,6 +7,16 @@
     if(slot&&theme){slot.appendChild(theme);theme.setAttribute('aria-label','切換深淺主題');theme.title='切換深淺主題';}
     const sidebar=document.querySelector('.bd-sidebar-primary');
     const current=sidebar?.querySelector('a.current')||[...sidebar?.querySelectorAll('.bd-sidenav a')||[]].find(a=>new URL(a.href,location.href).pathname===location.pathname);
+    // 詞彙：點一下出現一句話解釋，Esc 或點別處關閉
+    let pop=null,owner=null;const closePop=()=>{pop?.remove();pop=null;owner?.setAttribute('aria-expanded','false');owner=null;};
+    shell.querySelectorAll('.museum-term').forEach(b=>{b.setAttribute('aria-expanded','false');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const same=owner===b;closePop();if(same)return;owner=b;b.setAttribute('aria-expanded','true');pop=document.createElement('div');pop.className='museum-term-pop';pop.setAttribute('role','note');const strong=document.createElement('b');strong.textContent=b.dataset.term+'：';const a=document.createElement('a');a.href=b.dataset.href;a.textContent='詳細說明：'+b.dataset.where;pop.append(strong,b.dataset.meaning,a);b.after(pop);const r=b.getBoundingClientRect(),host=(pop.offsetParent||document.body).getBoundingClientRect();pop.style.top=(r.bottom-host.top+8)+'px';pop.style.left=Math.max(16-host.left,Math.min(r.left-host.left,innerWidth-host.left-pop.offsetWidth-16))+'px';});});
+    document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))closePop();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop){const b=owner;closePop();b?.focus();}});
+    // 連結指向收合區塊裡的小節時自動展開；展開後重算圖的寬度
+    const reveal=()=>{const id=decodeURIComponent(location.hash.slice(1));const target=id&&document.getElementById(id);if(!target)return;let d=target.closest('details'),opened=false;while(d){if(!d.open){d.open=true;opened=true;}d=d.parentElement?.closest('details');}if(opened)requestAnimationFrame(()=>target.scrollIntoView());};
+    addEventListener('hashchange',reveal);reveal();
+    shell.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.querySelectorAll('.js-plotly-plot').forEach(p=>window.Plotly?.Plots?.resize(p));}));
+    // 把目錄裡的小節清單放進側欄，讓 Omori、Båth 等小節不必進頁就看得到
+    sidebar?.querySelectorAll('.bd-sidenav a').forEach(a=>{const name=new URL(a.href,location.href).pathname.split('/').pop().replace('.html','')||'';const source=shell.querySelector(`.museum-outline[data-for="${name}"]`);const self=a===current?shell.querySelector(`.museum-outline[data-for="${shell.dataset.page}"]`):null;const item=source||self;if(item&&!a.parentElement.querySelector('.museum-outline'))a.after(item.cloneNode(true));});
     if(current){
       current.setAttribute('aria-current','page');current.classList.add('current');
       const revealCurrent=()=>{if(matchMedia('(min-width:960px)').matches){const a=current.getBoundingClientRect(),b=sidebar.getBoundingClientRect();sidebar.scrollTop+=a.top-b.top-sidebar.clientHeight/3;}};

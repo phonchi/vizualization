@@ -32,7 +32,8 @@ def tabs(match):
     for item in match.group(1).split(';'):
         title, stem = item.strip().split('=')
         items.append(f":::{{tab-item}} {title}\n```{{literalinclude}} _code/{stem}.py\n:language: python\n```\n輸出：\n```{{literalinclude}} _code/{stem}.out\n:language: text\n```\n:::")
-    return '::::{tab-set}\n' + '\n'.join(items) + '\n::::'
+    names = '、'.join(i.strip().split('=')[0] for i in match.group(1).split(';'))
+    return f':::::{{dropdown}} 程式與輸出：{names}\n:class-container: code-fold\n\n::::{{tab-set}}\n' + '\n'.join(items) + '\n::::\n:::::'
 BOOK = Path(__file__).resolve().parents[1]/'book'
 def eq(a, b, digits): return abs(a-b) <= 0.5000001*10**-digits
 def build(stem):

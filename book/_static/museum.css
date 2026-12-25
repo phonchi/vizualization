@@ -10,7 +10,7 @@ html:has(.museum-shell) .bd-page-width{max-width:1600px}
 html:has(.museum-shell) .bd-article-container{max-width:none;width:100%;flex:1 1 0;min-width:0}
 html:has(.museum-shell) .bd-content{gap:26px;padding:0 34px}
 html:has(.museum-shell) .bd-article{padding:0 10px 80px;max-width:none}
-html:has(.museum-shell) .bd-sidebar-secondary{width:184px;flex:0 0 184px;padding-top:40px;opacity:.85;font-size:13px;top:82px;max-height:calc(100vh - 96px)}
+html:has(.museum-shell) .bd-sidebar-secondary{display:none!important}
 html:has(.museum-home) .bd-sidebar-secondary{display:none!important}
 .museum-shell{font-family:var(--tc-font-body);color:var(--tc-ink);font-size:18px;line-height:1.95;min-width:0}
 .museum-shell *, .museum-topbar *{box-sizing:border-box}
@@ -38,12 +38,12 @@ html:has(.museum-home) .bd-sidebar-secondary{display:none!important}
 .museum-chapter-header{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:30px;row-gap:26px;padding:48px 0 38px;border-bottom:1px solid var(--tc-rule);margin-bottom:44px}
 .museum-chapter-label{display:flex;flex-direction:column;align-items:flex-start;gap:10px;line-height:1.5}.museum-chapter-label span{font-size:10px;letter-spacing:.08em;color:var(--tc-muted)}.museum-chapter-label b{font-family:var(--tc-font-mono);font-weight:400;line-height:1;font-size:66px;letter-spacing:-.08em;color:var(--tc-accent)}
 .museum-chapter-heading h1{font-family:var(--tc-font-display)!important;font-size:clamp(34px,3.9vw,55px)!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important;margin:0 0 24px!important;max-width:18em;color:var(--tc-ink)}.museum-chapter-heading h1:after{display:none!important}.museum-kicker{font-size:14px!important;letter-spacing:.03em;color:var(--tc-accent);margin:0 0 14px!important}
-.museum-chapter-lead p{font-size:18px!important;line-height:1.95;max-width:43em;color:var(--tc-muted);margin:0!important}
+.museum-chapter-lead p{font-size:18px!important;line-height:1.95;max-width:52em;color:var(--tc-muted);margin:0!important}
 .museum-waypoints{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:waypoint}.museum-waypoints a{display:flex;gap:10px;align-items:baseline;color:var(--tc-muted);font-size:12px;line-height:1.75;text-decoration:none;border-top:2px solid var(--tc-rule);padding-top:12px}.museum-waypoints span{font:500 12px var(--tc-font-mono);color:var(--tc-accent)}.museum-waypoints a:hover{border-color:var(--tc-accent);color:var(--tc-ink)}
 .museum-chapter-header[data-chapter-kind=evaluation]{background:var(--tc-paper-2);padding:40px 32px;margin-top:28px;border-left:5px solid var(--tc-accent)}
 .museum-chapter-header[data-chapter-kind=case]{border-top:4px solid #bf8254;margin-top:26px}.museum-chapter-header[data-chapter-kind=observation]{border-top:4px solid #4279ad;margin-top:26px}
 .museum-shell :is(p,li,dd){font-size:18px;line-height:1.95}.museum-shell strong{font-weight:750;color:var(--tc-ink)}
-.museum-shell section>p,.museum-shell section>ul,.museum-shell section>ol,.museum-shell section>dl{max-width:43em}
+.museum-shell .museum-fold>p,.museum-shell .museum-fold>ul,.museum-shell section>p,.museum-shell section>ul,.museum-shell section>ol,.museum-shell section>dl{max-width:50em}
 .museum-shell .museum-section>h2{font-family:var(--tc-font-display);font-size:clamp(25px,2.3vw,34px);font-weight:750;margin-top:2.4em;margin-bottom:1em;line-height:1.5;letter-spacing:-.02em}
 .museum-shell .museum-section>h3{font-size:23px;line-height:1.6;margin-top:1.7em}
 .museum-shell .section-theory>div.math{border-left:3px solid var(--tc-accent);padding:20px 26px;background:var(--tc-accent-tint);margin:28px 0;max-width:100%}
@@ -131,3 +131,25 @@ html:has(.museum-shell) .bd-main .bd-content .bd-article-container .bd-article{w
 .bd-article .admonition.keypoint > .admonition-title::before { background: transparent; }
 .bd-article :not(pre) > code, .bd-article :not(pre) > code .pre { overflow-wrap: anywhere; white-space: normal; }
 .museum-shell section > div.math { border-left: 3px solid var(--tc-accent); padding: 16px 22px; background: var(--tc-accent-tint); margin: 24px 0; max-width: 100%; overflow-x: auto; }
+
+/* 目錄與側欄中，每個長頁可展開的小節 */
+.museum-outline{margin:0 0 8px 10px;font-size:13px;line-height:1.6}
+.museum-outline summary{cursor:pointer;color:var(--tc-muted);padding:5px 0;min-height:24px}
+.museum-outline summary:hover,.museum-outline summary:focus-visible{color:var(--tc-accent)}
+html:has(.museum-shell) .museum-shell .museum-menu .museum-outline a,html:has(.museum-shell) .bd-sidebar-primary .bd-sidenav .museum-outline a{display:block;font-size:13px;font-weight:400;line-height:1.55;padding:5px 8px;border:0;border-left:1px solid var(--tc-rule);border-radius:0}
+
+/* 收合：細節、少用方法與程式碼；標題永遠可見 */
+.museum-shell .museum-fold{margin:12px 0 28px;border:1px solid var(--tc-rule);border-radius:3px;padding:0 18px}
+.museum-shell .museum-fold>summary,.museum-shell .code-fold>summary{cursor:pointer;font-size:15px;font-weight:650;color:var(--tc-accent);padding:11px 0;min-height:44px}
+.museum-shell .museum-fold[open]{padding-bottom:16px}
+.museum-shell .museum-fold>summary:focus-visible,.museum-shell .code-fold>summary:focus-visible{outline:3px solid var(--tc-accent);outline-offset:2px}
+.museum-shell .museum-chapter-header .museum-fold{grid-column:1/-1;margin:8px 0}
+.museum-shell .museum-words li{font-size:16px;line-height:1.8}.museum-shell .museum-words li a{margin-left:8px;font-size:14px}
+.museum-shell details.code-fold{margin:20px 0 28px;border:1px solid var(--tc-rule)!important;border-radius:3px;box-shadow:none!important}
+.museum-shell details.code-fold>summary{background:var(--tc-paper)!important;padding:11px 18px}
+.museum-shell details.code-fold .sd-tab-set{margin:0;border:0}
+.museum-shell .museum-term{font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px dotted var(--tc-accent);padding:0;margin:0;cursor:help}
+.museum-shell .museum-term:focus-visible{outline:3px solid var(--tc-accent);outline-offset:2px}
+.museum-term-pop{position:absolute;z-index:1050;max-width:min(340px,calc(100vw - 32px));padding:12px 16px;font-family:var(--tc-font-body);font-size:15px;line-height:1.7;color:var(--tc-ink);background:var(--tc-paper);border:1px solid var(--tc-accent);border-radius:4px;box-shadow:0 8px 28px #0003}
+.museum-term-pop a{display:block;font-size:14px;margin-top:4px}
+@media print{.museum-term-pop{display:none}}

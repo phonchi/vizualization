@@ -56,7 +56,7 @@
   --tc-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --tc-radius: 6px;
   --tc-shadow-1: 0 1px 2px rgba(36, 48, 64, .06);
-  --tc-measure: 38em;
+  --tc-measure: 47em;
   --tc-ease: 150ms ease-out;
 
   --dg-paper: var(--tc-paper);
@@ -130,7 +130,7 @@ html[data-theme=dark] {
 }
 
 /* ------------------------------------------------------- 閱讀欄 ----------
-   17px／1.9 給 CJK 長文；正文區塊限寬 38em，圖、表、程式輸出仍用整個內容欄。 */
+   17px／1.9 給 CJK 長文；正文區塊限寬 47em，圖、表、程式輸出仍用整個內容欄。 */
 .bd-article {
   font-size: 17px;
   line-height: 1.9;
