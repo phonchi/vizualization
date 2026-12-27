@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>0. 第一次來，先讀這頁：地震的五個規律 &#8212; 地震統計與預報：從模型到台灣觀測</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/teaching.css?v=85743731" />
+    <link rel="stylesheet" type="text/css" href="_static/museum.css?v=ee213bf9" />
+    <link rel="stylesheet" type="text/css" href="_static/exhibits.css?v=04c8eaba" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '展開補充';</script>
+    <script>let toggleHintHide = '收合補充';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'p00_first_steps';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/teaching_theme.js?v=4dad1cd9"></script>
+    <script src="_static/museum.js?v=b333dda4"></script>
+    <script src="_static/exhibits.js?v=0b8c64c2"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="1. 預報問題與實驗規格：0.0140 顆是什麼意思" href="p01_forecast_experiment.html" />
+    <link rel="prev" title="地震統計與預報：從一份義大利實驗到臺灣觀測" href="00_intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="00_intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">地震統計與預報：從模型到台灣觀測</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="00_intro.html">
+                    地震統計與預報：從一份義大利實驗到臺灣觀測
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">起步：第一次來從這裡</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">0. 第一次來，先讀這頁：地震的五個規律</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p01_forecast_experiment.html">1. 預報問題與實驗規格：0.0140 顆是什麼意思</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">基礎工具：計數、目錄與規律</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="p02_counts_likelihood.html">2. 計數、概似與模擬推論：27 顆地震能說多少話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p03_catalog_statistics.html">3. 大小地震的比例：Gutenberg–Richter 律、b 值與完整規模</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p04_spatial_baselines.html">4. 參考模型：只看過去的位置，能預報多準</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p05_clustering_intensity.html">5. 大地震之後：Omori 律、Båth 定律與條件強度</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">主軸一：ETAS 與短期預報</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="p06_etas.html">6. ETAS：每顆地震都會引發下一代</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p07_short_term.html">7. 短期預報：大地震之後的幾天怎麼算</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">主軸二：EEPAS 與中期預報</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="p08_psi_eepas.html">8. EEPAS：讓每顆小地震替未來的大地震出一份力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p09_model_comparison.html">9. 模型總比較：每個模型為什麼存在，各自擅長什麼</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">主軸三：檢驗、比較與組合</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="p10_testing.html">10. 檢驗：預報與觀測相符嗎，誰比較好</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p11_ensembles_research.html">11. 模型組合，以及接到研究的三條路</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">第二部：台灣地球物理觀測</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_overview.html">12. 臺灣地球物理觀測總覽</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_download.html">13. 資料產品與品質：取得資料之前先定義問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_groundwater.html">14. 地下水位：含水層如何回應外界擾動</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_geomagnetic.html">15. 地磁觀測：共同背景與局部變化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_seismic.html">16. 地動觀測：波形如何成為地震目錄</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_gnss.html">17. GNSS：從衛星訊號到地表位移</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_case_hualien2024.html">18. 花蓮案例：同一場地震，不同觀測回答什麼</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_explore_ideas.html">19. 從觀測現象到可檢驗的證據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23_taiwan_outlook.html">20. 臺灣展望：把觀測、預報與驗證接起來</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">第三部：技術附錄</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="appendix_a_point_process.html">附錄 A：記號、統計工具與點過程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_b_catalog.html">附錄 B：目錄、完整度與叢集律</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_f_hazard.html">附錄 C：複發時間與地震危害積分</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_g_observations.html">附錄 D：觀測資料、處理與幾何細節</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/p00_first_steps.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>0. 第一次來，先讀這頁：地震的五個規律</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1 一顆地震，記成一列資料</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gutenbergrichter">0.2 規律一：小地震很多，大地震很少（Gutenberg–Richter 律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#omori">0.3 規律二：大地震之後突然變多，再慢慢變少（Omori 律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bath">0.4 規律三：最大的餘震，平均比主震小 1 級多（Båth 定律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">0.5 規律四：地震喜歡擠在一起（叢集）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">0.6 規律五：有些大地震之前，小地震先變多</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">0.7 預報：把規律變成一個可以檢查的數字</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etas-eepas">0.8 兩個主角：ETAS 與 EEPAS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">0.9 第三個主題：怎麼檢驗</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">0.10 接下來怎麼讀</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">0.11 一句話複習</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">參考資料與延伸閱讀</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="museum-shell museum-protocol" data-page="p00_first_steps"><header class="museum-topbar"><a class="museum-brand" href="00_intro.html"><b>地震統計與預報</b><span>從義大利實驗到臺灣觀測</span></a><nav class="museum-primary" aria-label="主要入口"><a href="#">第一次來</a><a href="p01_forecast_experiment.html">義大利實驗</a><a href="01_overview.html">臺灣觀測</a><a href="appendix_a_point_process.html">技術附錄</a></nav><div class="museum-actions"><a class="museum-search" href="search.html" aria-label="搜尋全書"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></a><span data-museum-theme-slot></span><button type="button" data-museum-menu aria-label="開啟章節目錄">目錄 <span aria-hidden="true">☰</span></button></div><div class="museum-reading-progress" aria-hidden="true"></div></header><dialog class="museum-menu" aria-label="全書章節目錄"><div class="museum-menu-heading"><h2>選一條路，開始探索。</h2><button type="button" data-museum-close aria-label="關閉目錄">關閉 ×</button></div><div class="museum-menu-columns"><section><h3>起步：第一次來從這裡</h3><a aria-current=page href="#">0. 第一次來，先讀這頁：地震的五個規律</a><a  href="p01_forecast_experiment.html">1. 預報問題與實驗規格：0.0140 顆是什麼意思</a></section><section><h3>基礎工具：計數、目錄與規律</h3><a  href="p02_counts_likelihood.html">2. 計數、概似與模擬推論：27 顆地震能說多少話</a><a  href="p03_catalog_statistics.html">3. 大小地震的比例：Gutenberg–Richter 律、b 值與完整規模</a><a  href="p04_spatial_baselines.html">4. 參考模型：只看過去的位置，能預報多準</a><a  href="p05_clustering_intensity.html">5. 大地震之後：Omori 律、Båth 定律與條件強度</a></section><section><h3>主軸一：ETAS 與短期預報</h3><a  href="p06_etas.html">6. ETAS：每顆地震都會引發下一代</a><a  href="p07_short_term.html">7. 短期預報：大地震之後的幾天怎麼算</a></section><section><h3>主軸二：EEPAS 與中期預報</h3><a  href="p08_psi_eepas.html">8. EEPAS：讓每顆小地震替未來的大地震出一份力</a><a  href="p09_model_comparison.html">9. 模型總比較：每個模型為什麼存在，各自擅長什麼</a></section><section><h3>主軸三：檢驗、比較與組合</h3><a  href="p10_testing.html">10. 檢驗：預報與觀測相符嗎，誰比較好</a><a  href="p11_ensembles_research.html">11. 模型組合，以及接到研究的三條路</a></section><section><h3>第二部：台灣地球物理觀測</h3><a  href="01_overview.html">12. 臺灣地球物理觀測總覽</a><a  href="02_download.html">13. 資料產品與品質：取得資料之前先定義問題</a><a  href="03_groundwater.html">14. 地下水位：含水層如何回應外界擾動</a><a  href="04_geomagnetic.html">15. 地磁觀測：共同背景與局部變化</a><a  href="05_seismic.html">16. 地動觀測：波形如何成為地震目錄</a><a  href="06_gnss.html">17. GNSS：從衛星訊號到地表位移</a><a  href="07_case_hualien2024.html">18. 花蓮案例：同一場地震，不同觀測回答什麼</a><a  href="08_explore_ideas.html">19. 從觀測現象到可檢驗的證據</a><a  href="23_taiwan_outlook.html">20. 臺灣展望：把觀測、預報與驗證接起來</a></section><section><h3>第三部：技術附錄</h3><a  href="appendix_a_point_process.html">附錄 A：記號、統計工具與點過程</a><a  href="appendix_b_catalog.html">附錄 B：目錄、完整度與叢集律</a><a  href="appendix_f_hazard.html">附錄 C：複發時間與地震危害積分</a><a  href="appendix_g_observations.html">附錄 D：觀測資料、處理與幾何細節</a></section></div></dialog><section class="tex2jax_ignore mathjax_ignore" id="id1">
+<header class="museum-chapter-header" data-chapter-kind="protocol"><div class="museum-chapter-label"><span>第一部 · 義大利實驗</span><b>0</b></div><div class="museum-chapter-heading"><p class="museum-kicker">先看現象，再認名字</p><h1>第一次來，先讀這頁：地震的五個規律</h1><div class="museum-chapter-lead"><p>這一頁給沒有學過地震學的你。讀完大約二十分鐘，不需要公式。我們跟著 2016 年義大利中部的一串地震，一次認識一個現象。每個現象都先看資料，再告訴你它叫什麼名字。後面各頁會用到的名詞，大多在這裡第一次出現。</p></div></div><details class="museum-fold museum-contents"><summary>本頁目錄</summary><nav aria-label="本頁目錄" class="museum-waypoints waypoints-all"><a href="#id2"><span>01</span>0.1 一顆地震，記成一列資料</a><a href="#gutenbergrichter"><span>02</span>0.2 規律一：小地震很多，大地震很少（Gutenberg–Richter 律）</a><a href="#omori"><span>03</span>0.3 規律二：大地震之後突然變多，再慢慢變少（Omori 律）</a><a href="#bath"><span>04</span>0.4 規律三：最大的餘震，平均比主震小 1 級多（Båth 定律）</a><a href="#id3"><span>05</span>0.5 規律四：地震喜歡擠在一起（叢集）</a><a href="#id4"><span>06</span>0.6 規律五：有些大地震之前，小地震先變多</a><a href="#id5"><span>07</span>0.7 預報：把規律變成一個可以檢查的數字</a><a href="#etas-eepas"><span>08</span>0.8 兩個主角：ETAS 與 EEPAS</a><a href="#id6"><span>09</span>0.9 第三個主題：怎麼檢驗</a><a href="#id7"><span>10</span>0.10 接下來怎麼讀</a><a href="#id8"><span>11</span>0.11 一句話複習</a><a href="#id9"><span>12</span>參考資料與延伸閱讀</a></nav></details></header>
+
+<div class="cell tag_remove-input docutils container">
+</div>
+<div class="cell tag_remove-input docutils container">
+</div>
+<section class="museum-section" id="id2">
+<h2>0.1 一顆地震，記成一列資料<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>2016 年 8 月 24 日凌晨，義大利中部的小鎮 Amatrice 發生大地震。地震站收到搖晃，算出四件事：什麼時候、在哪裡、多深、多大。</p>
+<ul class="simple">
+<li><p><strong>震源</strong>是地底下開始破裂的位置，<strong>震央</strong>是它正上方的地面。地圖上畫的點就是震央。</p></li>
+<li><p><strong>規模</strong>描述地震本身有多大。這一顆是 6.2。規模有好幾種算法，本站統一用<strong>矩規模</strong>，寫成 Mw；它由斷層的面積、滑動量與岩石的硬度算出；很多小地震的 Mw 是用其他規模換算來的。看到「M≥5」，意思是規模 5 以上。</p></li>
+<li><p>規模和<strong>搖晃程度</strong>不同。規模說的是整顆地震多大；各地感受到的搖晃不一樣，通常離得越遠搖得越小，地質也有影響。</p></li>
+</ul>
+<p>把每顆地震寫成一列，累積幾十年，就是一份<strong>地震目錄</strong>。本站用的義大利目錄叫 HORUS，從 1960 年開始，將近五十萬列。下面是 Amatrice 地震之後五個月內，附近規模 3 以上的地震。</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"> <script>
+        window.PlotlyConfig = {MathJaxConfig: 'local'};
+        if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+        </script>
+<script type="module">import "https://cdn.plot.ly/plotly-3.7.0.min"</script>
+</div><div class="output text_html"><div style="height:600px; width:100%;"> <script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script> <div class="plotly-graph-div" id="7bb8c738-7b5f-4205-8f3b-404fc351b660" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7bb8c738-7b5f-4205-8f3b-404fc351b660")) {                    Plotly.newPlot(                        "7bb8c738-7b5f-4205-8f3b-404fc351b660",                        [{"customdata":{"dtype":"f8","bdata":"AAAAAAAAEECamZmZmZkJQAAAAAAAABBAmpmZmZmZDUAzMzMzMzMLQJqZmZmZmQlAZmZmZmZmDkAzMzMzMzMLQM3MzMzMzAhAAAAAAAAACEDNzMzMzMwMQAAAAAAAABJAZmZmZmZmCkAAAAAAAAAIQAAAAAAAABBAmpmZmZmZCUAAAAAAAAAIQAAAAAAAABBAMzMzMzMzD0AAAAAAAAAIQJqZmZmZmQ1AzczMzMzMCEDNzMzMzMwMQJqZmZmZmQ1AZmZmZmZmDkAzMzMzMzMPQGZmZmZmZgpAMzMzMzMzC0BmZmZmZmYKQM3MzMzMzAhAmpmZmZmZCUBmZmZmZmYKQGZmZmZmZgpAzczMzMzMCEDNzMzMzMwIQDMzMzMzMwtAAAAAAAAADECamZmZmZkJQAAAAAAAAAhAZmZmZmZmDkDNzMzMzMwIQJqZmZmZmQ1AZmZmZmZmCkAzMzMzMzMLQGZmZmZmZhBAMzMzMzMzD0AAAAAAAAAMQDMzMzMzMwtAzczMzMzMDEBmZmZmZmYOQGZmZmZmZg5AAAAAAAAACEDNzMzMzMwIQAAAAAAAAAhAmpmZmZmZCUAzMzMzMzMRQM3MzMzMzAhAmpmZmZmZCUCamZmZmZkJQAAAAAAAAAhAZmZmZmZmCkBmZmZmZmYSQAAAAAAAAAhAzczMzMzMDEDNzMzMzMwMQGZmZmZmZgpAmpmZmZmZCUAAAAAAAAAIQJqZmZmZmQlAAAAAAAAACEDNzMzMzMwMQM3MzMzMzAxAmpmZmZmZDUBmZmZmZmYKQM3MzMzMzAhAmpmZmZmZCUCamZmZmZkNQM3MzMzMzAxAmpmZmZmZCUAAAAAAAAAMQM3MzMzMzAxAAAAAAAAADEDNzMzMzMwIQM3MzMzMzAhAZmZmZmZmCkAzMzMzMzMLQAAAAAAAAAhAMzMzMzMzC0AAAAAAAAAIQDMzMzMzMwtAZmZmZmZmCkAzMzMzMzMLQAAAAAAAAAhAzczMzMzMCEDNzMzMzMwIQGZmZmZmZgpAzczMzMzMDEAAAAAAAAAIQJqZmZmZmQlAAAAAAAAACEDNzMzMzMwIQM3MzMzMzAhAmpmZmZmZCUAAAAAAAAAIQJqZmZmZmQlAAAAAAAAACEDNzMzMzMwSQM3MzMzMzAxAzczMzMzMCECamZmZmZkNQM3MzMzMzAhAAAAAAAAADEAAAAAAAAAIQGZmZmZmZgpAZmZmZmZmCkAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAQQJqZmZmZmQlAMzMzMzMzC0CamZmZmZkJQJqZmZmZmQlAmpmZmZmZCUAAAAAAAAAIQAAAAAAAABJAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAmpmZmZmZCUAAAAAAAAAMQJqZmZmZmQlAzczMzMzMEEAzMzMzMzMLQGZmZmZmZhJAMzMzMzMzC0AAAAAAAAAIQAAAAAAAABBAmpmZmZmZCUBmZmZmZmYKQGZmZmZmZhJAZmZmZmZmCkCamZmZmZkJQAAAAAAAAAhAzczMzMzMDEBmZmZmZmYOQGZmZmZmZg5AAAAAAAAACEDNzMzMzMwIQJqZmZmZmRNAMzMzMzMzC0AzMzMzMzMLQAAAAAAAAAxAAAAAAAAACEBmZmZmZmYOQM3MzMzMzAhAAAAAAAAACECamZmZmZkNQGZmZmZmZgpAMzMzMzMzD0AzMzMzMzMRQAAAAAAAAAhAAAAAAAAACEBmZmZmZmYKQDMzMzMzMwtAZmZmZmZmCkCamZmZmZkNQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAMQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAMQM3MzMzMzAhAZmZmZmZmCkAAAAAAAAAIQM3MzMzMzAhAmpmZmZmZDUCamZmZmZkNQJqZmZmZmRFAMzMzMzMzD0CamZmZmZkJQM3MzMzMzAxAMzMzMzMzC0DNzMzMzMwIQM3MzMzMzAhAZmZmZmZmCkAAAAAAAAAMQAAAAAAAAAhAzczMzMzMCEDNzMzMzMwIQM3MzMzMzAhAmpmZmZmZCUBmZmZmZmYQQM3MzMzMzAxAAAAAAAAADECamZmZmZkNQM3MzMzMzAxAzczMzMzMDEDNzMzMzMwMQGZmZmZmZgpAAAAAAAAACEBmZmZmZmYOQGZmZmZmZgpAmpmZmZmZCUCamZmZmZkJQAAAAAAAAAxAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZEUDNzMzMzMwIQM3MzMzMzAhAAAAAAAAACEDNzMzMzMwIQAAAAAAAABJAzczMzMzMCECamZmZmZkJQGZmZmZmZgpAmpmZmZmZCUAAAAAAAAAIQAAAAAAAAAhAAAAAAAAADEAAAAAAAAAIQJqZmZmZmQlAzczMzMzMDEDNzMzMzMwIQM3MzMzMzAhAMzMzMzMzC0DNzMzMzMwMQAAAAAAAAAhAAAAAAAAADEBmZmZmZmYKQM3MzMzMzAhAZmZmZmZmCkAzMzMzMzMLQAAAAAAAAAhAZmZmZmZmCkDNzMzMzMwIQAAAAAAAAAhAMzMzMzMzC0AAAAAAAAAIQAAAAAAAAAhAzczMzMzMCEAzMzMzMzMPQAAAAAAAABBAZmZmZmZmDkBmZmZmZmYOQAAAAAAAAAhAmpmZmZmZCUCamZmZmZkJQDMzMzMzMwtAmpmZmZmZCUDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAIQAAAAAAAABBAMzMzMzMzC0DNzMzMzMwIQJqZmZmZmQlAAAAAAAAADEDNzMzMzMwIQM3MzMzMzAxAAAAAAAAACEDNzMzMzMwIQM3MzMzMzAhAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAxAzczMzMzMDEAzMzMzMzMLQM3MzMzMzAxAmpmZmZmZCUBmZmZmZmYKQM3MzMzMzAhAmpmZmZmZCUBmZmZmZmYKQJqZmZmZmQlAmpmZmZmZDUCamZmZmZkJQGZmZmZmZhBAzczMzMzMCECamZmZmZkNQAAAAAAAAAhAzczMzMzMCECamZmZmZkJQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQM3MzMzMzBBAZmZmZmZmCkDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEBmZmZmZmYSQAAAAAAAAAxAzczMzMzMCECamZmZmZkJQM3MzMzMzAhAmpmZmZmZCUAAAAAAAAAMQGZmZmZmZgpAzczMzMzMCEBmZmZmZmYSQJqZmZmZmQ1AMzMzMzMzC0CamZmZmZkNQJqZmZmZmQ1AMzMzMzMzC0AzMzMzMzMLQJqZmZmZmQlAzczMzMzMDEAAAAAAAAAMQDMzMzMzMwtAAAAAAAAACECamZmZmZkJQAAAAAAAAAhAMzMzMzMzE0DNzMzMzMwMQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAIQJqZmZmZmQlAAAAAAAAADEDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEAzMzMzMzMLQDMzMzMzMwtAAAAAAAAACEDNzMzMzMwIQJqZmZmZmQlAzczMzMzMCEAAAAAAAAASQM3MzMzMzBJAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAAAAAAAAACEAzMzMzMzMLQGZmZmZmZgpAAAAAAAAACEAAAAAAAAAIQM3MzMzMzAhAzczMzMzMCECamZmZmZkJQM3MzMzMzAxAzczMzMzMCEDNzMzMzMwMQJqZmZmZmQlAmpmZmZmZCUCamZmZmZkJQM3MzMzMzAxAzczMzMzMDEDNzMzMzMwIQM3MzMzMzBBAzczMzMzMCEAzMzMzMzMRQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAzczMzMzMCEBmZmZmZmYKQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAMQM3MzMzMzAxAAAAAAAAAEkCamZmZmZkJQM3MzMzMzAhAMzMzMzMzC0DNzMzMzMwIQGZmZmZmZgpAzczMzMzMCEAAAAAAAAAIQM3MzMzMzAxAAAAAAAAACEAzMzMzMzMLQJqZmZmZmQlAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEDNzMzMzMwIQJqZmZmZmQlAAAAAAAAACECamZmZmZkRQAAAAAAAABBAAAAAAAAADEDNzMzMzMwIQGZmZmZmZgpAmpmZmZmZCUAAAAAAAAAIQJqZmZmZmQlAMzMzMzMzC0DNzMzMzMwIQDMzMzMzMwtAzczMzMzMDEBmZmZmZmYKQJqZmZmZmQlAMzMzMzMzC0BmZmZmZmYKQGZmZmZmZgpAAAAAAAAADEAzMzMzMzMLQM3MzMzMzAhAMzMzMzMzD0DNzMzMzMwMQM3MzMzMzAhAMzMzMzMzD0AzMzMzMzMPQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAMQAAAAAAAAAhAzczMzMzMDEBmZmZmZmYKQM3MzMzMzAhAmpmZmZmZDUDNzMzMzMwIQAAAAAAAAAhAZmZmZmZmCkAAAAAAAAAMQDMzMzMzMxFAZmZmZmZmCkBmZmZmZmYKQDMzMzMzMwtAmpmZmZmZEUAAAAAAAAAQQGZmZmZmZhBAzczMzMzMDEBmZmZmZmYSQDMzMzMzMwtAZmZmZmZmDkBmZmZmZmYQQJqZmZmZmQ1AMzMzMzMzD0CamZmZmZkNQDMzMzMzMwtAmpmZmZmZCUDNzMzMzMwMQM3MzMzMzBBAMzMzMzMzEUDNzMzMzMwMQDMzMzMzMw9AmpmZmZmZCUAAAAAAAAAQQJqZmZmZmQ1AMzMzMzMzD0BmZmZmZmYKQGZmZmZmZhBAAAAAAAAAEEAzMzMzMzMPQGZmZmZmZhBAMzMzMzMzD0BmZmZmZmYKQM3MzMzMzBBAZmZmZmZmDkAzMzMzMzMRQM3MzMzMzAxAZmZmZmZmDkAAAAAAAAAIQM3MzMzMzAhAMzMzMzMzEUDNzMzMzMwMQDMzMzMzMw9AMzMzMzMzC0CamZmZmZkNQAAAAAAAAAxAzczMzMzMDEDNzMzMzMwMQAAAAAAAAAhAZmZmZmZmCkCamZmZmZkJQM3MzMzMzAhAzczMzMzMDEAzMzMzMzMPQGZmZmZmZgpAAAAAAAAACEAzMzMzMzMLQDMzMzMzMwtAAAAAAAAACECamZmZmZkNQDMzMzMzMwtAmpmZmZmZCUDNzMzMzMwIQAAAAAAAAAhAZmZmZmZmEkCamZmZmZkJQGZmZmZmZg5AMzMzMzMzC0BmZmZmZmYQQJqZmZmZmQ1AmpmZmZmZCUCamZmZmZkNQAAAAAAAAAhAMzMzMzMzC0DNzMzMzMwMQGZmZmZmZg5AzczMzMzMCEDNzMzMzMwMQAAAAAAAAAxAmpmZmZmZDUCamZmZmZkNQAAAAAAAAAhAMzMzMzMzC0DNzMzMzMwIQAAAAAAAAAhAMzMzMzMzC0DNzMzMzMwIQAAAAAAAAAhAMzMzMzMzC0AAAAAAAAAIQDMzMzMzMwtAmpmZmZmZCUAzMzMzMzMLQJqZmZmZmQlAAAAAAAAACEDNzMzMzMwMQAAAAAAAAAxAzczMzMzMDEAzMzMzMzMLQGZmZmZmZgpAZmZmZmZmCkBmZmZmZmYKQGZmZmZmZgpAzczMzMzMCEDNzMzMzMwIQM3MzMzMzAxAmpmZmZmZCUDNzMzMzMwMQM3MzMzMzAhAMzMzMzMzC0BmZmZmZmYKQM3MzMzMzAxAZmZmZmZmDkDNzMzMzMwMQAAAAAAAAAhAzczMzMzMDEBmZmZmZmYOQDMzMzMzMw9AmpmZmZmZCUCamZmZmZkJQDMzMzMzMxNAMzMzMzMzD0CamZmZmZkJQJqZmZmZmQ1AZmZmZmZmCkAAAAAAAAAIQM3MzMzMzAhAAAAAAAAADEBmZmZmZmYKQM3MzMzMzAhAzczMzMzMCEAAAAAAAAAMQM3MzMzMzAxAmpmZmZmZCUAAAAAAAAAMQAAAAAAAAAhAAAAAAAAADEAzMzMzMzMLQM3MzMzMzAxAzczMzMzMCECamZmZmZkJQM3MzMzMzAhAAAAAAAAADECamZmZmZkJQDMzMzMzMwtAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAZmZmZmZmCkDNzMzMzMwIQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQAAAAAAAAAhAMzMzMzMzC0CamZmZmZkJQJqZmZmZmQlAmpmZmZmZDUDNzMzMzMwIQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQDMzMzMzMwtAZmZmZmZmCkAAAAAAAAAIQDMzMzMzMw9AMzMzMzMzC0AAAAAAAAAIQJqZmZmZmQlAZmZmZmZmDkCamZmZmZkNQM3MzMzMzAhAZmZmZmZmCkBmZmZmZmYKQDMzMzMzMwtAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAzczMzMzMCEBmZmZmZmYKQDMzMzMzMw9AAAAAAAAACEAAAAAAAAAIQM3MzMzMzAxAzczMzMzMCECamZmZmZkNQGZmZmZmZg5AzczMzMzMDECamZmZmZkJQGZmZmZmZg5AmpmZmZmZEUAAAAAAAAAMQGZmZmZmZgpAZmZmZmZmCkAzMzMzMzMLQM3MzMzMzAhAzczMzMzMDEAAAAAAAAAIQAAAAAAAAAhAzczMzMzMEEAAAAAAAAAIQAAAAAAAAAxAAAAAAAAACEDNzMzMzMwSQM3MzMzMzAhAAAAAAAAACEDNzMzMzMwIQGZmZmZmZg5AAAAAAAAADEAzMzMzMzMLQJqZmZmZmQlAAAAAAAAADEAAAAAAAAAIQJqZmZmZmQlAmpmZmZmZCUBmZmZmZmYKQGZmZmZmZgpAmpmZmZmZCUBmZmZmZmYKQM3MzMzMzAxAzczMzMzMDECamZmZmZkJQJqZmZmZmQ1AMzMzMzMzC0AAAAAAAAAIQDMzMzMzMxFAzczMzMzMCEBmZmZmZmYKQM3MzMzMzAhAAAAAAAAACECamZmZmZkNQGZmZmZmZgpAzczMzMzMDEBmZmZmZmYQQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQM3MzMzMzAxAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZDUAAAAAAAAAIQJqZmZmZmQlAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZCUDNzMzMzMwIQM3MzMzMzAhAMzMzMzMzC0AAAAAAAAAIQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQ1AAAAAAAAACECamZmZmZkJQM3MzMzMzAhAmpmZmZmZCUAAAAAAAAAIQM3MzMzMzAhAzczMzMzMCECamZmZmZkJQM3MzMzMzAhAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAMQAAAAAAAAAhAzczMzMzMDEDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEAzMzMzMzMRQGZmZmZmZgpAzczMzMzMDEAAAAAAAAAIQM3MzMzMzAhAzczMzMzMCECamZmZmZkJQM3MzMzMzAhAMzMzMzMzC0AAAAAAAAAIQDMzMzMzMwtAAAAAAAAACEAAAAAAAAAIQGZmZmZmZgpAAAAAAAAACEDNzMzMzMwIQM3MzMzMzAhAmpmZmZmZCUBmZmZmZmYKQAAAAAAAAAxAAAAAAAAACEDNzMzMzMwIQAAAAAAAAAxAzczMzMzMCEAAAAAAAAAMQM3MzMzMzAxAMzMzMzMzC0AzMzMzMzMLQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAMQDMzMzMzMwtAAAAAAAAACEAzMzMzMzMLQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAMQGZmZmZmZgpAAAAAAAAACECamZmZmZkJQAAAAAAAAAhAmpmZmZmZCUAzMzMzMzMLQM3MzMzMzAhAAAAAAAAACEAAAAAAAAAIQJqZmZmZmQ1AAAAAAAAADEBmZmZmZmYKQM3MzMzMzBBAzczMzMzMCECamZmZmZkJQGZmZmZmZg5AzczMzMzMCECamZmZmZkJQGZmZmZmZgpAMzMzMzMzC0AAAAAAAAAIQJqZmZmZmQlAzczMzMzMCECamZmZmZkJQAAAAAAAAAhAAAAAAAAACEAzMzMzMzMPQM3MzMzMzAhAzczMzMzMEEBmZmZmZmYKQM3MzMzMzAhAzczMzMzMCEAAAAAAAAAIQM3MzMzMzAxAzczMzMzMDEAzMzMzMzMLQAAAAAAAAAhAmpmZmZmZDUCamZmZmZkJQM3MzMzMzAhAzczMzMzMCEAzMzMzMzMLQM3MzMzMzAhAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAZmZmZmZmCkCamZmZmZkJQGZmZmZmZgpAzczMzMzMCECamZmZmZkJQM3MzMzMzAhAmpmZmZmZCUAAAAAAAAAIQAAAAAAAAAhAAAAAAAAACECamZmZmZkJQJqZmZmZmQlAzczMzMzMCEBmZmZmZmYKQGZmZmZmZgpAAAAAAAAACECamZmZmZkJQM3MzMzMzAhAzczMzMzMCEBmZmZmZmYKQGZmZmZmZhBAAAAAAAAACEDNzMzMzMwIQAAAAAAAAAhAmpmZmZmZDUDNzMzMzMwIQGZmZmZmZgpAAAAAAAAACEAAAAAAAAAUQDMzMzMzMwtAMzMzMzMzC0AAAAAAAAAIQM3MzMzMzAxAmpmZmZmZCUCamZmZmZkJQM3MzMzMzAhAzczMzMzMCECamZmZmZkJQAAAAAAAAAhAmpmZmZmZDUAAAAAAAAAIQAAAAAAAAAxAmpmZmZmZCUBmZmZmZmYKQM3MzMzMzAxAAAAAAAAAEEDNzMzMzMwQQM3MzMzMzAhAAAAAAAAADEAAAAAAAAAQQJqZmZmZmQlAmpmZmZmZCUAAAAAAAAAIQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAIQDMzMzMzMwtAzczMzMzMDEDNzMzMzMwMQGZmZmZmZgpAAAAAAAAACEDNzMzMzMwIQDMzMzMzMwtAmpmZmZmZCUCamZmZmZkJQM3MzMzMzAhAAAAAAAAADEAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZCUDNzMzMzMwIQDMzMzMzMwtAAAAAAAAAEEAAAAAAAAAIQDMzMzMzMwtAAAAAAAAACEDNzMzMzMwIQDMzMzMzMxNAmpmZmZmZCUCamZmZmZkJQGZmZmZmZgpAAAAAAAAADEAAAAAAAAAIQAAAAAAAAAhAZmZmZmZmCkDNzMzMzMwMQAAAAAAAAAhAMzMzMzMzC0BmZmZmZmYOQAAAAAAAAAhAzczMzMzMDEBmZmZmZmYKQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAIQM3MzMzMzAxAmpmZmZmZCUAAAAAAAAAIQM3MzMzMzAhAZmZmZmZmCkCamZmZmZkJQGZmZmZmZgpAAAAAAAAACEAAAAAAAAAIQM3MzMzMzAhAAAAAAAAACEAAAAAAAAAIQGZmZmZmZgpAAAAAAAAACEBmZmZmZmYKQAAAAAAAAAhAMzMzMzMzC0CamZmZmZkJQM3MzMzMzAhAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAxAzczMzMzMCECamZmZmZkJQDMzMzMzMwtAZmZmZmZmDkBmZmZmZmYKQM3MzMzMzAhAAAAAAAAADEAAAAAAAAAMQM3MzMzMzAxAzczMzMzMCEAAAAAAAAAMQM3MzMzMzAhAZmZmZmZmCkDNzMzMzMwIQDMzMzMzMw9AmpmZmZmZCUBmZmZmZmYKQJqZmZmZmQlAZmZmZmZmCkBmZmZmZmYKQM3MzMzMzAhAmpmZmZmZDUAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZCUBmZmZmZmYKQAAAAAAAAAhAZmZmZmZmEEDNzMzMzMwIQAAAAAAAAAhAMzMzMzMzC0AAAAAAAAAIQGZmZmZmZgpAAAAAAAAACECamZmZmZkJQM3MzMzMzAxAzczMzMzMCECamZmZmZkJQAAAAAAAAAhAAAAAAAAAEEDNzMzMzMwMQJqZmZmZmQlAAAAAAAAACECamZmZmZkJQM3MzMzMzBBAAAAAAAAACEDNzMzMzMwIQAAAAAAAAAxAZmZmZmZmCkAAAAAAAAAMQDMzMzMzMwtAAAAAAAAACEDNzMzMzMwMQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAIQAAAAAAAAAhAmpmZmZmZCUAAAAAAAAAIQJqZmZmZmQlAZmZmZmZmCkDNzMzMzMwIQM3MzMzMzBBAZmZmZmZmDkAzMzMzMzMRQM3MzMzMzAhAZmZmZmZmCkCamZmZmZkNQJqZmZmZmQlAZmZmZmZmCkDNzMzMzMwIQGZmZmZmZgpAAAAAAAAACEDNzMzMzMwIQAAAAAAAAAhAMzMzMzMzC0BmZmZmZmYKQDMzMzMzMxFAmpmZmZmZCUDNzMzMzMwIQAAAAAAAAAhAAAAAAAAAEEDNzMzMzMwIQM3MzMzMzAhAzczMzMzMCEBmZmZmZmYKQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQM3MzMzMzAhAAAAAAAAACEAAAAAAAAAQQM3MzMzMzAhAzczMzMzMCEBmZmZmZmYKQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAMQDMzMzMzMwtAzczMzMzMCECamZmZmZkJQJqZmZmZmQlAZmZmZmZmCkAAAAAAAAAIQM3MzMzMzAhAZmZmZmZmCkBmZmZmZmYKQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAzczMzMzMCECamZmZmZkNQDMzMzMzMwtAzczMzMzMCEAzMzMzMzMLQAAAAAAAAAhAAAAAAAAACEAzMzMzMzMPQAAAAAAAAAhAzczMzMzMCEDNzMzMzMwIQGZmZmZmZgpAzczMzMzMCEAzMzMzMzMLQAAAAAAAAAhAzczMzMzMCEAzMzMzMzMLQAAAAAAAAAhAzczMzMzMDECamZmZmZkNQGZmZmZmZgpAMzMzMzMzC0DNzMzMzMwQQJqZmZmZmQlAMzMzMzMzC0CamZmZmZkNQGZmZmZmZgpAmpmZmZmZDUDNzMzMzMwMQM3MzMzMzAxAmpmZmZmZDUAAAAAAAAAMQAAAAAAAAAhAzczMzMzMCEBmZmZmZmYKQAAAAAAAABJAAAAAAAAACEDNzMzMzMwQQJqZmZmZmQlAmpmZmZmZCUCamZmZmZkJQJqZmZmZmQlAZmZmZmZmCkAzMzMzMzMPQAAAAAAAAAhAAAAAAAAACEDNzMzMzMwMQAAAAAAAAAhAAAAAAAAACEDNzMzMzMwIQM3MzMzMzAhAAAAAAAAACEBmZmZmZmYKQM3MzMzMzAhAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAZmZmZmZmCkDNzMzMzMwIQJqZmZmZmQlAAAAAAAAADEDNzMzMzMwMQJqZmZmZmQlAAAAAAAAADEAAAAAAAAAIQGZmZmZmZgpAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAAAAAAAAACEDNzMzMzMwIQGZmZmZmZgpAzczMzMzMEEAAAAAAAAAMQAAAAAAAAAhAzczMzMzMDEAzMzMzMzMPQAAAAAAAAAhAAAAAAAAADEBmZmZmZmYOQDMzMzMzMwtAZmZmZmZmCkCamZmZmZkJQGZmZmZmZgpAAAAAAAAADEAAAAAAAAAIQAAAAAAAAAxAmpmZmZmZCUDNzMzMzMwIQAAAAAAAAAhAmpmZmZmZCUAzMzMzMzMLQGZmZmZmZgpAzczMzMzMCEAAAAAAAAAIQAAAAAAAAAhAMzMzMzMzC0DNzMzMzMwIQJqZmZmZmQlAZmZmZmZmCkCamZmZmZkJQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAAAAAAAAACEDNzMzMzMwMQJqZmZmZmQlAAAAAAAAACEBmZmZmZmYQQM3MzMzMzAhAmpmZmZmZCUAzMzMzMzMLQJqZmZmZmQlAAAAAAAAADEDNzMzMzMwIQM3MzMzMzAhAzczMzMzMCEAAAAAAAAAMQAAAAAAAAAhAzczMzMzMCECamZmZmZkJQGZmZmZmZgpAAAAAAAAACEAAAAAAAAAIQDMzMzMzMxVAzczMzMzMCEBmZmZmZmYKQGZmZmZmZgpAMzMzMzMzE0DNzMzMzMwSQJqZmZmZmQlAmpmZmZmZCUAzMzMzMzMLQGZmZmZmZgpAZmZmZmZmEEAAAAAAAAAIQJqZmZmZmQ1AMzMzMzMzD0BmZmZmZmYKQAAAAAAAAAxAzczMzMzMCEBmZmZmZmYKQM3MzMzMzAhAMzMzMzMzC0BmZmZmZmYOQM3MzMzMzBBAMzMzMzMzC0AzMzMzMzMPQJqZmZmZmQlAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAzczMzMzMDEBmZmZmZmYKQDMzMzMzMwtAzczMzMzMCEAAAAAAAAAMQM3MzMzMzAhAAAAAAAAADECamZmZmZkRQJqZmZmZmQlAAAAAAAAACEBmZmZmZmYKQDMzMzMzMwtAAAAAAAAACEAzMzMzMzMLQGZmZmZmZhBAZmZmZmZmCkAAAAAAAAAIQAAAAAAAAAhAAAAAAAAADEDNzMzMzMwMQJqZmZmZmQlAAAAAAAAACEAzMzMzMzMPQJqZmZmZmQlAzczMzMzMCEDNzMzMzMwUQJqZmZmZmQ1AmpmZmZmZCUDNzMzMzMwIQJqZmZmZmQlAMzMzMzMzC0DNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEDNzMzMzMwMQJqZmZmZmQlAMzMzMzMzD0BmZmZmZmYKQAAAAAAAAAhAAAAAAAAACECamZmZmZkNQJqZmZmZmQlAzczMzMzMDECamZmZmZkNQAAAAAAAAAhAAAAAAAAAEkDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEBmZmZmZmYOQAAAAAAAAAhAZmZmZmZmDkAzMzMzMzMLQJqZmZmZmQlAMzMzMzMzC0BmZmZmZmYKQJqZmZmZmRFAzczMzMzMCEBmZmZmZmYKQJqZmZmZmQlAzczMzMzMCEDNzMzMzMwMQM3MzMzMzAxAmpmZmZmZCUAAAAAAAAAMQJqZmZmZmQlAMzMzMzMzC0AAAAAAAAAIQAAAAAAAAAhAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAhAAAAAAAAACEAAAAAAAAAMQJqZmZmZmQlAAAAAAAAACEAzMzMzMzMPQM3MzMzMzAxAmpmZmZmZCUAAAAAAAAAMQM3MzMzMzAhAzczMzMzMCEDNzMzMzMwIQAAAAAAAAAhAzczMzMzMCEAAAAAAAAAIQJqZmZmZmQlAZmZmZmZmCkAAAAAAAAAIQM3MzMzMzAhAzczMzMzMCEAzMzMzMzMLQM3MzMzMzAxAAAAAAAAACEDNzMzMzMwMQGZmZmZmZhBAzczMzMzMCEA="},"hovertemplate":"\u898f\u6a21 %{customdata:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2a78d6","opacity":0.45,"size":{"dtype":"f8","bdata":"zMzMzMzMGEBnZmZmZmYOQMzMzMzMzBhANDMzMzMzFUCZmZmZmZkRQGdmZmZmZg5AZmZmZmZmFkCZmZmZmZkRQAAAAAAAAAxAmZmZmZmZCUAAAAAAAAAUQMzMzMzMzB5AZmZmZmZmEECZmZmZmZkJQMzMzMzMzBhAZ2ZmZmZmDkCZmZmZmZkJQMzMzMzMzBhAmZmZmZmZF0CZmZmZmZkJQDQzMzMzMxVAAAAAAAAADEAAAAAAAAAUQDQzMzMzMxVAZmZmZmZmFkCZmZmZmZkXQGZmZmZmZhBAmZmZmZmZEUBmZmZmZmYQQAAAAAAAAAxAZ2ZmZmZmDkBmZmZmZmYQQGZmZmZmZhBAAAAAAAAADEAAAAAAAAAMQJmZmZmZmRFAzMzMzMzMEkBnZmZmZmYOQJmZmZmZmQlAZmZmZmZmFkAAAAAAAAAMQDQzMzMzMxVAZmZmZmZmEECZmZmZmZkRQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAmZmZmZmZF0DMzMzMzMwSQJmZmZmZmRFAAAAAAAAAFEBmZmZmZmYWQGZmZmZmZhZAmZmZmZmZCUAAAAAAAAAMQJmZmZmZmQlAZ2ZmZmZmDkBmZmZmZmYcQAAAAAAAAAxAZ2ZmZmZmDkBnZmZmZmYOQJmZmZmZmQlAZmZmZmZmEED+\u002f\u002f\u002f\u002f\u002f\u002f8fQJmZmZmZmQlAAAAAAAAAFEAAAAAAAAAUQGZmZmZmZhBAZ2ZmZmZmDkCZmZmZmZkJQGdmZmZmZg5AmZmZmZmZCUAAAAAAAAAUQAAAAAAAABRANDMzMzMzFUBmZmZmZmYQQAAAAAAAAAxAZ2ZmZmZmDkA0MzMzMzMVQAAAAAAAABRAZ2ZmZmZmDkDMzMzMzMwSQAAAAAAAABRAzMzMzMzMEkAAAAAAAAAMQAAAAAAAAAxAZmZmZmZmEECZmZmZmZkRQJmZmZmZmQlAmZmZmZmZEUCZmZmZmZkJQJmZmZmZmRFAZmZmZmZmEECZmZmZmZkRQJmZmZmZmQlAAAAAAAAADEAAAAAAAAAMQGZmZmZmZhBAAAAAAAAAFECZmZmZmZkJQGdmZmZmZg5AmZmZmZmZCUAAAAAAAAAMQAAAAAAAAAxAZ2ZmZmZmDkCZmZmZmZkJQGdmZmZmZg5AmZmZmZmZCUCamZmZmZkgQAAAAAAAABRAAAAAAAAADEA0MzMzMzMVQAAAAAAAAAxAzMzMzMzMEkCZmZmZmZkJQGZmZmZmZhBAZmZmZmZmEECZmZmZmZkJQJmZmZmZmQlAZ2ZmZmZmDkDMzMzMzMwYQGdmZmZmZg5AmZmZmZmZEUBnZmZmZmYOQGdmZmZmZg5AZ2ZmZmZmDkCZmZmZmZkJQMzMzMzMzB5AAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AZ2ZmZmZmDkDMzMzMzMwSQGdmZmZmZg5ANDMzMzMzG0CZmZmZmZkRQP7\u002f\u002f\u002f\u002f\u002f\u002fx9AmZmZmZmZEUCZmZmZmZkJQMzMzMzMzBhAZ2ZmZmZmDkBmZmZmZmYQQP7\u002f\u002f\u002f\u002f\u002f\u002fx9AZmZmZmZmEEBnZmZmZmYOQJmZmZmZmQlAAAAAAAAAFEBmZmZmZmYWQGZmZmZmZhZAmZmZmZmZCUAAAAAAAAAMQM3MzMzMzCFAmZmZmZmZEUCZmZmZmZkRQMzMzMzMzBJAmZmZmZmZCUBmZmZmZmYWQAAAAAAAAAxAmZmZmZmZCUA0MzMzMzMVQGZmZmZmZhBAmZmZmZmZF0BmZmZmZmYcQJmZmZmZmQlAmZmZmZmZCUBmZmZmZmYQQJmZmZmZmRFAZmZmZmZmEEA0MzMzMzMVQJmZmZmZmQlAmZmZmZmZCUDMzMzMzMwSQJmZmZmZmQlAZ2ZmZmZmDkDMzMzMzMwSQAAAAAAAAAxAZmZmZmZmEECZmZmZmZkJQAAAAAAAAAxANDMzMzMzFUA0MzMzMzMVQJqZmZmZmR1AmZmZmZmZF0BnZmZmZmYOQAAAAAAAABRAmZmZmZmZEUAAAAAAAAAMQAAAAAAAAAxAZmZmZmZmEEDMzMzMzMwSQJmZmZmZmQlAAAAAAAAADEAAAAAAAAAMQAAAAAAAAAxAZ2ZmZmZmDkD+\u002f\u002f\u002f\u002f\u002f\u002f8ZQAAAAAAAABRAzMzMzMzMEkA0MzMzMzMVQAAAAAAAABRAAAAAAAAAFEAAAAAAAAAUQGZmZmZmZhBAmZmZmZmZCUBmZmZmZmYWQGZmZmZmZhBAZ2ZmZmZmDkBnZmZmZmYOQMzMzMzMzBJAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlAmpmZmZmZHUAAAAAAAAAMQAAAAAAAAAxAmZmZmZmZCUAAAAAAAAAMQMzMzMzMzB5AAAAAAAAADEBnZmZmZmYOQGZmZmZmZhBAZ2ZmZmZmDkCZmZmZmZkJQJmZmZmZmQlAzMzMzMzMEkCZmZmZmZkJQGdmZmZmZg5AAAAAAAAAFEAAAAAAAAAMQAAAAAAAAAxAmZmZmZmZEUAAAAAAAAAUQJmZmZmZmQlAzMzMzMzMEkBmZmZmZmYQQAAAAAAAAAxAZmZmZmZmEECZmZmZmZkRQJmZmZmZmQlAZmZmZmZmEEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZEUCZmZmZmZkJQJmZmZmZmQlAAAAAAAAADECZmZmZmZkXQMzMzMzMzBhAZmZmZmZmFkBmZmZmZmYWQJmZmZmZmQlAZ2ZmZmZmDkBnZmZmZmYOQJmZmZmZmRFAZ2ZmZmZmDkAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkJQMzMzMzMzBhAmZmZmZmZEUAAAAAAAAAMQGdmZmZmZg5AzMzMzMzMEkAAAAAAAAAMQAAAAAAAABRAmZmZmZmZCUAAAAAAAAAMQAAAAAAAAAxAAAAAAAAADEAAAAAAAAAMQMzMzMzMzBJAAAAAAAAAFECZmZmZmZkRQAAAAAAAABRAZ2ZmZmZmDkBmZmZmZmYQQAAAAAAAAAxAZ2ZmZmZmDkBmZmZmZmYQQGdmZmZmZg5ANDMzMzMzFUBnZmZmZmYOQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAAAAAAAAADEA0MzMzMzMVQJmZmZmZmQlAAAAAAAAADEBnZmZmZmYOQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQDQzMzMzMxtAZmZmZmZmEEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUD+\u002f\u002f\u002f\u002f\u002f\u002f8fQMzMzMzMzBJAAAAAAAAADEBnZmZmZmYOQAAAAAAAAAxAZ2ZmZmZmDkDMzMzMzMwSQGZmZmZmZhBAAAAAAAAADED+\u002f\u002f\u002f\u002f\u002f\u002f8fQDQzMzMzMxVAmZmZmZmZEUA0MzMzMzMVQDQzMzMzMxVAmZmZmZmZEUCZmZmZmZkRQGdmZmZmZg5AAAAAAAAAFEDMzMzMzMwSQJmZmZmZmRFAmZmZmZmZCUBnZmZmZmYOQJmZmZmZmQlAMzMzMzMzIUAAAAAAAAAUQJmZmZmZmQlAZ2ZmZmZmDkCZmZmZmZkJQGdmZmZmZg5AzMzMzMzMEkAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkRQJmZmZmZmRFAmZmZmZmZCUAAAAAAAAAMQGdmZmZmZg5AAAAAAAAADEDMzMzMzMweQJqZmZmZmSBAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkRQGZmZmZmZhBAmZmZmZmZCUCZmZmZmZkJQAAAAAAAAAxAAAAAAAAADEBnZmZmZmYOQAAAAAAAABRAAAAAAAAADEAAAAAAAAAUQGdmZmZmZg5AZ2ZmZmZmDkBnZmZmZmYOQAAAAAAAABRAAAAAAAAAFEAAAAAAAAAMQDQzMzMzMxtAAAAAAAAADEBmZmZmZmYcQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AAAAAAAAADEBmZmZmZmYQQJmZmZmZmQlAAAAAAAAADEDMzMzMzMwSQAAAAAAAABRAzMzMzMzMHkBnZmZmZmYOQAAAAAAAAAxAmZmZmZmZEUAAAAAAAAAMQGZmZmZmZhBAAAAAAAAADECZmZmZmZkJQAAAAAAAABRAmZmZmZmZCUCZmZmZmZkRQGdmZmZmZg5AAAAAAAAADEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUAAAAAAAAAMQGdmZmZmZg5AmZmZmZmZCUCamZmZmZkdQMzMzMzMzBhAzMzMzMzMEkAAAAAAAAAMQGZmZmZmZhBAZ2ZmZmZmDkCZmZmZmZkJQGdmZmZmZg5AmZmZmZmZEUAAAAAAAAAMQJmZmZmZmRFAAAAAAAAAFEBmZmZmZmYQQGdmZmZmZg5AmZmZmZmZEUBmZmZmZmYQQGZmZmZmZhBAzMzMzMzMEkCZmZmZmZkRQAAAAAAAAAxAmZmZmZmZF0AAAAAAAAAUQAAAAAAAAAxAmZmZmZmZF0CZmZmZmZkXQJmZmZmZmQlAZ2ZmZmZmDkDMzMzMzMwSQJmZmZmZmQlAAAAAAAAAFEBmZmZmZmYQQAAAAAAAAAxANDMzMzMzFUAAAAAAAAAMQJmZmZmZmQlAZmZmZmZmEEDMzMzMzMwSQGZmZmZmZhxAZmZmZmZmEEBmZmZmZmYQQJmZmZmZmRFAmpmZmZmZHUDMzMzMzMwYQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAAAAAAAAAFED+\u002f\u002f\u002f\u002f\u002f\u002f8fQJmZmZmZmRFAZmZmZmZmFkD+\u002f\u002f\u002f\u002f\u002f\u002f8ZQDQzMzMzMxVAmZmZmZmZF0A0MzMzMzMVQJmZmZmZmRFAZ2ZmZmZmDkAAAAAAAAAUQDQzMzMzMxtAZmZmZmZmHEAAAAAAAAAUQJmZmZmZmRdAZ2ZmZmZmDkDMzMzMzMwYQDQzMzMzMxVAmZmZmZmZF0BmZmZmZmYQQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAzMzMzMzMGECZmZmZmZkXQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAmZmZmZmZF0BmZmZmZmYQQDQzMzMzMxtAZmZmZmZmFkBmZmZmZmYcQAAAAAAAABRAZmZmZmZmFkCZmZmZmZkJQAAAAAAAAAxAZmZmZmZmHEAAAAAAAAAUQJmZmZmZmRdAmZmZmZmZEUA0MzMzMzMVQMzMzMzMzBJAAAAAAAAAFEAAAAAAAAAUQJmZmZmZmQlAZmZmZmZmEEBnZmZmZmYOQAAAAAAAAAxAAAAAAAAAFECZmZmZmZkXQGZmZmZmZhBAmZmZmZmZCUCZmZmZmZkRQJmZmZmZmRFAmZmZmZmZCUA0MzMzMzMVQJmZmZmZmRFAZ2ZmZmZmDkAAAAAAAAAMQJmZmZmZmQlA\u002fv\u002f\u002f\u002f\u002f\u002f\u002fH0BnZmZmZmYOQGZmZmZmZhZAmZmZmZmZEUD+\u002f\u002f\u002f\u002f\u002f\u002f8ZQDQzMzMzMxVAZ2ZmZmZmDkA0MzMzMzMVQJmZmZmZmQlAmZmZmZmZEUAAAAAAAAAUQGZmZmZmZhZAAAAAAAAADEAAAAAAAAAUQMzMzMzMzBJANDMzMzMzFUA0MzMzMzMVQJmZmZmZmQlAmZmZmZmZEUAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZEUAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZEUCZmZmZmZkJQJmZmZmZmRFAZ2ZmZmZmDkCZmZmZmZkRQGdmZmZmZg5AmZmZmZmZCUAAAAAAAAAUQMzMzMzMzBJAAAAAAAAAFECZmZmZmZkRQGZmZmZmZhBAZmZmZmZmEEBmZmZmZmYQQGZmZmZmZhBAAAAAAAAADEAAAAAAAAAMQAAAAAAAABRAZ2ZmZmZmDkAAAAAAAAAUQAAAAAAAAAxAmZmZmZmZEUBmZmZmZmYQQAAAAAAAABRAZmZmZmZmFkAAAAAAAAAUQJmZmZmZmQlAAAAAAAAAFEBmZmZmZmYWQJmZmZmZmRdAZ2ZmZmZmDkBnZmZmZmYOQDMzMzMzMyFAmZmZmZmZF0BnZmZmZmYOQDQzMzMzMxVAZmZmZmZmEECZmZmZmZkJQAAAAAAAAAxAzMzMzMzMEkBmZmZmZmYQQAAAAAAAAAxAAAAAAAAADEDMzMzMzMwSQAAAAAAAABRAZ2ZmZmZmDkDMzMzMzMwSQJmZmZmZmQlAzMzMzMzMEkCZmZmZmZkRQAAAAAAAABRAAAAAAAAADEBnZmZmZmYOQAAAAAAAAAxAzMzMzMzMEkBnZmZmZmYOQJmZmZmZmRFAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlAZmZmZmZmEEAAAAAAAAAMQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQJmZmZmZmQlAmZmZmZmZEUBnZmZmZmYOQGdmZmZmZg5ANDMzMzMzFUAAAAAAAAAMQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQJmZmZmZmRFAZmZmZmZmEECZmZmZmZkJQJmZmZmZmRdAmZmZmZmZEUCZmZmZmZkJQGdmZmZmZg5AZmZmZmZmFkA0MzMzMzMVQAAAAAAAAAxAZmZmZmZmEEBmZmZmZmYQQJmZmZmZmRFAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAAAAAAAAADEBmZmZmZmYQQJmZmZmZmRdAmZmZmZmZCUCZmZmZmZkJQAAAAAAAABRAAAAAAAAADEA0MzMzMzMVQGZmZmZmZhZAAAAAAAAAFEBnZmZmZmYOQGZmZmZmZhZAmpmZmZmZHUDMzMzMzMwSQGZmZmZmZhBAZmZmZmZmEECZmZmZmZkRQAAAAAAAAAxAAAAAAAAAFECZmZmZmZkJQJmZmZmZmQlANDMzMzMzG0CZmZmZmZkJQMzMzMzMzBJAmZmZmZmZCUCamZmZmZkgQAAAAAAAAAxAmZmZmZmZCUAAAAAAAAAMQGZmZmZmZhZAzMzMzMzMEkCZmZmZmZkRQGdmZmZmZg5AzMzMzMzMEkCZmZmZmZkJQGdmZmZmZg5AZ2ZmZmZmDkBmZmZmZmYQQGZmZmZmZhBAZ2ZmZmZmDkBmZmZmZmYQQAAAAAAAABRAAAAAAAAAFEBnZmZmZmYOQDQzMzMzMxVAmZmZmZmZEUCZmZmZmZkJQGZmZmZmZhxAAAAAAAAADEBmZmZmZmYQQAAAAAAAAAxAmZmZmZmZCUA0MzMzMzMVQGZmZmZmZhBAAAAAAAAAFED+\u002f\u002f\u002f\u002f\u002f\u002f8ZQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQAAAAAAAABRAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlANDMzMzMzFUCZmZmZmZkJQGdmZmZmZg5AmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAZ2ZmZmZmDkAAAAAAAAAMQAAAAAAAAAxAmZmZmZmZEUCZmZmZmZkJQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQDQzMzMzMxVAmZmZmZmZCUBnZmZmZmYOQAAAAAAAAAxAZ2ZmZmZmDkCZmZmZmZkJQAAAAAAAAAxAAAAAAAAADEBnZmZmZmYOQAAAAAAAAAxAAAAAAAAADEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUDMzMzMzMwSQJmZmZmZmQlAAAAAAAAAFEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUBmZmZmZmYcQGZmZmZmZhBAAAAAAAAAFECZmZmZmZkJQAAAAAAAAAxAAAAAAAAADEBnZmZmZmYOQAAAAAAAAAxAmZmZmZmZEUCZmZmZmZkJQJmZmZmZmRFAmZmZmZmZCUCZmZmZmZkJQGZmZmZmZhBAmZmZmZmZCUAAAAAAAAAMQAAAAAAAAAxAZ2ZmZmZmDkBmZmZmZmYQQMzMzMzMzBJAmZmZmZmZCUAAAAAAAAAMQMzMzMzMzBJAAAAAAAAADEDMzMzMzMwSQAAAAAAAABRAmZmZmZmZEUCZmZmZmZkRQJmZmZmZmQlAAAAAAAAADEDMzMzMzMwSQJmZmZmZmRFAmZmZmZmZCUCZmZmZmZkRQJmZmZmZmQlAAAAAAAAADEDMzMzMzMwSQGZmZmZmZhBAmZmZmZmZCUBnZmZmZmYOQJmZmZmZmQlAZ2ZmZmZmDkCZmZmZmZkRQAAAAAAAAAxAmZmZmZmZCUCZmZmZmZkJQDQzMzMzMxVAzMzMzMzMEkBmZmZmZmYQQDQzMzMzMxtAAAAAAAAADEBnZmZmZmYOQGZmZmZmZhZAAAAAAAAADEBnZmZmZmYOQGZmZmZmZhBAmZmZmZmZEUCZmZmZmZkJQGdmZmZmZg5AAAAAAAAADEBnZmZmZmYOQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkXQAAAAAAAAAxANDMzMzMzG0BmZmZmZmYQQAAAAAAAAAxAAAAAAAAADECZmZmZmZkJQAAAAAAAABRAAAAAAAAAFECZmZmZmZkRQJmZmZmZmQlANDMzMzMzFUBnZmZmZmYOQAAAAAAAAAxAAAAAAAAADECZmZmZmZkRQAAAAAAAAAxAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAZmZmZmZmEEBnZmZmZmYOQGZmZmZmZhBAAAAAAAAADEBnZmZmZmYOQAAAAAAAAAxAZ2ZmZmZmDkCZmZmZmZkJQJmZmZmZmQlAmZmZmZmZCUBnZmZmZmYOQGdmZmZmZg5AAAAAAAAADEBmZmZmZmYQQGZmZmZmZhBAmZmZmZmZCUBnZmZmZmYOQAAAAAAAAAxAAAAAAAAADEBmZmZmZmYQQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAmZmZmZmZCUAAAAAAAAAMQJmZmZmZmQlANDMzMzMzFUAAAAAAAAAMQGZmZmZmZhBAmZmZmZmZCUBmZmZmZmYiQJmZmZmZmRFAmZmZmZmZEUCZmZmZmZkJQAAAAAAAABRAZ2ZmZmZmDkBnZmZmZmYOQAAAAAAAAAxAAAAAAAAADEBnZmZmZmYOQJmZmZmZmQlANDMzMzMzFUCZmZmZmZkJQMzMzMzMzBJAZ2ZmZmZmDkBmZmZmZmYQQAAAAAAAABRAzMzMzMzMGEA0MzMzMzMbQAAAAAAAAAxAzMzMzMzMEkDMzMzMzMwYQGdmZmZmZg5AZ2ZmZmZmDkCZmZmZmZkJQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmRFAAAAAAAAAFEAAAAAAAAAUQGZmZmZmZhBAmZmZmZmZCUAAAAAAAAAMQJmZmZmZmRFAZ2ZmZmZmDkBnZmZmZmYOQAAAAAAAAAxAzMzMzMzMEkCZmZmZmZkJQJmZmZmZmQlAZ2ZmZmZmDkAAAAAAAAAMQJmZmZmZmRFAzMzMzMzMGECZmZmZmZkJQJmZmZmZmRFAmZmZmZmZCUAAAAAAAAAMQDMzMzMzMyFAZ2ZmZmZmDkBnZmZmZmYOQGZmZmZmZhBAzMzMzMzMEkCZmZmZmZkJQJmZmZmZmQlAZmZmZmZmEEAAAAAAAAAUQJmZmZmZmQlAmZmZmZmZEUBmZmZmZmYWQJmZmZmZmQlAAAAAAAAAFEBmZmZmZmYQQJmZmZmZmQlAZ2ZmZmZmDkCZmZmZmZkJQAAAAAAAABRAZ2ZmZmZmDkCZmZmZmZkJQAAAAAAAAAxAZmZmZmZmEEBnZmZmZmYOQGZmZmZmZhBAmZmZmZmZCUCZmZmZmZkJQAAAAAAAAAxAmZmZmZmZCUCZmZmZmZkJQGZmZmZmZhBAmZmZmZmZCUBmZmZmZmYQQJmZmZmZmQlAmZmZmZmZEUBnZmZmZmYOQAAAAAAAAAxAAAAAAAAADEAAAAAAAAAMQMzMzMzMzBJAAAAAAAAADEBnZmZmZmYOQJmZmZmZmRFAZmZmZmZmFkBmZmZmZmYQQAAAAAAAAAxAzMzMzMzMEkDMzMzMzMwSQAAAAAAAABRAAAAAAAAADEDMzMzMzMwSQAAAAAAAAAxAZmZmZmZmEEAAAAAAAAAMQJmZmZmZmRdAZ2ZmZmZmDkBmZmZmZmYQQGdmZmZmZg5AZmZmZmZmEEBmZmZmZmYQQAAAAAAAAAxANDMzMzMzFUCZmZmZmZkJQJmZmZmZmQlAZ2ZmZmZmDkBmZmZmZmYQQJmZmZmZmQlA\u002fv\u002f\u002f\u002f\u002f\u002f\u002fGUAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZEUCZmZmZmZkJQGZmZmZmZhBAmZmZmZmZCUBnZmZmZmYOQAAAAAAAABRAAAAAAAAADEBnZmZmZmYOQJmZmZmZmQlAzMzMzMzMGEAAAAAAAAAUQGdmZmZmZg5AmZmZmZmZCUBnZmZmZmYOQDQzMzMzMxtAmZmZmZmZCUAAAAAAAAAMQMzMzMzMzBJAZmZmZmZmEEDMzMzMzMwSQJmZmZmZmRFAmZmZmZmZCUAAAAAAAAAUQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkJQJmZmZmZmQlAZ2ZmZmZmDkCZmZmZmZkJQGdmZmZmZg5AZmZmZmZmEEAAAAAAAAAMQDQzMzMzMxtAZmZmZmZmFkBmZmZmZmYcQAAAAAAAAAxAZmZmZmZmEEA0MzMzMzMVQGdmZmZmZg5AZmZmZmZmEEAAAAAAAAAMQGZmZmZmZhBAmZmZmZmZCUAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZEUBmZmZmZmYQQGZmZmZmZhxAZ2ZmZmZmDkAAAAAAAAAMQJmZmZmZmQlAzMzMzMzMGEAAAAAAAAAMQAAAAAAAAAxAAAAAAAAADEBmZmZmZmYQQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQAAAAAAAAAxAmZmZmZmZCUDMzMzMzMwYQAAAAAAAAAxAAAAAAAAADEBmZmZmZmYQQJmZmZmZmQlAmZmZmZmZCUDMzMzMzMwSQJmZmZmZmRFAAAAAAAAADEBnZmZmZmYOQGdmZmZmZg5AZmZmZmZmEECZmZmZmZkJQAAAAAAAAAxAZmZmZmZmEEBmZmZmZmYQQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlAAAAAAAAADEA0MzMzMzMVQJmZmZmZmRFAAAAAAAAADECZmZmZmZkRQJmZmZmZmQlAmZmZmZmZCUCZmZmZmZkXQJmZmZmZmQlAAAAAAAAADEAAAAAAAAAMQGZmZmZmZhBAAAAAAAAADECZmZmZmZkRQJmZmZmZmQlAAAAAAAAADECZmZmZmZkRQJmZmZmZmQlAAAAAAAAAFEA0MzMzMzMVQGZmZmZmZhBAmZmZmZmZEUA0MzMzMzMbQGdmZmZmZg5AmZmZmZmZEUA0MzMzMzMVQGZmZmZmZhBANDMzMzMzFUAAAAAAAAAUQAAAAAAAABRANDMzMzMzFUDMzMzMzMwSQJmZmZmZmQlAAAAAAAAADEBmZmZmZmYQQMzMzMzMzB5AmZmZmZmZCUA0MzMzMzMbQGdmZmZmZg5AZ2ZmZmZmDkBnZmZmZmYOQGdmZmZmZg5AZmZmZmZmEECZmZmZmZkXQJmZmZmZmQlAmZmZmZmZCUAAAAAAAAAUQJmZmZmZmQlAmZmZmZmZCUAAAAAAAAAMQAAAAAAAAAxAmZmZmZmZCUBmZmZmZmYQQAAAAAAAAAxAAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AZmZmZmZmEEAAAAAAAAAMQGdmZmZmZg5AzMzMzMzMEkAAAAAAAAAUQGdmZmZmZg5AzMzMzMzMEkCZmZmZmZkJQGZmZmZmZhBAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlAmZmZmZmZCUAAAAAAAAAMQGZmZmZmZhBANDMzMzMzG0DMzMzMzMwSQJmZmZmZmQlAAAAAAAAAFECZmZmZmZkXQJmZmZmZmQlAzMzMzMzMEkBmZmZmZmYWQJmZmZmZmRFAZmZmZmZmEEBnZmZmZmYOQGZmZmZmZhBAzMzMzMzMEkCZmZmZmZkJQMzMzMzMzBJAZ2ZmZmZmDkAAAAAAAAAMQJmZmZmZmQlAZ2ZmZmZmDkCZmZmZmZkRQGZmZmZmZhBAAAAAAAAADECZmZmZmZkJQJmZmZmZmQlAmZmZmZmZEUAAAAAAAAAMQGdmZmZmZg5AZmZmZmZmEEBnZmZmZmYOQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AmZmZmZmZCUAAAAAAAAAUQGdmZmZmZg5AmZmZmZmZCUD+\u002f\u002f\u002f\u002f\u002f\u002f8ZQAAAAAAAAAxAZ2ZmZmZmDkCZmZmZmZkRQGdmZmZmZg5AzMzMzMzMEkAAAAAAAAAMQAAAAAAAAAxAAAAAAAAADEDMzMzMzMwSQJmZmZmZmQlAAAAAAAAADEBnZmZmZmYOQGZmZmZmZhBAmZmZmZmZCUCZmZmZmZkJQDMzMzMzMyRAAAAAAAAADEBmZmZmZmYQQGZmZmZmZhBAMzMzMzMzIUCamZmZmZkgQGdmZmZmZg5AZ2ZmZmZmDkCZmZmZmZkRQGZmZmZmZhBA\u002fv\u002f\u002f\u002f\u002f\u002f\u002fGUCZmZmZmZkJQDQzMzMzMxVAmZmZmZmZF0BmZmZmZmYQQMzMzMzMzBJAAAAAAAAADEBmZmZmZmYQQAAAAAAAAAxAmZmZmZmZEUBmZmZmZmYWQDQzMzMzMxtAmZmZmZmZEUCZmZmZmZkXQGdmZmZmZg5AAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AAAAAAAAAFEBmZmZmZmYQQJmZmZmZmRFAAAAAAAAADEDMzMzMzMwSQAAAAAAAAAxAzMzMzMzMEkCamZmZmZkdQGdmZmZmZg5AmZmZmZmZCUBmZmZmZmYQQJmZmZmZmRFAmZmZmZmZCUCZmZmZmZkRQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAZmZmZmZmEECZmZmZmZkJQJmZmZmZmQlAzMzMzMzMEkAAAAAAAAAUQGdmZmZmZg5AmZmZmZmZCUCZmZmZmZkXQGdmZmZmZg5AAAAAAAAADECamZmZmZkjQDQzMzMzMxVAZ2ZmZmZmDkAAAAAAAAAMQGdmZmZmZg5AmZmZmZmZEUAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUAAAAAAAAAUQGdmZmZmZg5AmZmZmZmZF0BmZmZmZmYQQJmZmZmZmQlAmZmZmZmZCUA0MzMzMzMVQGdmZmZmZg5AAAAAAAAAFEA0MzMzMzMVQJmZmZmZmQlAzMzMzMzMHkAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUBmZmZmZmYWQJmZmZmZmQlAZmZmZmZmFkCZmZmZmZkRQGdmZmZmZg5AmZmZmZmZEUBmZmZmZmYQQJqZmZmZmR1AAAAAAAAADEBmZmZmZmYQQGdmZmZmZg5AAAAAAAAADEAAAAAAAAAUQAAAAAAAABRAZ2ZmZmZmDkDMzMzMzMwSQGdmZmZmZg5AmZmZmZmZEUCZmZmZmZkJQJmZmZmZmQlAAAAAAAAADEAAAAAAAAAMQJmZmZmZmQlAmZmZmZmZCUDMzMzMzMwSQGdmZmZmZg5AmZmZmZmZCUCZmZmZmZkXQAAAAAAAABRAZ2ZmZmZmDkDMzMzMzMwSQAAAAAAAAAxAAAAAAAAADEAAAAAAAAAMQJmZmZmZmQlAAAAAAAAADECZmZmZmZkJQGdmZmZmZg5AZmZmZmZmEECZmZmZmZkJQAAAAAAAAAxAAAAAAAAADECZmZmZmZkRQAAAAAAAABRAmZmZmZmZCUAAAAAAAAAUQP7\u002f\u002f\u002f\u002f\u002f\u002fxlAAAAAAAAADEA="}},"mode":"markers","name":"\u898f\u6a21 3.0\u20135.4","x":{"dtype":"f8","bdata":"mpmZmZmZ+T9mZmZmZmYUwAAAAAAAABbAMzMzMzMzGcAzMzMzMzP7v5qZmZmZmQVAzczMzMzMEsCamZmZmZkdQJqZmZmZmbm\u002fmpmZmZmZHcDNzMzMzMz0P5qZmZmZmQ1AmpmZmZmZ8b8AAAAAAAD4PwAAAAAAAOA\u002fZmZmZmZmIsBmZmZmZmYWQAAAAAAAABBAZmZmZmZmFEDNzMzMzMwMwDMzMzMzMwvAZmZmZmZmK0BmZmZmZmYcwGZmZmZmZhrAzczMzMzMFsAzMzMzMzPTP83MzMzMzOw\u002fZmZmZmZm5j8zMzMzMzMHQJqZmZmZmem\u002fZmZmZmZmGMBmZmZmZmYGQAAAAAAAAB7AmpmZmZmZ2b9mZmZmZmYUwAAAAAAAABDAAAAAAAAABMDNzMzMzMwawGZmZmZmZgbAmpmZmZmZ6b+amZmZmZn5v83MzMzMzBhAZmZmZmZmFMAAAAAAAAAawAAAAAAAACHAmpmZmZmZ+T+amZmZmZnJvzMzMzMzM+M\u002fAAAAAAAAGMCamZmZmZkfwAAAAAAAAPC\u002fmpmZmZmZyT8AAAAAAAAIwGZmZmZmZhrAAAAAAAAAAEAAAAAAAADwP2ZmZmZmZhjAAAAAAAAABMDNzMzMzMwMQAAAAAAAABDAMzMzMzMz078zMzMzMzMiwGZmZmZmZua\u002fMzMzMzMz0z9mZmZmZmYWwJqZmZmZmRXAMzMzMzMzH8BmZmZmZmb+v5qZmZmZmfG\u002fAAAAAAAAI8BmZmZmZmb2v5qZmZmZmem\u002fzczMzMzMEsAzMzMzMzMXwDMzMzMzMxPAzczMzMzMEEAAAAAAAAAwwDMzMzMzMxVAmpmZmZmZyT\u002fNzMzMzMwgwJqZmZmZmQnAMzMzMzMzIMCamZmZmZkRQJqZmZmZmQ3AZmZmZmZmFsAAAAAAAAAQwGZmZmZmZuY\u002fMzMzMzMzGcDNzMzMzMwIwGZmZmZmZg7AAAAAAAAA8L8AAAAAAAAWwGZmZmZmZgrAAAAAAAAAAIBmZmZmZmYawAAAAAAAAAzAAAAAAAAADMAzMzMzMzMXwAAAAAAAABRAmpmZmZmZE8AAAAAAAAAQwAAAAAAAABJAzczMzMzM\u002fL+amZmZmZnxP2ZmZmZmZgrAmpmZmZmZDcDNzMzMzMwYwGZmZmZmZh7AZmZmZmZmGMAAAAAAAAAcwGZmZmZmZhjAMzMzMzMzG8AAAAAAAAAQQJqZmZmZmck\u002fZmZmZmZmFsAAAAAAAADwP2ZmZmZmZhbAAAAAAAAAEkCamZmZmZnZP5qZmZmZmQ3AmpmZmZmZBcCamZmZmZnJP5qZmZmZmcm\u002fmpmZmZmZ2T\u002fNzMzMzMwUQAAAAAAAAPi\u002fmpmZmZmZ6b+amZmZmZm5P5qZmZmZmRPAZmZmZmZmFMBmZmZmZmYcwM3MzMzMzBTAZmZmZmZm\u002fr8AAAAAAADwvzMzMzMzMwvAmpmZmZmZuT8zMzMzMzMRQM3MzMzMzB5AmpmZmZmZG0AzMzMzMzP7P83MzMzMzBBAMzMzMzMzFUAzMzMzMzMVwJqZmZmZmem\u002fzczMzMzMEECamZmZmZnJv83MzMzMzBBAmpmZmZmZ2b9mZmZmZmYUQJqZmZmZmRNAMzMzMzMzFUBmZmZmZmYCwAAAAAAAABzAzczMzMzMEkBmZmZmZmYQQJqZmZmZmRNAzczMzMzMGECamZmZmZkXwDMzMzMzM9M\u002fMzMzMzMz4z+amZmZmZm5P5qZmZmZmbk\u002fMzMzMzMz4z+amZmZmZm5PwAAAAAAABRAMzMzMzMzEcAzMzMzMzPjP2ZmZmZmZvY\u002fmpmZmZmZFUBmZmZmZmYCQM3MzMzMzBRAzczMzMzMFEAAAAAAAAAIwJqZmZmZmfm\u002fMzMzMzMzF0DNzMzMzMwlwJqZmZmZmbk\u002fAAAAAAAAEkDNzMzMzMwiwDMzMzMzM9O\u002fmpmZmZmZH8CamZmZmZkJwDMzMzMzMwvAAAAAAAAAEsCamZmZmZkhwGZmZmZmZhzAAAAAAAAA+L8zMzMzMzMbwDMzMzMzMxPAAAAAAAAABEBmZmZmZmb2P5qZmZmZmRfAmpmZmZmZEcAAAAAAAAAiwDMzMzMzM\u002fO\u002fMzMzMzMz07+amZmZmZn5PzMzMzMzMyHAAAAAAAAAFsCamZmZmZm5vzMzMzMzMxHAZmZmZmZmGMBmZmZmZmYaQDMzMzMzM9O\u002fMzMzMzMz0z9mZmZmZmYWwGZmZmZmZhZAZmZmZmZmBsAAAAAAAADgP5qZmZmZmSLAmpmZmZmZGcAAAAAAAAAawM3MzMzMzBZAzczMzMzMIMAzMzMzMzMDwDMzMzMzMxnAzczMzMzM9D+amZmZmZn5P5qZmZmZmfm\u002fAAAAAAAAAMDNzMzMzMz0v83MzMzMzOy\u002fAAAAAAAAI8AzMzMzMzPTv83MzMzMzOy\u002fMzMzMzMz+7\u002fNzMzMzMwYwAAAAAAAAAAAzczMzMzMHkDNzMzMzMweQJqZmZmZmfG\u002fAAAAAAAAEMDNzMzMzMwEwJqZmZmZmRNAmpmZmZmZyT9mZmZmZmYYwM3MzMzMzPw\u002fmpmZmZmZGcAAAAAAAAAAAAAAAAAAACHAMzMzMzMzB0CamZmZmZnJv2ZmZmZmZhbAAAAAAAAABMBmZmZmZmYQwDMzMzMzM\u002fs\u002fzczMzMzMIMAAAAAAAAAhwJqZmZmZmSDAMzMzMzMzIcBmZmZmZmYgwM3MzMzMzBzAzczMzMzMJ8BmZmZmZmbmP2ZmZmZmZua\u002fMzMzMzMzEUAzMzMzMzPjPzMzMzMzMx\u002fAZmZmZmZmIcBmZmZmZmYQQM3MzMzMzAxAMzMzMzMzC0AzMzMzMzMZwAAAAAAAABrAZmZmZmZmGsBmZmZmZmYiwAAAAAAAABDAzczMzMzMEMBmZmZmZmYhwM3MzMzMzBzAZmZmZmZm5r8AAAAAAAAYwJqZmZmZmck\u002fmpmZmZmZ6T+amZmZmZnpv83MzMzMzCLAzczMzMzM7L8zMzMzMzP7vwAAAAAAACDAmpmZmZmZ8T+amZmZmZnZP2ZmZmZmZgbAmpmZmZmZE8DNzMzMzMwMwAAAAAAAABDAZmZmZmZmCsAAAAAAAAAQwDMzMzMzM\u002fO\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\u002fO\u002fzczMzMzMBMCamZmZmZktwM3MzMzMzCnAmpmZmZmZBcAAAAAAAAAmwDMzMzMzM\u002fO\u002fmpmZmZmZJsCamZmZmZkrwAAAAAAAABrAzczMzMzMEMDNzMzMzMwYwDMzMzMzMyPAzczMzMzMEsAzMzMzMzMpwDMzMzMzMw\u002fAzczMzMzMFsAAAAAAAADgv5qZmZmZmQ3AMzMzMzMzFUAAAAAAAAAlwJqZmZmZmfG\u002fZmZmZmZmEMBmZmZmZmYOwAAAAAAAACvAZmZmZmZmIMDNzMzMzMwiwAAAAAAAABbAZmZmZmZmI8AAAAAAAAAEwAAAAAAAACzAzczMzMzM\u002fD+amZmZmZkmwM3MzMzMzB7AMzMzMzMzLMCamZmZmZkNwJqZmZmZmSjAZmZmZmZmDsBmZmZmZmYqwM3MzMzMzBDAmpmZmZmZAcDNzMzMzMwnwM3MzMzMzCDAZmZmZmZmIcBmZmZmZmb+vwAAAAAAACfAAAAAAAAAJ8CamZmZmZkFQJqZmZmZmSjAmpmZmZmZJ8AAAAAAAAAAQM3MzMzMzCfAZmZmZmZmK8AAAAAAAAAQwAAAAAAAAAzAzczMzMzMEMDNzMzMzMwnwGZmZmZmZhDAZmZmZmZmLMDNzMzMzMwAwJqZmZmZmQnAAAAAAAAAJcAzMzMzMzMrwDMzMzMzMxHAAAAAAAAAHsCamZmZmZkTwGZmZmZmZgbAZmZmZmZmLcAAAAAAAAAhwJqZmZmZmSvAZmZmZmZmBsAzMzMzMzMqwM3MzMzMzCnAMzMzMzMzLMAAAAAAAAAowAAAAAAAABLAmpmZmZmZH8CamZmZmZnZPzMzMzMzMxHAzczMzMzMDMCamZmZmZkTwAAAAAAAAAzAAAAAAAAAEMAzMzMzMzMRwDMzMzMzMyjAMzMzMzMzEcAAAAAAAAAMwM3MzMzMzBrAZmZmZmZmLMDNzMzMzMwMwGZmZmZmZiPAzczMzMzMI8CamZmZmZn5v83MzMzMzBbAmpmZmZmZyb8zMzMzMzMLwJqZmZmZmQnAmpmZmZmZHcCamZmZmZkBwDMzMzMzMyvAAAAAAAAADMCamZmZmZkpwM3MzMzMzCXAZmZmZmZmIsDNzMzMzMwowJqZmZmZmSvAAAAAAAAAIMDNzMzMzMz8vwAAAAAAACrAAAAAAAAAGMBmZmZmZmYGwGZmZmZmZhDAmpmZmZmZHcAAAAAAAAD4v2ZmZmZmZgLAmpmZmZmZBcDNzMzMzMwIwM3MzMzMzC\u002fAmpmZmZmZIMAzMzMzMzMHwDMzMzMzMx\u002fAmpmZmZmZJ8AAAAAAAAAMwM3MzMzMzCzAmpmZmZmZCcDNzMzMzMwYwM3MzMzMzBTAZmZmZmZmLsDNzMzMzMwIwGZmZmZmZh7AMzMzMzMzK8AAAAAAAAAtwAAAAAAAAPA\u002fZmZmZmZmJcCamZmZmZkJwAAAAAAAACPAMzMzMzMzK8AzMzMzMzMbwDMzMzMzMw\u002fAAAAAAAAAIcBmZmZmZmb+vwAAAAAAAC3AZmZmZmZmBsCamZmZmZkbwM3MzMzMzCzAZmZmZmZmJ8AAAAAAAAAlwAAAAAAAABzAMzMzMzMzA8DNzMzMzMwcwDMzMzMzMx3AzczMzMzM7L8zMzMzMzMswAAAAAAAACLAZmZmZmZmFsDNzMzMzMwrwM3MzMzMzATAAAAAAAAANMAzMzMzMzMowGZmZmZmZijAZmZmZmZm9r9mZmZmZmYOwGZmZmZmZiHAMzMzMzMzB8CamZmZmZkZwDMzMzMzMxvAzczMzMzMCMCamZmZmZkNwM3MzMzMzAjAAAAAAAAACMAAAAAAAAAvwJqZmZmZmQHAzczMzMzMEsDNzMzMzMwkwJqZmZmZmSfAzczMzMzMGsDNzMzMzMwlwGZmZmZmZgbAAAAAAAAAEsBmZmZmZmYjwAAAAAAAACfAzczMzMzMJMAAAAAAAIAwwJqZmZmZmS\u002fAmpmZmZmZEcAAAAAAAAAewGZmZmZmZiPAZmZmZmZmKsDNzMzMzMwlwGZmZmZmZi3AmpmZmZmZE0BmZmZmZmYtwGZmZmZmZijAmpmZmZmZFcCamZmZmZkFwDMzMzMzMw\u002fAmpmZmZmZDcCamZmZmZkhwDMzMzMzMw\u002fAzczMzMzMLMAzMzMzMzMTwDMzMzMzMyvAZmZmZmZmGMCamZmZmZkBwM3MzMzMzCjAAAAAAAAALcDNzMzMzMwAwGZmZmZmZivAAAAAAAAAIsAzMzMzMzP7v5qZmZmZmfG\u002fzczMzMzMK8CamZmZmZkNQM3MzMzMzCnAAAAAAAAAIcCamZmZmZkJwM3MzMzMzCrAAAAAAAAAGsAAAAAAAAAlwJqZmZmZmfm\u002fMzMzMzMzI8AAAAAAAAAqwDMzMzMzMwdAmpmZmZmZJMBmZmZmZmb2v83MzMzMTDLAMzMzMzMzJMBmZmZmZmYewDMzMzMzMx\u002fAAAAAAAAAFsCamZmZmZktwM3MzMzMzAzAzczMzMzMFMBmZmZmZmYYwM3MzMzMzCbAMzMzMzMzGcDNzMzMzMwEwM3MzMzMzAzAZmZmZmZmDsDNzMzMzMwuwGZmZmZmZg7AzczMzMzMDMAzMzMzMzMpwAAAAAAAAC7AZmZmZmZm9j+amZmZmZn5vwAAAAAAABJAZmZmZmZmKMBmZmZmZmYhQDMzMzMzMx3AMzMzMzMzIcAAAAAAAADwP83MzMzMzCDAzczMzMzMIMAAAAAAAAAhwM3MzMzMzAzAAAAAAAAAIcAzMzMzMzMkwM3MzMzMzBzAzczMzMzMBMCamZmZmZkbwM3MzMzMzBDAAAAAAAAAGsAAAAAAAAAswAAAAAAAACHAzczMzMzMFsCamZmZmZkvwDMzMzMzMybAAAAAAAAACMBmZmZmZmYmwAAAAAAAACHAmpmZmZmZIcCamZmZmZkZwM3MzMzMzBZAZmZmZmZm9r8AAAAAAAAwwDMzMzMzMwfAAAAAAAAAIcAzMzMzMzMLwGZmZmZmZiDAmpmZmZmZLsAAAAAAAADwvwAAAAAAACrAzczMzMzMLsBmZmZmZmYWwDMzMzMzMw\u002fAMzMzMzMzF8CamZmZmZkdwM3MzMzMzATAmpmZmZmZJMDNzMzMzMwawDMzMzMzMxvAMzMzMzMzLsAzMzMzMzPjv2ZmZmZmZhzAZmZmZmZmHsCamZmZmZkFwJqZmZmZmR3AzczMzMzMLMAAAAAAAAAMwDMzMzMzMxHAMzMzMzMzLsCamZmZmZnxvwAAAAAAAC\u002fAzczMzMzMHEAzMzMzMzMtwAAAAAAAACDAZmZmZmZmI8AzMzMzMzMdwGZmZmZmZhzAZmZmZmZmBsAAAAAAAAAAwDMzMzMzMwtAzczMzMzMCMDNzMzMzMwUwJqZmZmZmfm\u002fzczMzMzMKsAAAAAAAAAtwJqZmZmZmSHAAAAAAAAAL8CamZmZmZkRwDMzMzMzMyTAzczMzMzMLcAzMzMzMzMgwJqZmZmZmSbAzczMzMzMKcBmZmZmZmb+v2ZmZmZmZv6\u002fAAAAAAAAMMCamZmZmZkZwDMzMzMzMx\u002fAMzMzMzMzJsCamZmZmZkqwGZmZmZmZiHAMzMzMzMzA8AzMzMzMzMhwM3MzMzMzPS\u002fmpmZmZmZIMDNzMzMzMzsv83MzMzMzCDAMzMzMzMzHcCamZmZmZkswJqZmZmZmRvAmpmZmZmZEcBmZmZmZmYKwM3MzMzMzADAmpmZmZmZAcBmZmZmZmb+vzMzMzMzMxHAmpmZmZmZIcDNzMzMzMwIwGZmZmZmZgbAAAAAAAAABMDNzMzMzMwMwDMzMzMzMyfAmpmZmZmZCcAzMzMzMzMLwGZmZmZmZi3AzczMzMzMIMAAAAAAAAAIwJqZmZmZmcm\u002fzczMzMzML8AzMzMzMzMwwJqZmZmZmSXAZmZmZmZmFMAAAAAAAAAAwJqZmZmZmQXAzczMzMzMDMAzMzMzMzMfwAAAAAAAABTAMzMzMzMzHcAzMzMzMzMRwAAAAAAAAB7AZmZmZmZm9r+amZmZmZkuwM3MzMzMzELAmpmZmZmZKsBmZmZmZmbmPzMzMzMzMx\u002fAmpmZmZmZHcAzMzMzMzMgwAAAAAAAACDAMzMzMzMzC8AAAAAAAAAUwAAAAAAAABDAmpmZmZmZG8CamZmZmZkFwGZmZmZmZiHAMzMzMzMzA8AzMzMzMzPjP5qZmZmZmS7AmpmZmZmZAcAAAAAAAAAewM3MzMzMzCzAMzMzMzMzH8BmZmZmZmYiwJqZmZmZmSbAMzMzMzMzKMAAAAAAAAAcwAAAAAAAAACAmpmZmZmZ+b\u002fNzMzMzMz8v2ZmZmZmZivAmpmZmZmZE8BmZmZmZqZCwDMzMzMzMyDAmpmZmZmZIMBmZmZmZmYCwAAAAAAAAATAzczMzMzMLMDNzMzMzMwgwJqZmZmZmQXAMzMzMzMzJ8DNzMzMzMwmwDMzMzMzM+O\u002fAAAAAAAAMMCamZmZmZkswJqZmZmZmS7AAAAAAAAA+L9mZmZmZmYpwGZmZmZmZhrAmpmZmZmZK8CamZmZmZkswGZmZmZmZhjAAAAAAAAAHMAAAAAAAAAhwM3MzMzMzBjAMzMzMzMzKsDNzMzMzMwpwGZmZmZmZhrAzczMzMzM\u002fL\u002fNzMzMzMwWwM3MzMzMzCXAAAAAAAAA8L9mZmZmZmYiwGZmZmZmZifAAAAAAAAAJsAzMzMzMzMjwAAAAAAAACHAzczMzMzMJ8CamZmZmZkNwGZmZmZmZirAZmZmZmZmL8AAAAAAAAAQwJqZmZmZmfm\u002fZmZmZmZmGsDNzMzMzMwgwAAAAAAAACnAMzMzMzMzK8AzMzMzMzMqwAAAAAAAABzAMzMzMzMzKcAAAAAAAAAqwDMzMzMzMzBAMzMzMzMzIcBmZmZmZmYjwDMzMzMzMx3AMzMzMzMzJsAzMzMzMzMmwAAAAAAAACfAMzMzMzOzQ8AAAAAAAAAIQGZmZmZmZinAmpmZmZmZKcAAAAAAAAAcwAAAAAAAgDjAZmZmZmZmGMAAAAAAAAAAwM3MzMzMzAzAZmZmZmZmKsAzMzMzMzMqwGZmZmZmZirAMzMzMzMzKsAAAAAAAAArwDMzMzMzMyvAZmZmZmZmKsAzMzMzMzMswDMzMzMzM\u002fu\u002fMzMzMzMzQ8DNzMzMzMwrwGZmZmZmZivAmpmZmZmZK8AAAAAAAAArwJqZmZmZWUPAZmZmZmZm5j\u002fNzMzMzMwrwM3MzMzMzCvAAAAAAAAALMAAAAAAAAAjwGZmZmZmZhBAAAAAAAAALMBmZmZmZmYqwGZmZmZmZivAmpmZmZmZKsCamZmZmZkrwJqZmZmZmSDAzczMzMzMKcAzMzMzMzMqwJqZmZmZmSvAzczMzMzMLMAAAAAAAAAnwAAAAAAAAB7AMzMzMzMzHcBmZmZmZmYQQJqZmZmZmRnAMzMzMzMzB0DNzMzMzMwywDMzMzMzMyvAzczMzMzMJ8AzMzMzMzMLQAAAAAAAAADAMzMzMzMzC0AAAAAAAIAwwM3MzMzMzAhAMzMzMzOzMMAzMzMzM7M4QJqZmZmZmSzAMzMzMzMzK8AAAAAAAAAIwJqZmZmZmSzAZmZmZmZmLMCamZmZmZkswAAAAAAAAC3AzczMzMzMI8BmZmZmZmYswJqZmZmZmSrAmpmZmZmZI8DNzMzMzMwvwM3MzMzMzOy\u002fMzMzMzMzKsCamZmZmZkdQGZmZmZmZva\u002fMzMzMzMzLMCamZmZmZkrwAAAAAAAACzAzczMzMzMDEAzMzMzMzMZwGZmZmZmZhTAmpmZmZmZKsAzMzMzMzMfwDMzMzMzMxnAZmZmZmZmBsDNzMzMzMwUwAAAAAAAACLAMzMzMzMzHcAAAAAAAAAewJqZmZmZmRXAzczMzMzMFMCamZmZmZnZPwAAAAAAAPi\u002fmpmZmZmZMsAzMzMzMzMPQDMzMzMzMwdAMzMzMzMzKsDNzMzMzMwMQAAAAAAAAB7AMzMzMzMzD0CamZmZmZkgwAAAAAAAACDAMzMzMzMzC0BmZmZmZmYGwM3MzMzMzC3AmpmZmZmZFcAzMzMzM7NDwJqZmZmZmck\u002fZmZmZmZmLcCamZmZmZkrwM3MzMzMzAjAzczMzMzMDEDNzMzMzMwtwJqZmZmZmRNAZmZmZmZmEEAzMzMzMzMVQAAAAAAAAACAzczMzMzMIsAAAAAAAAAYwJqZmZmZmSvAMzMzMzMzIMAzMzMzMzPTP2ZmZmZmZg5AZmZmZmZmGECamZmZmZkRQAAAAAAAACPAAAAAAAAAEkDNzMzMzMwIQDMzMzMzMxFAZmZmZmZmEEAAAAAAAAAQQDMzMzMzMxdAAAAAAAAAGkAAAAAAAAAMQDMzMzMzMxNAmpmZmZmZ+T9mZmZmZmYUQM3MzMzMzPQ\u002fzczMzMzMEkDNzMzMzMz8PwAAAAAAABJAmpmZmZmZDUAzMzMzMzMHQGZmZmZmZgpAMzMzMzMzE0AzMzMzMzMPQGZmZmZmZv4\u002fmpmZmZmZE0AAAAAAAAAIQAAAAAAAABxAmpmZmZmZDUCamZmZmZkNQJqZmZmZmRNAZmZmZmZmCkBmZmZmZmYiQDMzMzMzMxFAzczMzMzMCEBmZmZmZmb+P83MzMzMzAhAMzMzMzMzA0DNzMzMzMz0P2ZmZmZmZhJAAAAAAAAADEDNzMzMzMwEQAAAAAAAABRAmpmZmZmZE0AAAAAAAAAIQM3MzMzMzOw\u002fzczMzMzMDEAAAAAAAAAMQJqZmZmZmRNAZmZmZmZmEEDNzMzMzMwMQJqZmZmZmRFAMzMzMzMzG0CamZmZmZkNQAAAAAAAABBAAAAAAAAAFEBmZmZmZmYWQAAAAAAAAAxAMzMzMzMzE0AAAAAAAAAEQGZmZmZmZgpAZmZmZmZmAkBmZmZmZmYOQDMzMzMzMxVAmpmZmZmZGUAzMzMzMzMPQGZmZmZmZhBAzczMzMzMCEAAAAAAAAAnQM3MzMzMzBpAAAAAAAAACECamZmZmZkXQDMzMzMzMxtAZmZmZmZmEkAzMzMzMzMVQDMzMzMzMwNAAAAAAAAAAEDNzMzMzMwaQGZmZmZmZhZAmpmZmZmZ+T9mZmZmZmYiQDMzMzMzMxtAAAAAAAAAGkAAAAAAAAAgQJqZmZmZmbk\u002fZmZmZmZmGEAAAAAAAAAaQAAAAAAAABBAAAAAAAAAHEAAAAAAAAAEQAAAAAAAABhAAAAAAAAAFEAAAAAAAAASQM3MzMzMzBZAzczMzMzMFEAAAAAAAAAYQJqZmZmZmcm\u002fzczMzMzMFkDNzMzMzMwYQGZmZmZmZhhAmpmZmZmZGUBmZmZmZmYWQDMzMzMzMwPAmpmZmZmZ8T\u002fNzMzMzMwAwM3MzMzMzBJAmpmZmZmZDUCamZmZmZn5P83MzMzMzBZAMzMzMzMz07\u002fNzMzMzMwaQGZmZmZmZiBAMzMzMzMzKUAzMzMzMzMDQDMzMzMzMw9AMzMzMzMzF0DNzMzMzMwWQJqZmZmZmdm\u002fAAAAAAAAIkDNzMzMzMwWQJqZmZmZmR1AMzMzMzMzH0AzMzMzMzMXQAAAAAAAABZAMzMzMzMzFUA="},"y":{"dtype":"f8","bdata":"mpmZmZmZ+T8zMzMzMzMdQAAAAAAAACJAAAAAAAAAIkAAAAAAAAAMQM3MzMzMzB7AMzMzMzMzHUBmZmZmZmYKwM3MzMzMzBrAAAAAAAAAJEDNzMzMzMwEQJqZmZmZmSXAAAAAAAAAAEAAAAAAAAAjwGZmZmZmZiZAAAAAAAAAJEAzMzMzMzMdwAAAAAAAACLAZmZmZmZmDsAAAAAAAAAQQDMzMzMzMxlAZmZmZmZmR8DNzMzMzMwnQGZmZmZmZh5AZmZmZmZmJkCamZmZmZkZwM3MzMzMzBZAmpmZmZmZLEBmZmZmZmYiwJqZmZmZmSVAzczMzMzMJUBmZmZmZmYhwGZmZmZmZi1AMzMzMzMzJ0AzMzMzMzMdQGZmZmZmZhRAMzMzMzMzA0DNzMzMzMwoQM3MzMzMzBZAAAAAAAAAIUBmZmZmZmYmQM3MzMzMzBbAZmZmZmZmJ0AzMzMzMzMpQAAAAAAAACZAmpmZmZmZIMDNzMzMzMwYwM3MzMzMzOw\u002fzczMzMzMBEBmZmZmZmYaQGZmZmZmZiNAzczMzMzMCEAzMzMzMzMgQDMzMzMzMxdAAAAAAAAAIsCamZmZmZkiwJqZmZmZmSlAmpmZmZmZyT9mZmZmZmYOwAAAAAAAAAxAMzMzMzMzEUCamZmZmZkfQM3MzMzMzCdAAAAAAAAAHMCamZmZmZkfQDMzMzMzMytAmpmZmZmZKEDNzMzMzMwIwM3MzMzMzBjAAAAAAAAAKkDNzMzMzMwgwM3MzMzMzB7AmpmZmZmZDUCamZmZmZkiQAAAAAAAAAhAmpmZmZmZJcCamZmZmZkwQJqZmZmZGTrAMzMzMzMzG0CamZmZmZkiQDMzMzMzMw\u002fAmpmZmZmZJkBmZmZmZmYkwJqZmZmZmbk\u002fZmZmZmZmJ0AzMzMzMzMmQM3MzMzMzCTAMzMzMzMzIUDNzMzMzMwjQM3MzMzMzABAAAAAAAAA+D\u002fNzMzMzMwnQM3MzMzMzCFAzczMzMzMJUAzMzMzMzMiQAAAAAAAACpAMzMzMzMzKUBmZmZmZmYqQJqZmZmZmQ3AZmZmZmZmEkDNzMzMzMwpQGZmZmZmZgLAzczMzMzMAECamZmZmZkkwDMzMzMzMxVAMzMzMzMzC0DNzMzMzMwqQM3MzMzMzC1AmpmZmZmZK0AAAAAAAAAuQJqZmZmZmSxAAAAAAAAALkDNzMzMzMwhwM3MzMzMzCZAzczMzMzMJ0AzMzMzMzMnQM3MzMzMzClAMzMzMzMzC8CamZmZmZkmQJqZmZmZmSdAMzMzMzMzC0AAAAAAAAAmQM3MzMzMzCZAzczMzMzMEECamZmZmZkiwJqZmZmZmRHAzczMzMzMEsDNzMzMzMwmQDMzMzMzM\u002fO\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\u002fQAAAAAAAgEFAzczMzMxMQUAzMzMzM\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"},"type":"scatter"},{"customdata":{"dtype":"f8","bdata":"zczMzMzMGEAAAAAAAAAWQAAAAAAAABZAZmZmZmZmGEBmZmZmZmYaQM3MzMzMzBZAZmZmZmZmFkA="},"hovertemplate":"\u898f\u6a21 %{customdata:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#e34948","line":{"color":"white","width":1},"size":13},"mode":"markers+text","name":"\u898f\u6a21 5.5 \u4ee5\u4e0a","text":["6.2","5.5","5.5","6.1","6.6","5.7","5.6"],"textposition":"middle right","x":{"dtype":"f8","bdata":"AAAAAAAAAACamZmZmZkbwGZmZmZmZiLAAAAAAAAAKMDNzMzMzMwkwJqZmZmZmRFAMzMzMzMzD0A="},"y":{"dtype":"f8","bdata":"AAAAAAAAAACamZmZmZkkQGZmZmZmZjNAMzMzMzOzNkAAAAAAAAAtQAAAAAAAgDLAmpmZmZmZNcA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"\u5f80\u6771\uff08\u516c\u91cc\uff0c\u4ee5 Amatrice \u5730\u9707\u70ba\u539f\u9ede\uff09"},"range":[-62,62],"dtick":20,"constrain":"domain"},"yaxis":{"title":{"text":"\u5f80\u5317\uff08\u516c\u91cc\uff09"},"range":[-62,62],"dtick":20,"scaleanchor":"x","constrain":"domain"},"font":{"size":13},"margin":{"l":60,"r":20,"t":50,"b":40},"legend":{"orientation":"h","y":-0.18},"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#4a3aa7","#e34948"],"hovermode":"x unified","title":{"text":"Amatrice \u4e4b\u5f8c\u4e94\u500b\u6708\uff1a\u6bcf\u500b\u9ede\u662f\u4e00\u9846\u5730\u9707\u7684\u9707\u592e"},"height":600},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('7bb8c738-7b5f-4205-8f3b-404fc351b660');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div></div>
+</div>
+<p>這張圖有兩件事值得注意：小地震比大地震多很多，而且大家擠在一起。接下來一件一件看。</p>
+</section>
+<section class="museum-section section-theory" id="gutenbergrichter">
+<h2>0.2 規律一：小地震很多，大地震很少（Gutenberg–Richter 律）<a class="headerlink" href="#gutenbergrichter" title="Link to this heading">#</a></h2>
+<p>數一數 1990 到 2011 年，義大利與周圍的地震：</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"><div style="height:380px; width:100%;"> <script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script> <div class="plotly-graph-div" id="250feb8b-0cd5-4f85-8249-68fcd1777431" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("250feb8b-0cd5-4f85-8249-68fcd1777431")) {                    Plotly.newPlot(                        "250feb8b-0cd5-4f85-8249-68fcd1777431",                        [{"marker":{"color":"#2a78d6"},"text":["17,563","6,015","1,990","638","175","40"],"textposition":"outside","x":["2.5 \u4ee5\u4e0a","3.0 \u4ee5\u4e0a","3.5 \u4ee5\u4e0a","4.0 \u4ee5\u4e0a","4.5 \u4ee5\u4e0a","5.0 \u4ee5\u4e0a"],"y":{"dtype":"f8","bdata":"AAAAAMAm0UAAAAAAAH+3QAAAAAAAGJ9AAAAAAADwg0AAAAAAAOBlQAAAAAAAAERA"},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"yaxis":{"type":"log","title":{"text":"\u9846\u6578\uff08\u6bcf\u683c\u5dee\u5341\u500d\uff09"},"range":[1,4.7]},"xaxis":{"title":{"text":"\u898f\u6a21"}},"font":{"size":13},"margin":{"l":60,"r":20,"t":50,"b":40},"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#4a3aa7","#e34948"],"hovermode":"x unified","title":{"text":"1990\u20132011 \u5e74\uff1a\u898f\u6a21\u8d8a\u5927\uff0c\u9846\u6578\u8d8a\u5c11"},"height":380,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('250feb8b-0cd5-4f85-8249-68fcd1777431');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div></div>
+</div>
+<p>規模 3 以上有 6,015 顆，規模 4 以上剩 638 顆。<strong>規模每加 1，數量大約剩十分之一。</strong> 全世界幾乎都這樣，這個規律叫 <strong>Gutenberg–Richter 律</strong>，簡稱 <strong>GR 律</strong>，以兩位地震學家命名。</p>
+<p>「大約剩十分之一」的精確程度，用一個數字 <strong>b 值</strong>表示。b 等於 1，剛好剩十分之一；b 比 1 小，大地震的比例就高一點。</p>
+<p>為什麼要學它？大地震太少，光靠大地震很難算準「多久來一次」。有了這條規律，就能用很多小地震去推算大地震的機會。</p>
+<p>還有一個實際的麻煩：太小的地震，儀器常常沒記到。「從哪個規模開始幾乎都記到了」，叫做<strong>完整規模</strong>，寫成 <span class="math notranslate nohighlight">\(M_c\)</span>。<a class="reference internal" href="p03_catalog_statistics.html"><span class="doc">第 3 頁</span></a>會教怎麼估 b 值與 <span class="math notranslate nohighlight">\(M_c\)</span>。</p>
+</section>
+<section class="museum-section" id="omori">
+<h2>0.3 規律二：大地震之後突然變多，再慢慢變少（Omori 律）<a class="headerlink" href="#omori" title="Link to this heading">#</a></h2>
+<p>一串地震裡最大的那顆叫<strong>主震</strong>，之後在附近發生的叫<strong>餘震</strong>。看看 Amatrice 周圍 30 公里，每天有幾顆規模 3 以上的地震：</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"><div style="height:380px; width:100%;"> <script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script> <div class="plotly-graph-div" id="845eb611-6523-448f-a1ae-568e1d9bec77" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("845eb611-6523-448f-a1ae-568e1d9bec77")) {                    Plotly.newPlot(                        "845eb611-6523-448f-a1ae-568e1d9bec77",                        [{"hovertemplate":"\u4e3b\u9707\u5f8c\u7b2c %{x} \u5929\u8d77\uff1a%{y} \u9846\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#e34948","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6","#2a78d6"]},"x":{"dtype":"i1","bdata":"4uPk5ebn6Onq6+zt7u\u002fw8fLz9PX29\u002fj5+vv8\u002ff7\u002fAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7"},"y":{"dtype":"i2","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhgANAA0ACwALAAYAAwAJAAcABwAJAAIABQACAAMAAQAAAAQAAQABAAIAAgAHAAEAAQACAAUAAgABAAMAAAACAAEAAAAAAAEAAAACAAAAAQAAAAEAAQADAAEABAADAAAAAgAAAAEAAQAAAAMAAAABAAEAAAAAAAEA"},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"annotations":[{"ax":110,"ay":10,"showarrow":true,"text":"\u4e3b\u9707\u5f8c\u7b2c\u4e00\u5929\uff1a134 \u9846","x":0,"y":134}],"xaxis":{"title":{"text":"\u8ddd\u96e2\u4e3b\u9707\u5e7e\u5929"}},"yaxis":{"title":{"text":"\u9019\u4e00\u5929\u7684\u9846\u6578"}},"font":{"size":13},"margin":{"l":60,"r":20,"t":50,"b":40},"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#4a3aa7","#e34948"],"hovermode":"x unified","title":{"text":"Amatrice \u4e3b\u9707\u524d\u5f8c\uff0c\u6bcf\u5929\u898f\u6a21 3 \u4ee5\u4e0a\u7684\u5730\u9707"},"height":380,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('845eb611-6523-448f-a1ae-568e1d9bec77');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div></div>
+</div>
+<p>主震之前整整一年，只有 3 顆。主震後第一天有 134 顆，第二天剩 13 顆。之後每天有多有少，整體越來越少，兩個月後仍偶爾出現。</p>
+<p>減少的方式很有規律：一開始掉得很快，後來越掉越慢。1894 年，日本學者大森房吉（Omori）發現，餘震發生的快慢，大致和「經過的時間」成反比：時間拉長十倍，發生率大約剩十分之一。這就是 <strong>Omori 律</strong>。後來 Utsu（宇津德治）把它改得更有彈性，所以也叫 Omori–Utsu 律。</p>
+<p>為什麼要學它？剛發生大地震時，大家最想問「接下來一週還會有多少」。Omori 律就是回答這個問題的起點。<a class="reference internal" href="p05_clustering_intensity.html"><span class="doc">第 5 頁</span></a>會從這條規律出發。</p>
+</section>
+<section class="museum-section section-comparison" id="bath">
+<h2>0.4 規律三：最大的餘震，平均比主震小 1 級多（Båth 定律）<a class="headerlink" href="#bath" title="Link to this heading">#</a></h2>
+<p>餘震裡最大的一顆會有多大？許多序列平均起來，它比主震小約 1.2。這叫 <strong>Båth 定律</strong>，以瑞典地震學家 Markus Båth 命名。</p>
+<p>「平均」兩個字很重要。義大利這五次，差距多半比較小（都只算主震後 30 天、50 公里以內）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>主震</p></th>
+<th class="head"><p>主震規模</p></th>
+<th class="head"><p>最大餘震</p></th>
+<th class="head"><p>相差</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Umbria–Marche 1997</p></td>
+<td><p>6.0</p></td>
+<td><p>5.6</p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>L’Aquila 2009</p></td>
+<td><p>6.3</p></td>
+<td><p>5.5</p></td>
+<td><p>0.8</p></td>
+</tr>
+<tr class="row-even"><td><p>Emilia 2012</p></td>
+<td><p>6.1</p></td>
+<td><p>5.9</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amatrice 2016</p></td>
+<td><p>6.2</p></td>
+<td><p>5.5</p></td>
+<td><p>0.7</p></td>
+</tr>
+<tr class="row-even"><td><p>Norcia 2016</p></td>
+<td><p>6.6</p></td>
+<td><p>5.0</p></td>
+<td><p>1.6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>有的只差 0.2，有的差 1.6。所以 Båth 定律適合描述很多次地震的平均，不能拿來保證「下一顆一定小很多」。</p>
+<p>Amatrice 還給了更大的教訓。10 月 30 日，附近的 Norcia 發生規模 6.6 的地震，比 8 月的「主震」還大。把這兩個月看成同一串，Norcia 才是主震，8 月那顆就變成<strong>前震</strong>。<strong>誰是前震、主震、餘震，要事後回頭看才知道。</strong> 做預報時還不知道結局，所以很多模型乾脆不分類。</p>
+</section>
+<section class="museum-section" id="id3">
+<h2>0.5 規律四：地震喜歡擠在一起（叢集）<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>把義大利切成 177 個方格，每格邊長約 42 公里。1960 到 2021 年規模 2.5 以上的地震，有 55% 落在最活躍的 18 格，而這些格子只占一成。時間上也一樣：安靜很久，然後一次來一大串。這種成群出現的現象叫做<strong>叢集</strong>。</p>
+<p>叢集有兩種可能的原因，後面會一直用到：</p>
+<ul class="simple">
+<li><p>有些地方本來就容易地震，例如活動斷層附近。這種長期、平穩的部分叫<strong>背景</strong>。</p></li>
+<li><p>一顆地震改變了周圍的受力，讓別的地震提早發生。這叫<strong>觸發</strong>。</p></li>
+</ul>
+<p>把背景和觸發分開，是地震統計最重要的工作之一。</p>
+</section>
+<section class="museum-section" id="id4">
+<h2>0.6 規律五：有些大地震之前，小地震先變多<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>Omori 律和 Båth 定律講的是大地震<strong>之後</strong>。研究者也往前看：有些大地震發生前幾年到幾十年，附近的中小地震會變多，也變大一點。紐西蘭的 Evison 與 Rhoades 整理了許多案例，把這個現象叫做<strong>前兆尺度增加</strong>，代號是希臘字母 <strong>Ψ</strong>（讀作 psi）。<strong>前兆</strong>指的就是「發生在大地震之前、可能透露一點消息的變化」。</p>
+<p>Omori 律看的是震後幾小時到幾個月，Ψ 看的是震前幾年到幾十年。不過，小地震變多之後，也常常什麼大事都沒有。所以它不能用來喊「要地震了」，頂多把機會往上調一點；調多少、有沒有用，要拿成功和落空的例子一起檢驗。這是<a class="reference internal" href="p08_psi_eepas.html"><span class="doc">第 8 頁</span></a>的主題。</p>
+</section>
+<section class="museum-section" id="id5">
+<h2>0.7 預報：把規律變成一個可以檢查的數字<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>沒有人能說出下一顆大地震的時間和地點。我們能做的是<strong>預報</strong>：先說好範圍，再給一個數字。例如：</p>
+<blockquote>
+<div><p>Norcia 所在的方格，2016 年 9 月 30 日起三個月，規模 5 以上的地震，0.014 顆。</p>
+</div></blockquote>
+<p>0.014 顆不是「地震的碎片」，它是<strong>期望數</strong>：同樣的情況重複一千次，平均共有 14 顆。如果地震一顆一顆獨立地來，數字又這麼小，它也差不多等於「至少來一顆的機率」，約 1.4%。</p>
+<p>幾個常用的詞：</p>
+<ul class="simple">
+<li><p><strong>率</strong>：單位時間內平均幾顆，例如每年 1.2 顆。</p></li>
+<li><p><strong>窗</strong>：預報管的那段時間，本站多半用三個月。</p></li>
+<li><p><strong>發報</strong>：把預報寫下來、交出去的那一刻。之後才發生的事，一律不能偷看。</p></li>
+<li><p><strong>學習期</strong>與<strong>測試期</strong>：先用 1990 到 2011 年的資料調整模型，再用 2012 到 2021 年的地震打分數。就像先練習、再考試，考題不能先看過。</p></li>
+<li><p><strong>目標地震</strong>：拿來打分數的地震，本站是規模 5 以上。</p></li>
+</ul>
+</section>
+<section class="museum-section section-comparison" id="etas-eepas">
+<h2>0.8 兩個主角：ETAS 與 EEPAS<a class="headerlink" href="#etas-eepas" title="Link to this heading">#</a></h2>
+<p><strong>模型</strong>就是把規律寫成算式，讓它自動算出每格、每個窗的期望數。本站有兩個主角，都用已經發生的地震來預報未來，但記得的時間長短不同。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>ETAS</p></th>
+<th class="head"><p>EEPAS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>想法</p></td>
+<td><p>每顆地震都可能觸發下一代，像傳染病一代傳一代</p></td>
+<td><p>每顆地震都替幾年到幾十年後、附近、更大的地震加一點機會</p></td>
+</tr>
+<tr class="row-odd"><td><p>用到的規律</p></td>
+<td><p>GR 律、Omori 律、觸發</p></td>
+<td><p>GR 律、Ψ</p></td>
+</tr>
+<tr class="row-even"><td><p>擅長</p></td>
+<td><p>大地震後幾小時到幾個月</p></td>
+<td><p>幾個月到幾十年</p></td>
+</tr>
+<tr class="row-odd"><td><p>名字的意思</p></td>
+<td><p>流行型餘震序列（epidemic-type aftershock sequence）</p></td>
+<td><p>每顆地震都是依規模而定的前兆（every earthquake a precursor according to scale）</p></td>
+</tr>
+<tr class="row-even"><td><p>在哪裡學</p></td>
+<td><p><a class="reference internal" href="p06_etas.html"><span class="doc">第 6 頁</span></a>、<a class="reference internal" href="p07_short_term.html"><span class="doc">第 7 頁</span></a></p></td>
+<td><p><a class="reference internal" href="p08_psi_eepas.html"><span class="doc">第 8 頁</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>要說主角厲害，得有人陪考。本站用兩個簡單的模型當參考：<strong>SUP</strong> 假設每個地方、每一天都一樣；<strong>PPE</strong> 假設越靠近過去的大地震，機會越高。和它們一比，才知道加進觸發或前兆之後，預報有沒有變好。它們在<a class="reference internal" href="p04_spatial_baselines.html"><span class="doc">第 4 頁</span></a>。</p>
+<div class="dropdown admonition">
+<p class="admonition-title">其他會遇到的模型</p>
+<ul class="simple">
+<li><p><strong>SVP</strong>：把過去的小地震抹成一張固定的地圖（第 4 頁）。</p></li>
+<li><p><strong>R–J</strong>（Reasenberg–Jones）：把 GR 律和 Omori 律相乘，只管一個主震的餘震（第 7 頁）。</p></li>
+<li><p><strong>STEP</strong>：把許多條 R–J 曲線畫到地圖上（第 7 頁）。</p></li>
+<li><p><strong>混合模型</strong>：把幾個模型加權合起來（第 11 頁）。</p></li>
+</ul>
+</div>
+<p>同一格、同一個三個月，不同想法會給出不同數字：</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"><div style="height:330px; width:100%;"> <script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script> <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" crossorigin="anonymous" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" src="https://cdn.plot.ly/plotly-3.7.0.min.js"></script> <div class="plotly-graph-div" id="063b8fcc-6ecd-48a5-8ea2-0a627387ab39" style="height:100%; width:100%;"></div> <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("063b8fcc-6ecd-48a5-8ea2-0a627387ab39")) {                    Plotly.newPlot(                        "063b8fcc-6ecd-48a5-8ea2-0a627387ab39",                        [{"marker":{"color":["#eda100","#1baf7a","#2a78d6","#eb6834"]},"orientation":"h","text":["0.0017","0.0052","0.0140","0.0360"],"textposition":"outside","x":[0.0017301164127416632,0.0052350961560238395,0.014040827992453547,0.03604979763536565],"y":["\u5747\u52fb\uff08SUP\uff09","\u9760\u8fd1\u904e\u53bb\u7684\u5730\u9707\uff08PPE\uff09","\u5c0f\u5730\u9707\u7576\u524d\u5146\uff08EEPAS\uff09","\u89f8\u767c\u4e0b\u4e00\u4ee3\uff08ETAS\uff09"],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"\u4e09\u500b\u6708\u5167\u898f\u6a21 5 \u4ee5\u4e0a\u7684\u671f\u671b\u6578"},"range":[0,0.044]},"yaxis":{"autorange":"reversed"},"font":{"size":13},"margin":{"l":60,"r":20,"t":50,"b":40},"colorway":["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#4a3aa7","#e34948"],"hovermode":"x unified","title":{"text":"\u540c\u4e00\u683c\uff0c\u56db\u500b\u6a21\u578b\u7684\u7b54\u6848\uff082016 \u5e74 9 \u6708 30 \u65e5\u8d77\uff09"},"height":330,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('063b8fcc-6ecd-48a5-8ea2-0a627387ab39');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script> </div></div></div>
+</div>
+<p>ETAS 給得最高，因為它看到了 Amatrice 之後五週的密集小地震，觸發還在進行。PPE 和 EEPAS 規定不用最近 50 天的資料，還沒看到這一串。後來這一格發生了 4 顆，包含規模 6.6 的 Norcia。</p>
+</section>
+<section class="museum-section" id="id6">
+<h2>0.9 第三個主題：怎麼檢驗<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>模型寫得再漂亮，也要和真實地震對答案。這是 ETAS、EEPAS 之外，本站的第三個重點。只看一格一次，說不準。把所有方格、所有窗合起來，問兩個問題。</p>
+<p><strong>第一，合不合理？</strong> 模型說十年共 12 顆，實際來了 25 顆，這樣的落差算不算離譜？這類檢查叫<strong>檢定</strong>。國際上有個專門替地震預報打分數的合作計畫，叫 <strong>CSEP</strong>，本站的檢查方法多半來自它。</p>
+<p><strong>第二，誰比較準？</strong> 看真正發生地震的地方，哪個模型事先給的率比較高，同時沒有到處亂報。一份預報事先給了實際結果多高的機會，這個分數叫做<strong>概似</strong>。兩個模型的分數取對數相減，再平均到每顆地震，就是<strong>資訊增益</strong>。增益大於 0，表示在這批地震上，前面那個模型比較準。</p>
+<p><a class="reference internal" href="p02_counts_likelihood.html"><span class="doc">第 2 頁</span></a>教概似，<a class="reference internal" href="p10_testing.html"><span class="doc">第 10 頁</span></a>教檢定與評分。</p>
+</section>
+<section class="museum-section section-comparison" id="id7">
+<h2>0.10 接下來怎麼讀<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>你想要</p></th>
+<th class="head"><p>建議路線</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>先有整體概念</p></td>
+<td><p>這一頁 → 第 1 頁的 1.1 到 1.3 節 → <a class="reference internal" href="p09_model_comparison.html"><span class="doc">第 9 頁</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>照順序學起來</p></td>
+<td><p>第 1 頁到第 11 頁，一次讀一頁</p></td>
+</tr>
+<tr class="row-even"><td><p>直接接研究</p></td>
+<td><p>首頁列了三條研究路線</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>三個小工具幫你讀長頁：</p>
+<ul class="simple">
+<li><p><strong>左側目錄</strong>可以展開每一頁的小節，直接跳到想看的地方。</p></li>
+<li><p><strong>有虛線底線的詞</strong>可以點，會跳出一句話的解釋。</p></li>
+<li><p><strong>收合的區塊</strong>放程式碼、較少用到的方法與細部推導。第一次讀可以全部跳過，主線不會斷。</p></li>
+</ul>
+</section>
+<section class="museum-section section-comparison" id="id8">
+<h2>0.11 一句話複習<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>名詞</p></th>
+<th class="head"><p>一句話</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>規模</p></td>
+<td><p>地震本身的大小，和你感覺到的搖晃不同</p></td>
+</tr>
+<tr class="row-odd"><td><p>地震目錄</p></td>
+<td><p>每顆地震一列的紀錄表</p></td>
+</tr>
+<tr class="row-even"><td><p>Gutenberg–Richter 律、b 值</p></td>
+<td><p>規模加 1，數量剩約十分之一；b 值描述剩多少</p></td>
+</tr>
+<tr class="row-odd"><td><p>完整規模 <span class="math notranslate nohighlight">\(M_c\)</span></p></td>
+<td><p>這個規模以上，幾乎每顆都記到了</p></td>
+</tr>
+<tr class="row-even"><td><p>Omori 律</p></td>
+<td><p>餘震一開始來得最快，之後發生率大致和時間成反比</p></td>
+</tr>
+<tr class="row-odd"><td><p>Båth 定律</p></td>
+<td><p>最大餘震平均比主震小約 1.2</p></td>
+</tr>
+<tr class="row-even"><td><p>叢集</p></td>
+<td><p>地震在時間和空間上成群出現</p></td>
+</tr>
+<tr class="row-odd"><td><p>背景、觸發</p></td>
+<td><p>本來就會有的地震；被別的地震引起的地震</p></td>
+</tr>
+<tr class="row-even"><td><p>前兆、Ψ</p></td>
+<td><p>大地震前可能出現的變化；小地震先變多變大的現象</p></td>
+</tr>
+<tr class="row-odd"><td><p>期望數</p></td>
+<td><p>同樣情況重複很多次，平均幾顆</p></td>
+</tr>
+<tr class="row-even"><td><p>概似、資訊增益</p></td>
+<td><p>預報讓結果多不意外；比另一個模型好多少</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="museum-section" id="id9">
+<h2>參考資料與延伸閱讀<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>USGS，<a class="reference external" href="https://www.usgs.gov/faqs/can-you-predict-earthquakes">Can you predict earthquakes?</a>。免費。用一般人的語言說明預測與預報的差別。</p></li>
+<li><p>Mizrahi 等（2024），<a class="reference external" href="https://doi.org/10.1029/2023RG000823">Developing, Testing, and Communicating Earthquake Forecasts</a>。免費全文。先讀 Plain Language Summary。</p></li>
+</ul>
+</section>
+</section>
+<script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+<script>kernelName = 'python3'</script></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00_intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">地震統計與預報：從一份義大利實驗到臺灣觀測</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="p01_forecast_experiment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1. 預報問題與實驗規格：0.0140 顆是什麼意思</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1 一顆地震，記成一列資料</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gutenbergrichter">0.2 規律一：小地震很多，大地震很少（Gutenberg–Richter 律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#omori">0.3 規律二：大地震之後突然變多，再慢慢變少（Omori 律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bath">0.4 規律三：最大的餘震，平均比主震小 1 級多（Båth 定律）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">0.5 規律四：地震喜歡擠在一起（叢集）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">0.6 規律五：有些大地震之前，小地震先變多</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">0.7 預報：把規律變成一個可以檢查的數字</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etas-eepas">0.8 兩個主角：ETAS 與 EEPAS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">0.9 第三個主題：怎麼檢驗</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">0.10 接下來怎麼讀</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">0.11 一句話複習</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">參考資料與延伸閱讀</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By 地球物理資料教學團隊
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
