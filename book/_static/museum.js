@@ -15,8 +15,6 @@
     const reveal=()=>{const id=decodeURIComponent(location.hash.slice(1));const target=id&&document.getElementById(id);if(!target)return;let d=target.closest('details'),opened=false;while(d){if(!d.open){d.open=true;opened=true;}d=d.parentElement?.closest('details');}if(opened)requestAnimationFrame(()=>target.scrollIntoView());};
     addEventListener('hashchange',reveal);reveal();
     shell.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.querySelectorAll('.js-plotly-plot').forEach(p=>window.Plotly?.Plots?.resize(p));}));
-    // 把目錄裡的小節清單放進側欄，讓 Omori、Båth 等小節不必進頁就看得到
-    sidebar?.querySelectorAll('.bd-sidenav a').forEach(a=>{const name=new URL(a.href,location.href).pathname.split('/').pop().replace('.html','')||'';const source=shell.querySelector(`.museum-outline[data-for="${name}"]`);const self=a===current?shell.querySelector(`.museum-outline[data-for="${shell.dataset.page}"]`):null;const item=source||self;if(item&&!a.parentElement.querySelector('.museum-outline'))a.after(item.cloneNode(true));});
     if(current){
       current.setAttribute('aria-current','page');current.classList.add('current');
       const revealCurrent=()=>{if(matchMedia('(min-width:960px)').matches){const a=current.getBoundingClientRect(),b=sidebar.getBoundingClientRect();sidebar.scrollTop+=a.top-b.top-sidebar.clientHeight/3;}};

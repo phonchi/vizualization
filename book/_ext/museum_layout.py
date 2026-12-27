@@ -6,7 +6,6 @@ from sphinx.util import logging
 import re
 import yaml
 from bs4 import BeautifulSoup
-from docutils import nodes
 
 KINDS = {
  'p00_first_steps':('protocol','先看現象，再認名字'),
@@ -25,16 +24,6 @@ KINDS = {
 
 
 log=logging.getLogger(__name__)
-
-
-def outline(app, name):
-    """第一部長頁的 h2 小節（文字, 錨點），供目錄展開；參考資料不列。"""
-    toc=app.env.tocs.get(name)
-    if toc is None or not re.match(r'p\d\d_',name):return []
-    top=toc.children[0] if toc.children else None
-    if top is None or len(top.children)<2:return []
-    refs=[item.children[0].next_node(nodes.reference) for item in top.children[1].children]
-    return [(ref.astext(),ref['anchorname']) for ref in refs if ref is not None and re.match(r'\d+\.\d+',ref.astext())]
 
 
 def plain(tag):
@@ -110,12 +99,7 @@ def decorate(app,pagename,templatename,context,doctree):
     nav=''.join(f'<a href="{escape(link(n))}">{label}</a>' for n,label in [('p00_first_steps','第一次來'),('p01_forecast_experiment','義大利實驗'),('01_overview','臺灣觀測'),('appendix_a_point_process','技術附錄')])
     groups=[]
     for part in toc['parts']:
-        def sections(name):
-            rows=outline(app,name)
-            if not rows:return ''
-            base='' if name==pagename else link(name)
-            return f'<details class="museum-outline" data-for="{escape(name)}"{" open" if name==pagename else ""}><summary>{len(rows)} 節</summary>'+''.join(f'<a href="{escape(base+anchor)}">{escape(text)}</a>' for text,anchor in rows)+'</details>'
-        links=''.join(f'<a {"aria-current=page" if c["file"]==pagename else ""} href="{escape(link(c["file"]))}">{escape(titles[c["file"]])}</a>{sections(c["file"])}' for c in part['chapters'])
+        links=''.join(f'<a {"aria-current=page" if c["file"]==pagename else ""} href="{escape(link(c["file"]))}">{escape(titles[c["file"]])}</a>' for c in part['chapters'])
         groups.append(f'<section><h3>{escape(part["caption"])}</h3>{links}</section>')
     chrome=f'''<header class="museum-topbar"><a class="museum-brand" href="{escape(link(toc['root']))}"><b>地震統計與預報</b><span>從義大利實驗到臺灣觀測</span></a><nav class="museum-primary" aria-label="主要入口">{nav}</nav><div class="museum-actions"><a class="museum-search" href="{escape(link('search'))}" aria-label="搜尋全書"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></a><span data-museum-theme-slot></span><button type="button" data-museum-menu aria-label="開啟章節目錄">目錄 <span aria-hidden="true">☰</span></button></div><div class="museum-reading-progress" aria-hidden="true"></div></header><dialog class="museum-menu" aria-label="全書章節目錄"><div class="museum-menu-heading"><h2>選一條路，開始探索。</h2><button type="button" data-museum-close aria-label="關閉目錄">關閉 ×</button></div><div class="museum-menu-columns">{''.join(groups)}</div></dialog>'''
     if home:
@@ -137,7 +121,7 @@ def decorate(app,pagename,templatename,context,doctree):
             card=f'<details class="museum-fold museum-words"><summary>這一頁會遇到的 {len(used)} 個詞，一句話先認識</summary><ul>{rows}</ul></details>'
         longpage=bool(re.match(r'p\d\d_',pagename))
         waypoints=''.join(f'<a href="#{escape(sid)}"><span>{i+1:02d}</span>{escape(title)}</a>' for i,(sid,title) in enumerate(section_items if longpage else section_items[:3]))
-        hero=f'''<header class="museum-chapter-header" data-chapter-kind="{kind}"><div class="museum-chapter-label"><span>{'技術附錄' if kind=='appendix' else ('第一部 · 義大利實驗' if pagename.startswith('p') else '第二部 · 臺灣觀測')}</span><b>{escape(chapter)}</b></div><div class="museum-chapter-heading"><p class="museum-kicker">{escape(kicker)}</p><h1{f' id="{escape(headid)}"' if headid else ''}>{escape(clean_title)}</h1><div class="museum-chapter-lead">{lead}</div></div>{card}{f'<details class="museum-fold museum-contents"><summary>本頁目錄：{len(section_items)} 節</summary>' if longpage else ''}<nav class="museum-waypoints{" waypoints-all" if longpage else ""}" aria-label="本頁目錄">{waypoints}</nav>{'</details>' if longpage else ''}</header>'''
+        hero=f'''<header class="museum-chapter-header" data-chapter-kind="{kind}"><div class="museum-chapter-label"><span>{'技術附錄' if kind=='appendix' else ('第一部 · 義大利實驗' if pagename.startswith('p') else '第二部 · 臺灣觀測')}</span><b>{escape(chapter)}</b></div><div class="museum-chapter-heading"><p class="museum-kicker">{escape(kicker)}</p><h1{f' id="{escape(headid)}"' if headid else ''}>{escape(clean_title)}</h1><div class="museum-chapter-lead">{lead}</div></div>{card}{f'<details class="museum-fold museum-contents"><summary>本頁目錄</summary>' if longpage else ''}<nav class="museum-waypoints{" waypoints-all" if longpage else ""}" aria-label="本頁目錄">{waypoints}</nav>{'</details>' if longpage else ''}</header>'''
         heading.replace_with(BeautifulSoup(hero,'html.parser'))
     context['body']=f'<div class="museum-shell museum-{kind}{" museum-home" if home else ""}" data-page="{escape(pagename)}">{chrome}{str(soup)}</div>'
 

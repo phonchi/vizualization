@@ -132,11 +132,6 @@ html:has(.museum-shell) .bd-main .bd-content .bd-article-container .bd-article{w
 .bd-article :not(pre) > code, .bd-article :not(pre) > code .pre { overflow-wrap: anywhere; white-space: normal; }
 .museum-shell section > div.math { border-left: 3px solid var(--tc-accent); padding: 16px 22px; background: var(--tc-accent-tint); margin: 24px 0; max-width: 100%; overflow-x: auto; }
 
-/* 目錄與側欄中，每個長頁可展開的小節 */
-.museum-outline{margin:0 0 8px 10px;font-size:13px;line-height:1.6}
-.museum-outline summary{cursor:pointer;color:var(--tc-muted);padding:5px 0;min-height:24px}
-.museum-outline summary:hover,.museum-outline summary:focus-visible{color:var(--tc-accent)}
-html:has(.museum-shell) .museum-shell .museum-menu .museum-outline a,html:has(.museum-shell) .bd-sidebar-primary .bd-sidenav .museum-outline a{display:block;font-size:13px;font-weight:400;line-height:1.55;padding:5px 8px;border:0;border-left:1px solid var(--tc-rule);border-radius:0}
 
 /* 收合：細節、少用方法與程式碼；標題永遠可見 */
 .museum-shell .museum-fold{margin:12px 0 28px;border:1px solid var(--tc-rule);border-radius:3px;padding:0 18px}
